@@ -1,0 +1,459 @@
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import {
+  Search,
+  ShoppingCart,
+  Menu,
+  X,
+  Phone,
+  Heart,
+  FileSpreadsheet,
+  ChevronDown,
+  Cpu,
+  MessageCircle,
+  Radio,
+  ArrowLeft,
+  Building,
+} from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { useWishlist } from '@/context/WishlistContext';
+import { GSM_PATH } from '@/lib/routes';
+import { Logo } from './Logo';
+import { COMPANY, CATEGORIES } from '@/lib/company';
+import { BomModal } from './BomModal';
+import { QuickSearchModal } from './QuickSearchModal';
+
+export function StoreHeader() {
+  const { cartCount, openCart } = useCart();
+  const { ids: wishIds } = useWishlist();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [bomModalOpen, setBomModalOpen] = useState(false);
+  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K shortcut
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setSearchModalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/products?q=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery('');
+      setMobileOpen(false);
+    } else {
+      setSearchModalOpen(true);
+    }
+  };
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-xs lg:text-[13px] font-bold tracking-tight transition-colors py-1 ${
+      isActive
+        ? 'text-emerald-700 border-b-2 border-emerald-600'
+        : 'text-slate-700 hover:text-emerald-700'
+    }`;
+
+  return (
+    <>
+      {/* Top Corporate Heritage & Return Bar */}
+      <div className="border-b border-emerald-950/20 bg-slate-900 text-slate-200 text-xs py-1.5 px-4">
+        <div className="container-app flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-semibold transition-colors group"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-400" />
+              <span>Return to A2 Microtech Corporate</span>
+            </Link>
+            <span className="hidden md:inline text-slate-600">|</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Official E-Commerce Division
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4 text-[11px] sm:text-xs">
+            <a
+              href={`https://wa.me/${COMPANY.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
+            >
+              <MessageCircle className="h-3 w-3" />
+              <span>WhatsApp Store Support</span>
+            </a>
+            <a
+              href={`tel:${COMPANY.phones[0]}`}
+              className="flex items-center gap-1 text-slate-300 hover:text-white font-medium"
+            >
+              <Phone className="h-3 w-3 text-emerald-400" />
+              <span>Call: {COMPANY.phones[0]}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main E-Commerce Header */}
+      <header
+        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+          scrolled
+            ? 'border-slate-200 bg-white/95 shadow-sm backdrop-blur-md'
+            : 'border-slate-200 bg-white'
+        }`}
+      >
+        <div className="container-app flex h-18 items-center justify-between gap-4">
+          {/* Logo with Division Badge */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Logo variant="light" mode="electronics" to="/electronics" />
+          </div>
+
+          {/* Interactive Live Search Trigger Bar */}
+          <div className="hidden md:flex flex-1 max-w-md lg:max-w-lg items-center mx-2">
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
+              className="group relative flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-emerald-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
+            >
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+              <span className="truncate">Search 200+ components, GSM Controller, Arduino, sensors...</span>
+              <kbd className="ml-2 hidden lg:inline-flex items-center rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+
+          {/* Right Action Buttons */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Direct WhatsApp Callout */}
+            <a
+              href={`https://wa.me/${COMPANY.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors shadow-2xs"
+            >
+              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              WhatsApp Help
+            </a>
+
+            {/* Bulk / Project Inquiry Button */}
+            <button
+              onClick={() => setBomModalOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-2 text-xs font-bold shadow-xs transition-colors"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5" />
+              Project / Bulk List
+            </button>
+
+            {/* Mobile Search Button */}
+            <button
+              onClick={() => setSearchModalOpen(true)}
+              className="flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-emerald-600"
+              aria-label="Open search"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+
+            {/* Wishlist */}
+            <Link
+              to="/wishlist"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors"
+              aria-label={`Wishlist (${wishIds.length} items)`}
+            >
+              <Heart className="h-4 w-4" />
+              {wishIds.length > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white shadow">
+                  {wishIds.length}
+                </span>
+              )}
+            </Link>
+
+            {/* Cart Button */}
+            <button
+              onClick={openCart}
+              className="relative flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 text-white transition-colors shadow-sm"
+              aria-label={`Shopping cart (${cartCount} items)`}
+            >
+              <ShoppingCart className="h-4 w-4" />
+              <span className="hidden sm:inline text-xs font-bold">Cart</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-emerald-800">
+                {cartCount}
+              </span>
+            </button>
+
+            {/* Mobile menu toggle */}
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden"
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Secondary Navigation Strip */}
+        <div className="hidden lg:block border-t border-slate-100 bg-slate-50/90">
+          <div className="container-app flex h-11 items-center justify-between">
+            {/* Nav Links */}
+            <nav className="flex items-center gap-6">
+              <NavLink to="/electronics" end className={navLinkClass}>
+                Store Home
+              </NavLink>
+
+              {/* GSM Motor Controller Highlight Link */}
+              <NavLink
+                to={GSM_PATH}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100/80 px-2.5 py-1 text-xs font-bold text-emerald-900 border border-emerald-300/80 hover:bg-emerald-200/80 transition-colors"
+              >
+                <Radio className="h-3.5 w-3.5 text-emerald-700" />
+                GSM Motor Controller (शेतकरी)
+              </NavLink>
+
+              {/* Categories Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => setCatDropdownOpen(true)}
+                onMouseLeave={() => setCatDropdownOpen(false)}
+              >
+                <button
+                  type="button"
+                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 hover:text-emerald-700 transition-colors"
+                >
+                  <Cpu className="h-3.5 w-3.5 text-emerald-600" />
+                  Categories
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                </button>
+
+                {catDropdownOpen && (
+                  <div className="absolute left-0 top-full w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 grid grid-cols-2 gap-2 animate-fadeIn">
+                    {CATEGORIES.map((cat) => (
+                      <Link
+                        key={cat}
+                        to={`/products?category=${encodeURIComponent(cat)}`}
+                        onClick={() => setCatDropdownOpen(false)}
+                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
+                      >
+                        {cat}
+                      </Link>
+                    ))}
+                    <div className="col-span-2 mt-2 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
+                      <Link
+                        to="/products"
+                        onClick={() => setCatDropdownOpen(false)}
+                        className="text-emerald-700 font-bold hover:underline"
+                      >
+                        View All Products →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <NavLink to="/products" className={navLinkClass}>
+                All Products
+              </NavLink>
+              <NavLink to="/request/project/idea" className={navLinkClass}>
+                💡 Custom Project Idea
+              </NavLink>
+              <NavLink to="/myorders" className={navLinkClass}>
+                📦 Track Order
+              </NavLink>
+            </nav>
+
+            {/* Quick phone call & corporate jump */}
+            <div className="flex items-center gap-4 text-xs">
+              <Link
+                to="/"
+                className="flex items-center gap-1 text-slate-500 hover:text-slate-900 font-semibold transition-colors"
+              >
+                <Building className="h-3.5 w-3.5 text-blue-600" />
+                <span>Parent: A2 Microtech</span>
+              </Link>
+              <a
+                href={`tel:${COMPANY.phones[0]}`}
+                className="flex items-center gap-1.5 font-bold text-slate-700 hover:text-emerald-700 transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 text-emerald-600" />
+                <span>Call: {COMPANY.phones[0]}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white border-l border-slate-200 p-5 text-slate-900 shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-3">
+              <Logo variant="light" mode="electronics" to="/electronics" />
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Return to Corporate Banner */}
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="mb-3 rounded-xl bg-slate-900 text-white p-2.5 flex items-center justify-between text-xs font-bold hover:bg-slate-800 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <ArrowLeft className="h-3.5 w-3.5 text-blue-400" />
+                Return to A2 Microtech Corporate
+              </span>
+              <span className="text-[10px] text-blue-300 font-mono">Main</span>
+            </Link>
+
+            {/* Search */}
+            <form onSubmit={handleSearch} className="mb-4">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search products..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none"
+                />
+              </div>
+            </form>
+
+            {/* GSM Controller Banner */}
+            <Link
+              to={GSM_PATH}
+              onClick={() => setMobileOpen(false)}
+              className="mb-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center gap-3 text-emerald-900"
+            >
+              <Radio className="h-5 w-5 text-emerald-700 shrink-0" />
+              <div>
+                <p className="text-xs font-bold">GSM Motor Controller</p>
+                <p className="text-[10px] text-emerald-700">Mobile वरून शेतीचा पंप सुरू करा</p>
+              </div>
+            </Link>
+
+            {/* Project / Bulk Order Button */}
+            <button
+              onClick={() => {
+                setMobileOpen(false);
+                setBomModalOpen(true);
+              }}
+              className="rounded-xl bg-amber-500 text-slate-950 font-bold p-2.5 text-xs flex items-center justify-center gap-2 mb-4"
+            >
+              <FileSpreadsheet className="h-4 w-4" />
+              Send Project / Parts List
+            </button>
+
+            {/* Main Links */}
+            <nav className="flex flex-col gap-1 text-xs font-bold">
+              <NavLink
+                to="/electronics"
+                end
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100"
+              >
+                Store Home
+              </NavLink>
+              <NavLink
+                to="/products"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100"
+              >
+                All Products (200+)
+              </NavLink>
+              <NavLink
+                to="/request/project/idea"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-emerald-800 font-bold hover:bg-emerald-50 flex items-center gap-2"
+              >
+                <span>💡</span> Submit Project Idea
+              </NavLink>
+              <NavLink
+                to="/myorders"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+              >
+                <span>📦</span> Track Order / My Orders
+              </NavLink>
+              <NavLink
+                to="/about"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100"
+              >
+                About A2 Microtech
+              </NavLink>
+              <NavLink
+                to="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100"
+              >
+                Contact & Support
+              </NavLink>
+            </nav>
+
+            {/* Categories */}
+            <div className="mt-5 border-t border-slate-100 pt-4">
+              <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                Categories
+              </p>
+              <div className="grid grid-cols-1 gap-1 text-xs text-slate-600">
+                {CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat}
+                    to={`/products?category=${encodeURIComponent(cat)}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-2.5 py-1.5 hover:bg-emerald-50 hover:text-emerald-800"
+                  >
+                    {cat}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile Call Support */}
+            <div className="mt-auto border-t border-slate-100 pt-4">
+              <a
+                href={`tel:${COMPANY.phones[0]}`}
+                className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800"
+              >
+                <Phone className="h-4 w-4 text-emerald-600" />
+                <span>Call Hotline: {COMPANY.phones[0]}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modals */}
+      <BomModal isOpen={bomModalOpen} onClose={() => setBomModalOpen(false)} />
+      <QuickSearchModal isOpen={searchModalOpen} onClose={() => setSearchModalOpen(false)} />
+    </>
+  );
+}
+

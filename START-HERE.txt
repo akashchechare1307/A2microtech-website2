@@ -1,0 +1,6 @@
+1. Install Node.js LTS from https://nodejs.org (one time only).
+2. Double-click start.bat
+3. The site opens at http://localhost:5173  (GSM page: /gsm-motor-controller)
+Your Supabase settings are already in the .env file.
+Product photo: save it as public\products\gsm-motor-controller.jpg
+Product details: edit src\content\gsmController.ts

@@ -1,0 +1,828 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Check,
+  ShoppingBag,
+  Loader2,
+  Copy,
+  CreditCard,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  Smartphone,
+  CheckCircle2,
+  AlertCircle,
+  Truck,
+  Building2,
+} from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { formatINR } from '@/lib/format';
+import { supabase } from '@/lib/supabase';
+import { COMPANY } from '@/lib/company';
+import { saveStoredOrder } from '@/lib/products';
+import { openRazorpayCheckout, RAZORPAY_KEY_ID } from '@/lib/razorpay';
+
+interface FormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+  paymentMethod: 'Razorpay' | 'Cash on Delivery' | 'UPI / QR Code';
+  utr: string;
+}
+
+const EMPTY: FormData = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  address: '',
+  city: '',
+  state: '',
+  pincode: '',
+  paymentMethod: 'Razorpay',
+  utr: '',
+};
+
+export function CheckoutPage() {
+  const { items, cartTotal, clearCart } = useCart();
+  const navigate = useNavigate();
+  const [form, setForm] = useState<FormData>(EMPTY);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittingMsg, setSubmittingMsg] = useState('Processing...');
+  const [error, setError] = useState<string | null>(null);
+  const [upiCopied, setUpiCopied] = useState(false);
+
+  const shipping = cartTotal > 999 ? 0 : 30;
+  const grandTotal = cartTotal + shipping;
+
+  const update = (field: keyof FormData, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const validate = (): boolean => {
+    if (!form.firstName.trim() || !form.lastName.trim()) {
+      setError('Please enter your full first and last name.');
+      return false;
+    }
+    if (!form.email.trim() || !form.email.includes('@')) {
+      setError('Please enter a valid email address.');
+      return false;
+    }
+    const cleanPhone = form.phone.replace(/\D/g, '');
+    if (cleanPhone.length < 10) {
+      setError('Please enter a valid 10-digit mobile phone number.');
+      return false;
+    }
+    if (
+      !form.address.trim() ||
+      !form.city.trim() ||
+      !form.state.trim() ||
+      !form.pincode.trim()
+    ) {
+      setError('Please fill in all shipping address fields.');
+      return false;
+    }
+    if (form.paymentMethod === 'UPI / QR Code' && form.utr.trim().length < 10) {
+      setError(
+        'Please enter the 12-digit UPI UTR / Transaction ID after scanning the QR code.'
+      );
+      return false;
+    }
+    setError(null);
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate() || items.length === 0) return;
+
+    setError(null);
+    const orderNumber = `A2-${Date.now().toString().slice(-6)}`;
+
+    // 1. ONLINE PAYMENT VIA RAZORPAY GATEWAY
+    if (form.paymentMethod === 'Razorpay') {
+      setSubmitting(true);
+      setSubmittingMsg('Launching Razorpay Secure Gateway...');
+
+      const opened = await openRazorpayCheckout({
+        amount: grandTotal,
+        orderNumber,
+        customer: {
+          name: `${form.firstName} ${form.lastName}`.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          address: `${form.address}, ${form.city}, ${form.state} - ${form.pincode}`,
+        },
+        description: `Order ${orderNumber} (${items.length} items) - A2 Microtech`,
+        onSuccess: async (res) => {
+          setSubmittingMsg('Payment Verified! Generating your order invoice...');
+
+          // Save to local stored orders for instant tracking in My Orders
+          saveStoredOrder({
+            id: orderNumber,
+            orderNumber,
+            date: new Date().toLocaleDateString('en-IN', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            }),
+            status: 'Paid',
+            customer: {
+              firstName: form.firstName,
+              lastName: form.lastName,
+              email: form.email,
+              phone: form.phone,
+              street: form.address,
+              city: form.city,
+              state: form.state,
+              zipcode: form.pincode,
+            },
+            items: items.map((it) => ({
+              productId: it.product.id,
+              name: it.product.name,
+              price: Number(it.product.price),
+              quantity: it.quantity,
+              image: it.product.image || '',
+            })),
+            paymentMethod: 'Online Payment (Razorpay)',
+            paymentStatus: 'Paid',
+            razorpayPaymentId: res.razorpay_payment_id,
+            razorpayOrderId: res.razorpay_order_id,
+            subtotal: cartTotal,
+            shipping,
+            total: grandTotal,
+          });
+
+          // Sync to Supabase orders table
+          try {
+            const { data: orderData } = await supabase
+              .from('orders')
+              .insert({
+                order_number: orderNumber,
+                first_name: form.firstName,
+                last_name: form.lastName,
+                email: form.email,
+                phone: form.phone,
+                address: form.address,
+                city: form.city,
+                state: form.state,
+                pincode: form.pincode,
+                payment_method: `Online Payment (Razorpay - ${res.razorpay_payment_id})`,
+                total_amount: grandTotal,
+                status: 'Paid',
+              })
+              .select()
+              .single();
+
+            if (orderData) {
+              const orderItems = items.map((item) => ({
+                order_id: orderData.id,
+                product_id: item.product.id,
+                product_name: item.product.name,
+                product_image: item.product.image,
+                unit_price: Number(item.product.price),
+                quantity: item.quantity,
+                subtotal: Number(item.product.price) * item.quantity,
+              }));
+              await supabase.from('order_items').insert(orderItems);
+            }
+          } catch {
+            // Handled gracefully: order already saved to localStorage
+          } finally {
+            clearCart();
+            setSubmitting(false);
+            navigate(
+              `/order/${orderNumber}?payment_id=${res.razorpay_payment_id}`,
+              { replace: true }
+            );
+          }
+        },
+        onDismiss: () => {
+          setSubmitting(false);
+          setError(
+            'Payment window was closed. You can retry paying with Razorpay or switch to Cash on Delivery (COD).'
+          );
+        },
+        onError: (err: unknown) => {
+          setSubmitting(false);
+          const errorObj = err as { description?: string; message?: string } | undefined;
+          setError(
+            `Payment did not go through: ${
+              errorObj?.description || errorObj?.message || 'Please retry or select Cash on Delivery.'
+            }`
+          );
+        },
+      });
+
+      if (!opened) {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    // 2. CASH ON DELIVERY OR DIRECT UPI QR CODE
+    setSubmitting(true);
+    setSubmittingMsg('Confirming your order...');
+
+    const initialStatus =
+      form.paymentMethod === 'Cash on Delivery' ? 'Order Placed' : 'Order Placed';
+
+    // Save to local stored orders
+    saveStoredOrder({
+      id: orderNumber,
+      orderNumber,
+      date: new Date().toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      }),
+      status: initialStatus,
+      customer: {
+        firstName: form.firstName,
+        lastName: form.lastName,
+        email: form.email,
+        phone: form.phone,
+        street: form.address,
+        city: form.city,
+        state: form.state,
+        zipcode: form.pincode,
+      },
+      items: items.map((it) => ({
+        productId: it.product.id,
+        name: it.product.name,
+        price: Number(it.product.price),
+        quantity: it.quantity,
+        image: it.product.image || '',
+      })),
+      paymentMethod: form.paymentMethod,
+      paymentStatus: 'Pending',
+      utr: form.paymentMethod === 'UPI / QR Code' ? form.utr : undefined,
+      subtotal: cartTotal,
+      shipping,
+      total: grandTotal,
+    });
+
+    try {
+      const { data: orderData } = await supabase
+        .from('orders')
+        .insert({
+          order_number: orderNumber,
+          first_name: form.firstName,
+          last_name: form.lastName,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          city: form.city,
+          state: form.state,
+          pincode: form.pincode,
+          payment_method: form.paymentMethod,
+          total_amount: grandTotal,
+          status: 'Pending',
+        })
+        .select()
+        .single();
+
+      if (orderData) {
+        const orderItems = items.map((item) => ({
+          order_id: orderData.id,
+          product_id: item.product.id,
+          product_name: item.product.name,
+          product_image: item.product.image,
+          unit_price: Number(item.product.price),
+          quantity: item.quantity,
+          subtotal: Number(item.product.price) * item.quantity,
+        }));
+        await supabase.from('order_items').insert(orderItems);
+      }
+    } catch {
+      // Handled gracefully: order already saved to localStorage
+    } finally {
+      clearCart();
+      setSubmitting(false);
+      navigate(`/order/${orderNumber}`, { replace: true });
+    }
+  };
+
+  if (items.length === 0) {
+    return (
+      <div className="container-app flex flex-col items-center justify-center py-20 text-center">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100">
+          <ShoppingBag className="h-8 w-8 text-slate-400" />
+        </div>
+        <h1 className="mt-5 text-xl font-bold text-slate-900">
+          Your cart is empty
+        </h1>
+        <p className="mt-2 text-sm text-slate-500">
+          Add some products before checking out.
+        </p>
+        <Link to="/products" className="mt-6 btn-primary">
+          <ArrowLeft className="h-4 w-4" />
+          Continue Shopping
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="animate-fade-in min-h-screen bg-slate-50">
+      <div className="container-app py-8">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-emerald-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Continue Shopping
+          </Link>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/70 px-3 py-1 text-xs font-bold text-emerald-800">
+            <ShieldCheck className="h-4 w-4 text-emerald-700" />
+            <span>256-Bit SSL Encrypted &amp; Razorpay Verified Checkout</span>
+          </div>
+        </div>
+
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Complete Your Order / ऑर्डर पूर्ण करा
+        </h1>
+        <p className="mt-1 text-xs sm:text-sm text-slate-500">
+          Enter your delivery details and choose online payment via Razorpay or Cash on Delivery.
+        </p>
+
+        <form
+          onSubmit={handleSubmit}
+          className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3"
+        >
+          {/* Form */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Contact */}
+            <div className="card p-6">
+              <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
+                <span>1. Contact Information</span>
+                <span className="text-xs font-normal text-slate-500">* Required</span>
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    First Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.firstName}
+                    onChange={(e) => update('firstName', e.target.value)}
+                    className="input-field"
+                    placeholder="e.g. Rahul"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    Last Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.lastName}
+                    onChange={(e) => update('lastName', e.target.value)}
+                    className="input-field"
+                    placeholder="e.g. Patil"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => update('email', e.target.value)}
+                    className="input-field"
+                    placeholder="e.g. rahul@example.com"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-400">Order invoice will be sent here.</p>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    Mobile Phone (10 Digits) *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    maxLength={14}
+                    value={form.phone}
+                    onChange={(e) => update('phone', e.target.value)}
+                    className="input-field font-mono font-medium"
+                    placeholder="e.g. 9876543210"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-400">Courier delivery alerts &amp; OTP will be sent here.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Shipping */}
+            <div className="card p-6">
+              <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
+                <span>2. Delivery / Shipping Address</span>
+                <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                  <Truck className="h-3.5 w-3.5" /> All India Pincodes Covered
+                </span>
+              </h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                    House / Shop / Flat No, Street, Farm Landmark *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.address}
+                    onChange={(e) => update('address', e.target.value)}
+                    className="input-field"
+                    placeholder="e.g. Plot No. 24, Near Grampanchayat / College Hostel"
+                  />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                      City / Village / Taluka *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.city}
+                      onChange={(e) => update('city', e.target.value)}
+                      className="input-field"
+                      placeholder="e.g. Pune"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                      State *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.state}
+                      onChange={(e) => update('state', e.target.value)}
+                      className="input-field"
+                      placeholder="e.g. Maharashtra"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-slate-600">
+                      Pincode (6 Digits) *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={6}
+                      value={form.pincode}
+                      onChange={(e) => update('pincode', e.target.value)}
+                      className="input-field font-mono font-medium"
+                      placeholder="e.g. 411062"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Method Selection */}
+            <div className="card p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900">
+                  3. Select Payment Gateway &amp; Method
+                </h2>
+                <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                  <Lock className="h-3 w-3 text-emerald-600" />
+                  Razorpay Secured
+                </div>
+              </div>
+
+              <div className="space-y-3.5">
+                {/* 1. RAZORPAY GATEWAY (RECOMMENDED) */}
+                <label
+                  className={`relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4.5 transition-all ${
+                    form.paymentMethod === 'Razorpay'
+                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="Razorpay"
+                    checked={form.paymentMethod === 'Razorpay'}
+                    onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
+                    className="accent-emerald-600 mt-1 h-4 w-4"
+                  />
+                  <div className="w-full">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                        <span>Online Payment Gateway (Razorpay)</span>
+                        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                          RECOMMENDED
+                        </span>
+                      </p>
+                      <span className="text-[11px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">
+                        ⚡ Instant Confirmation
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                      Pay instantly with <strong>Google Pay, PhonePe, Paytm, BHIM UPI</strong>, Debit / Credit Cards (RuPay, Visa, MasterCard), NetBanking (All 50+ Banks), or EMI.
+                    </p>
+
+                    {/* Supported Methods Badges */}
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
+                        <Smartphone className="h-3 w-3 text-indigo-600" /> UPI (GPay / PhonePe / Paytm)
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
+                        <CreditCard className="h-3 w-3 text-emerald-600" /> RuPay / Visa / Master
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
+                        <Building2 className="h-3 w-3 text-amber-600" /> NetBanking &amp; Wallets
+                      </span>
+                    </div>
+
+                    {form.paymentMethod === 'Razorpay' && (
+                      <div className="mt-3.5 rounded-lg border border-emerald-200 bg-white p-3 text-xs text-slate-700 space-y-1.5 shadow-xs">
+                        <div className="flex items-center justify-between text-emerald-800 font-bold">
+                          <span className="flex items-center gap-1.5">
+                            <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+                            Razorpay Gateway Ready ({RAZORPAY_KEY_ID.slice(0, 12)}...)
+                          </span>
+                          <span className="text-[10px] uppercase tracking-wider bg-emerald-100 px-2 py-0.5 rounded text-emerald-800 font-extrabold">
+                            Test Key Active
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500">
+                          Clicking &ldquo;Pay with Razorpay&rdquo; opens the official Razorpay Checkout popup where you can choose UPI, Card, or NetBanking to complete the transaction safely.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </label>
+
+                {/* 2. CASH ON DELIVERY */}
+                <label
+                  className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
+                    form.paymentMethod === 'Cash on Delivery'
+                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="Cash on Delivery"
+                    checked={form.paymentMethod === 'Cash on Delivery'}
+                    onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
+                    className="accent-emerald-600 mt-1 h-4 w-4"
+                  />
+                  <div className="w-full">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-bold text-slate-900">
+                        Cash on Delivery (COD / डिलिव्हरी झाल्यावर रोख पैसे)
+                      </p>
+                      <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                        Pay at Doorstep
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      100% Safe. Pay cash when the courier parcel reaches your village, farm, home, or hostel.
+                    </p>
+                  </div>
+                </label>
+
+                {/* 3. DIRECT UPI QR CODE SCAN */}
+                <label
+                  className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
+                    form.paymentMethod === 'UPI / QR Code'
+                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value="UPI / QR Code"
+                    checked={form.paymentMethod === 'UPI / QR Code'}
+                    onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
+                    className="accent-emerald-600 mt-1 h-4 w-4"
+                  />
+                  <div className="w-full">
+                    <p className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                      <span>Direct UPI QR Code Scan</span>
+                      <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                        Manual UTR
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      Scan shop QR code directly using your camera and enter the 12-digit UTR reference number.
+                    </p>
+
+                    {form.paymentMethod === 'UPI / QR Code' && (
+                      <div className="mt-4 rounded-xl border border-emerald-300 bg-white p-4 shadow-sm">
+                        <div className="flex flex-col sm:flex-row items-center gap-4">
+                          <img
+                            src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
+                              `upi://pay?pa=9175702325@okbizaxis&pn=A2%20Microtech%20Pvt%20Ltd&am=${grandTotal}&cu=INR`
+                            )}`}
+                            alt="UPI QR Code"
+                            className="h-32 w-32 rounded-lg border border-slate-200 p-1"
+                          />
+                          <div className="space-y-2 text-xs">
+                            <p className="font-bold text-slate-900">
+                              Amount to Pay: <span className="text-emerald-700 text-sm font-extrabold">{formatINR(grandTotal)}</span>
+                            </p>
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono bg-slate-100 px-2.5 py-1 rounded text-slate-800 font-bold">
+                                9175702325@okbizaxis
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  navigator.clipboard.writeText('9175702325@okbizaxis');
+                                  setUpiCopied(true);
+                                  setTimeout(() => setUpiCopied(false), 2000);
+                                }}
+                                className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
+                              >
+                                <Copy className="h-3.5 w-3.5" />
+                                {upiCopied ? 'Copied!' : 'Copy'}
+                              </button>
+                            </div>
+                            <p className="text-[11px] text-slate-500">
+                              After payment, enter your 12-digit UPI UTR number below:
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-4 border-t border-slate-100 pt-3">
+                          <label className="block text-xs font-bold text-slate-800 mb-1">
+                            12-Digit UPI UTR / Transaction Reference Number *
+                          </label>
+                          <input
+                            type="text"
+                            name="utr"
+                            maxLength={16}
+                            placeholder="e.g. 429182910291"
+                            value={form.utr}
+                            onChange={(e) => update('utr', e.target.value)}
+                            className="input-field font-mono font-bold"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* Summary */}
+          <div className="lg:col-span-1">
+            <div className="card sticky top-24 p-6 shadow-sm">
+              <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
+                <span>Order Summary (किंमत तपशील)</span>
+                <span className="rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                  {items.reduce((s, i) => s + i.quantity, 0)} items
+                </span>
+              </h2>
+
+              <ul className="mb-4 max-h-64 space-y-3 overflow-y-auto pr-1">
+                {items.map((item) => (
+                  <li key={item.product.id} className="flex gap-3">
+                    <img
+                      src={item.product.image || ''}
+                      alt={item.product.name}
+                      className="h-12 w-12 flex-shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="line-clamp-1 text-xs font-semibold text-slate-900">
+                        {item.product.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Qty: {item.quantity} × {formatINR(Number(item.product.price))}
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold text-slate-900">
+                      {formatINR(Number(item.product.price) * item.quantity)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="space-y-2.5 border-t border-slate-100 pt-4 text-sm">
+                <div className="flex justify-between text-slate-600">
+                  <span>Subtotal</span>
+                  <span className="font-semibold text-slate-900">
+                    {formatINR(cartTotal)}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>Shipping Across India</span>
+                  <span className="font-semibold text-slate-900">
+                    {shipping === 0 ? (
+                      <span className="text-emerald-700 font-bold">FREE Delivery</span>
+                    ) : (
+                      formatINR(shipping)
+                    )}
+                  </span>
+                </div>
+                {shipping === 0 ? (
+                  <p className="text-xs font-semibold text-emerald-700">
+                    🎉 Free shipping applied on orders above ₹999!
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-500">
+                    Add ₹{formatINR(999 - cartTotal)} more for FREE shipping
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+                <span className="text-base font-bold text-slate-900">Total Payable</span>
+                <span className="text-2xl font-extrabold text-emerald-800">
+                  {formatINR(grandTotal)}
+                </span>
+              </div>
+
+              {error && (
+                <div className="mt-3.5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-xs font-medium text-red-700 border border-red-200">
+                  <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-600 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* Submit CTA button */}
+              <button
+                type="submit"
+                disabled={submitting}
+                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-base font-bold text-white shadow-md transition-all active:scale-[0.98] disabled:opacity-60 ${
+                  form.paymentMethod === 'Razorpay'
+                    ? '!bg-emerald-600 hover:!bg-emerald-700'
+                    : '!bg-slate-900 hover:!bg-black'
+                }`}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>{submittingMsg}</span>
+                  </>
+                ) : form.paymentMethod === 'Razorpay' ? (
+                  <>
+                    <Lock className="h-4 w-4" />
+                    <span>Pay {formatINR(grandTotal)} with Razorpay</span>
+                  </>
+                ) : form.paymentMethod === 'Cash on Delivery' ? (
+                  <>
+                    <Check className="h-5 w-5" />
+                    <span>Confirm Order (Cash on Delivery)</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="h-5 w-5" />
+                    <span>Verify UTR &amp; Confirm Order</span>
+                  </>
+                )}
+              </button>
+
+              <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-500 border border-slate-100">
+                <div className="flex items-center gap-2 text-slate-700 font-semibold">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <span>100% Genuine Tested Components</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-700 font-semibold">
+                  <Zap className="h-4 w-4 text-amber-600" />
+                  <span>Dispatched directly from Pune lab</span>
+                </div>
+                <div className="border-t border-slate-200/60 pt-2 text-center">
+                  <p className="font-medium text-slate-700">Need help with payment or ordering?</p>
+                  <p className="mt-0.5">
+                    Call / WhatsApp:{' '}
+                    <a
+                      href={`https://wa.me/${COMPANY.whatsapp}?text=Namaste%20A2%20Microtech,%20I%20need%20help%20with%20my%20order`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-emerald-800 hover:underline"
+                    >
+                      +91 9175702325
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
