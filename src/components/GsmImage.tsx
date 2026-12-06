@@ -34,6 +34,8 @@ export function GsmImage({ src, alt = GSM.name, className = '', priority = false
     );
   }
 
+  const fetchAttrs = priority ? ({ fetchpriority: 'high' } as Record<string, string>) : {};
+
   return (
     <img
       key={candidates[idx]}
@@ -41,7 +43,7 @@ export function GsmImage({ src, alt = GSM.name, className = '', priority = false
       alt={alt}
       className={`object-contain ${className}`}
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
+      {...fetchAttrs}
       decoding="async"
       onError={() => setIdx((i) => i + 1)}
     />

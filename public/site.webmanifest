@@ -1,0 +1,21 @@
+{
+  "name": "A2 Microtech",
+  "short_name": "A2 Microtech",
+  "description": "A2 Microtech Pvt Ltd — Applied hardware engineering, smart GSM agricultural motor controllers, and 200+ tested electronic components in Pune, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#091322",
+  "icons": [
+    {
+      "src": "/a2microtech-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

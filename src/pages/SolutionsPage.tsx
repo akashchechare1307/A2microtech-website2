@@ -8,12 +8,19 @@ import {
   ENGINEERING_SOLUTIONS,
 } from '@/lib/corporateData';
 import { CommercialProductCard, EngineeringSolutionCard } from '@/components/SolutionCard';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 
 export function SolutionsPage() {
-  usePageMeta(
-    `Products & Solutions — ${CORPORATE.name}`,
-    `Explore commercial electronic hardware available for direct purchase from A2 Microtech Electronics and custom engineering solutions requiring technical inquiry.`
-  );
+  usePageMeta({
+    title: `Products & Solutions — ${CORPORATE.name}`,
+    description:
+      'Explore commercial electronic hardware available for direct purchase from A2 Microtech Electronics and custom engineering solutions requiring technical inquiry.',
+    canonicalPath: '/solutions',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Products & Solutions', path: '/solutions' },
+    ]),
+  });
 
   const [activeTab, setActiveTab] = useState<'all' | 'products' | 'solutions'>('all');
 

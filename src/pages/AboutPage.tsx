@@ -18,12 +18,28 @@ import {
 import { CORPORATE, LEADERSHIP } from '@/lib/corporateData';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 export function AboutPage() {
-  usePageMeta(
-    `About ${CORPORATE.name} — Corporate Overview, Mission & Engineering Focus`,
-    `Learn about A2 Microtech, our Pune engineering roots, co-founders Avinash Ghalme and Akash Chechare, mission, core values, and our operating e-commerce division A2 Microtech Electronics.`
-  );
+  usePageMeta({
+    title: `About ${CORPORATE.name} (A2Microtech) — Mission, Co-Founders & Engineering Focus`,
+    description:
+      'Learn about A2 Microtech Pvt Ltd (A2Microtech), our Talwade Pune engineering center, co-founders Avinash Ghalme and Akash Chechare, GSM farm automation, and A2 Microtech Electronics.',
+    canonicalPath: '/about',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About A2 Microtech Pvt Ltd',
+        url: `${SITE_URL}/about`,
+        mainEntity: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About A2 Microtech', path: '/about' },
+      ]),
+    ],
+  });
 
   const storySection = useScrollReveal<HTMLDivElement>();
   const leadershipSection = useScrollReveal<HTMLDivElement>();
@@ -37,7 +53,7 @@ export function AboutPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* ── 1. CORPORATE ABOUT HERO ── */}
       <section className="relative w-full py-16 sm:py-24 bg-gradient-to-b from-[#0a1628] via-[#0f223f] to-[#132b4f] text-white border-b border-slate-800 overflow-hidden">
-        <div className="absolute inset-0 bg-tech-grid-dark opacity-30 pointer-events-none" />
+        <div className="absolute inset-0 tech-grid-dots-dark opacity-40 pointer-events-none" />
         
         <div className="container-app relative z-10 max-w-4xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300 mb-4">
@@ -93,9 +109,9 @@ export function AboutPage() {
               <div className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4 shadow-2xs">
                 <Radio className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
                     Agricultural Automation & Remote Control
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-600 mt-0.5">
                     Designing robust GSM cellular pump controllers so Indian farmers can toggle water pumps safely by mobile call or SMS, eliminating dangerous nighttime travel across fields.
                   </p>
@@ -105,9 +121,9 @@ export function AboutPage() {
               <div className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-4 shadow-2xs">
                 <Cpu className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
                     Hardware Supply & Student Project Enablement
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-600 mt-0.5">
                     Operating <strong>A2 Microtech Electronics</strong> to provide engineering students, polytechnics, and developers with genuine, pre-tested microcontrollers, sensors, and components with Cash on Delivery across India.
                   </p>
@@ -197,7 +213,7 @@ export function AboutPage() {
                       {/* Stylized Avatar Crest with Animated Ring */}
                       <div className="relative">
                         <div
-                          className={`flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl font-black text-xl sm:text-2xl text-white shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:rotate-1 ${
+                          className={`flex h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] items-center justify-center rounded-2xl font-black text-xl sm:text-2xl text-white shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:rotate-1 ${
                             idx === 0
                               ? 'bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900'
                               : 'bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900'

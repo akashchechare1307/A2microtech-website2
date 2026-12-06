@@ -17,33 +17,39 @@ import { useCart } from '@/context/CartContext';
 import { formatINR } from '@/lib/format';
 import { COMPANY } from '@/lib/company';
 import { ProductCard } from '@/components/ProductCard';
-import { GSM_PATH, isGsmProduct } from '@/lib/routes';
+import { GSM_PATH, isGsmProduct, productPath } from '@/lib/routes';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { getAllProducts, getProductBySlugOrId } from '@/lib/products';
 import { PincodeChecker } from '@/components/PincodeChecker';
 import { WishlistButton } from '@/components/WishlistButton';
+import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/seo';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addToCart, openCart } = useCart();
-  const [product, setProduct] = useState<Product | null>(null);
-  const [related, setRelated] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+
+  const initialProduct = slug ? getProductBySlugOrId(slug) || null : null;
+  const [product, setProduct] = useState<Product | null>(initialProduct);
+  const [related, setRelated] = useState<Product[]>(() =>
+    initialProduct
+      ? getAllProducts()
+          .filter((p) => p.category === initialProduct.category && p.id !== initialProduct.id)
+          .slice(0, 4)
+      : [],
+  );
+  const [loading, setLoading] = useState(!initialProduct && Boolean(slug));
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
     (async () => {
-      setLoading(true);
       setAdded(false);
       setQuantity(1);
-      let prod: Product | null = null;
-      if (slug) {
-        prod = getProductBySlugOrId(slug) || null;
-      }
+      let prod: Product | null = slug ? getProductBySlugOrId(slug) || null : null;
 
       if (!prod) {
+        setLoading(true);
         try {
           const { data } = await supabase
             .from('products')
@@ -77,10 +83,29 @@ export function ProductDetailPage() {
     })();
   }, [slug, navigate]);
 
-  usePageMeta(
-    product ? `${product.name} | A2 Microtech` : 'Product | A2 Microtech',
-    product?.description?.slice(0, 155) ?? undefined,
-  );
+  const canonical = product ? productPath(product) : `/products/${slug || ''}`;
+  usePageMeta({
+    title: product ? `${product.name} | A2 Microtech Electronics` : 'Product Not Found | A2 Microtech',
+    description: product
+      ? product.description?.slice(0, 155) ||
+        `Buy ${product.name} online from A2 Microtech Electronics, Pune with pan-India Cash on Delivery.`
+      : 'Requested electronic component could not be found.',
+    canonicalPath: canonical,
+    ogType: product ? 'product' : 'website',
+    ogImage: product?.image || undefined,
+    noindex: !product && !loading,
+    jsonLd: product
+      ? [
+          buildProductSchema(product, canonical),
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Electronics Store', path: '/electronics' },
+            { name: 'Products', path: '/products' },
+            { name: product.name, path: canonical },
+          ]),
+        ]
+      : undefined,
+  });
 
   const handleAddToCart = () => {
     if (!product) return;

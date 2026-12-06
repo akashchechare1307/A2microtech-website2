@@ -95,7 +95,7 @@ export function CorporateHeader() {
             : 'border-slate-800/80 bg-black'
         }`}
       >
-        <div className="container-app flex h-18 items-center justify-between gap-4">
+        <div className="container-app flex h-16 sm:h-[4.5rem] items-center justify-between gap-4">
           {/* Corporate Brand Logo */}
           <div className="flex items-center shrink-0">
             <Logo variant="dark" mode="corporate" to="/" />
@@ -158,6 +158,7 @@ export function CorporateHeader() {
               onClick={() => setMobileOpen((prev) => !prev)}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800 lg:hidden"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5 text-slate-200" />}
             </button>
@@ -172,7 +173,7 @@ export function CorporateHeader() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-slate-950/60 backdrop-blur-xs animate-fade-in"
+            className="absolute inset-0 bg-slate-950/75 backdrop-blur-xs animate-fade-in"
             onClick={() => setMobileOpen(false)}
           />
           <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-slate-950 border-l border-slate-800 p-6 text-white shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
@@ -194,26 +195,26 @@ export function CorporateHeader() {
                 setMobileOpen(false);
                 setSearchOpen(true);
               }}
-              className="mb-4 flex w-full items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-xs text-slate-300 hover:bg-slate-800"
+              className="mb-4 flex w-full items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-xs text-slate-200 hover:bg-slate-800"
             >
               <Search className="h-4 w-4 text-slate-400" />
               <span>Search 200+ components...</span>
             </button>
 
             {/* Division Banner in Drawer */}
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 mb-4">
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/50 p-3.5 mb-4">
               <div className="flex items-center gap-2 mb-1">
-                <span className="inline-block h-2 w-2 rounded-full bg-emerald-600" />
-                <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">
+                <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
                   Commercial Division
                 </span>
               </div>
-              <p className="text-xs font-bold text-slate-900">A2 Microtech Electronics</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">200+ components, GSM controllers & Cash on Delivery across India.</p>
+              <p className="text-xs font-bold text-white">A2 Microtech Electronics</p>
+              <p className="text-[11px] text-slate-300 mt-0.5">200+ components, GSM controllers &amp; Cash on Delivery across India.</p>
               <Link
                 to="/electronics"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 shadow-xs transition-colors"
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 shadow-xs transition-colors"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>Visit Electronics Store</span>
@@ -222,69 +223,44 @@ export function CorporateHeader() {
 
             {/* Corporate Nav Links */}
             <nav className="flex flex-col gap-1 text-sm font-semibold">
-              <NavLink
-                to="/"
-                end
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                Corporate Home
-              </NavLink>
-              <NavLink
-                to="/about"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                About Us
-              </NavLink>
-              <NavLink
-                to="/businesses"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                Our Businesses
-              </NavLink>
-              <NavLink
-                to="/solutions"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                Products & Solutions
-              </NavLink>
-              <NavLink
-                to="/portfolio"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                Projects / Portfolio
-              </NavLink>
-              <NavLink
-                to="/news"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                News & Updates
-              </NavLink>
-              <NavLink
-                to="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2 text-slate-700 hover:bg-slate-100"
-              >
-                Contact Us
-              </NavLink>
+              {[
+                { to: '/', label: 'Corporate Home', end: true },
+                { to: '/about', label: 'About Us', end: false },
+                { to: '/businesses', label: 'Our Businesses', end: false },
+                { to: '/solutions', label: 'Products & Solutions', end: false },
+                { to: '/portfolio', label: 'Projects / Portfolio', end: false },
+                { to: '/news', label: 'News & Updates', end: false },
+                { to: '/contact', label: 'Contact Us', end: false },
+              ].map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-3.5 py-2.5 transition-colors ${
+                      isActive
+                        ? 'bg-blue-600/20 text-blue-300 border border-blue-500/30 font-bold'
+                        : 'text-slate-200 hover:bg-slate-900 hover:text-white'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
             </nav>
 
             {/* Footer in Drawer */}
-            <div className="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-500">
-              <p className="font-bold text-slate-800">Corporate Technical Center</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">
+            <div className="mt-auto border-t border-slate-800 pt-4 text-xs text-slate-400">
+              <p className="font-bold text-white">Corporate Technical Center</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 Talwade, Pimpri-Chinchwad, Pune - 411062, Maharashtra
               </p>
               <a
                 href={`tel:${CORPORATE.contact.phones[0].replace(/\s/g, '')}`}
-                className="mt-3 flex items-center gap-2 rounded-xl bg-slate-100 p-2.5 font-bold text-slate-900"
+                className="mt-3 flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-2.5 font-bold text-white hover:bg-slate-800"
               >
-                <Phone className="h-4 w-4 text-emerald-600" />
+                <Phone className="h-4 w-4 text-emerald-400" />
                 <span>{CORPORATE.contact.phones[0]}</span>
               </a>
             </div>

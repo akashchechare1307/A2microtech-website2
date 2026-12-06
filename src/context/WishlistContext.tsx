@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface WishlistValue {
   ids: number[];
@@ -11,16 +11,23 @@ const KEY = 'a2microtech-wishlist';
 
 /** Wishlist is stored in this browser only (no accounts exist in the store). */
 export function WishlistProvider({ children }: { children: ReactNode }) {
-  const [ids, setIds] = useState<number[]>(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      return raw ? (JSON.parse(raw) as number[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [ids, setIds] = useState<number[]>([]);
+  const loadedRef = useRef(false);
 
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        setIds(JSON.parse(raw) as number[]);
+      }
+    } catch {
+      /* ignore */
+    }
+    loadedRef.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!loadedRef.current) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(ids));
     } catch {

@@ -8,7 +8,12 @@ import { ProductCard } from '@/components/ProductCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function WishlistPage() {
-  usePageMeta('Wishlist | A2 Microtech');
+  usePageMeta({
+    title: 'Wishlist | A2 Microtech',
+    description: 'Saved items in your A2 Microtech Electronics browser wishlist.',
+    canonicalPath: '/wishlist',
+    noindex: true,
+  });
   const { ids } = useWishlist();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);

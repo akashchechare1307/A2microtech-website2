@@ -9,12 +9,20 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '@/lib/company';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 
 export function ProjectIdeaPage() {
-  usePageMeta(
-    'Submit Custom Project Idea | Student & Farmer Electronics Guidance | A2 Microtech',
-    'Submit your custom electronic project requirement, college mini/major project idea, or farm automation concept. Get components, circuit diagrams, and WhatsApp guidance.'
-  );
+  usePageMeta({
+    title: 'Submit Custom Project Idea | Student & Farmer Electronics Guidance | A2 Microtech',
+    description:
+      'Submit your custom electronic project requirement, college mini/major project idea, or farm automation concept to A2 Microtech Pune for components and guidance.',
+    canonicalPath: '/request/project/idea',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Electronics Store', path: '/electronics' },
+      { name: 'Submit Project Requirement', path: '/request/project/idea' },
+    ]),
+  });
 
   const [formData, setFormData] = useState({
     name: '',

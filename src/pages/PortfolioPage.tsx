@@ -4,12 +4,19 @@ import { Cpu, ShieldCheck } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { CORPORATE, PORTFOLIO_PROJECTS } from '@/lib/corporateData';
 import { ProjectCard } from '@/components/ProjectCard';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 
 export function PortfolioPage() {
-  usePageMeta(
-    `Projects & Portfolio — Practical Engineering Implementations | ${CORPORATE.name}`,
-    `Review engineering case studies, field applications, and reference designs from A2 Microtech, including the GSM Agricultural Motor Controller.`
-  );
+  usePageMeta({
+    title: `Projects & Portfolio — Practical Engineering Implementations | ${CORPORATE.name}`,
+    description:
+      'Review engineering case studies, field applications, and reference designs from A2 Microtech, including the GSM Agricultural Motor Controller.',
+    canonicalPath: '/portfolio',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Projects & Portfolio', path: '/portfolio' },
+    ]),
+  });
 
   const [activeFilter, setActiveFilter] = useState<'all' | 'field' | 'prototype'>('all');
 

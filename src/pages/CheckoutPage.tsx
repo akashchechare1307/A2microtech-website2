@@ -23,6 +23,7 @@ import { supabase } from '@/lib/supabase';
 import { COMPANY } from '@/lib/company';
 import { saveStoredOrder } from '@/lib/products';
 import { openRazorpayCheckout, RAZORPAY_KEY_ID } from '@/lib/razorpay';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 interface FormData {
   firstName: string;
@@ -51,6 +52,12 @@ const EMPTY: FormData = {
 };
 
 export function CheckoutPage() {
+  usePageMeta({
+    title: 'Checkout | A2 Microtech Electronics',
+    description: 'Complete your A2 Microtech Electronics order with Cash on Delivery, UPI, or Razorpay.',
+    canonicalPath: '/checkout',
+    noindex: true,
+  });
   const { items, cartTotal, clearCart } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(EMPTY);

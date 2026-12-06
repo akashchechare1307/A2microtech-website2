@@ -40,6 +40,7 @@ import { useCart } from '@/context/CartContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
 import { useScrollReveal, useCountUp } from '@/hooks/useScrollReveal';
+import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
 
 /* ── Animated Counter Widget ── */
 function AnimatedStat({
@@ -122,15 +123,26 @@ function ValuePropCard({ item, index }: { item: ValuePropItem; index: number }) 
 }
 
 export function ElectronicsStorePage() {
-  usePageMeta(
-    `A2 Microtech Electronics — Official Store | An A2 Microtech business`,
-    'Explore 200+ tested electronic components, Arduino, ESP32, sensors, motors, and smart GSM motor controllers with Cash on Delivery across India from A2 Microtech Electronics.'
-  );
+  usePageMeta({
+    title: 'A2 Microtech Electronics — Official Store | 200+ Electronic Components & GSM Controllers',
+    description:
+      'Shop 200+ tested electronic components, Arduino, ESP32, sensors, motors, relays, and smart GSM motor controllers online with Cash on Delivery across India from A2 Microtech Electronics.',
+    canonicalPath: '/electronics',
+    keywords:
+      'A2 Microtech Electronics, electronic components store India, Arduino Pune, ESP32, GSM motor controller, COD electronics',
+    jsonLd: [
+      buildFaqSchema(COMPANY.faqs),
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Electronics Store', path: '/electronics' },
+      ]),
+    ],
+  });
 
   const { product: gsm } = useGsmProduct();
   const { addToCart } = useCart();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [products] = useState<Product[]>(() => getAllProducts());
+  const loading = false;
   const [activeTab, setActiveTab] = useState<'all' | 'boards' | 'sensors' | 'ics'>('all');
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -157,12 +169,7 @@ export function ElectronicsStorePage() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
-  // Fetch products
-  useEffect(() => {
-    const all = getAllProducts();
-    setProducts(all);
-    setLoading(false);
-  }, []);
+  // Fetch products (initialized synchronously for instant render & SSR)
 
   const filteredProducts = products
     .filter((p) => !isGsmProduct(p))
@@ -849,6 +856,8 @@ export function ElectronicsStorePage() {
                   className={`reveal ${faqSection.isVisible ? 'revealed' : ''} stagger-${index + 1} rounded-2xl border border-slate-200 bg-white overflow-hidden transition-all shadow-xs hover:shadow-md duration-300`}
                 >
                   <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className="flex w-full items-center justify-between p-4 sm:p-5 text-left text-xs sm:text-sm font-bold text-slate-900 hover:text-emerald-700 transition-colors"
                   >

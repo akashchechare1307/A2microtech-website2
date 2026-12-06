@@ -15,13 +15,23 @@ import { ProductCard } from '@/components/ProductCard';
 import { CATEGORIES, getAllProducts } from '@/lib/products';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
+import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name';
 
 export function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const category = searchParams.get('category') || '';
+  const query = searchParams.get('q') || '';
+
+  const [products, setProducts] = useState<Product[]>(() => {
+    const all = getAllProducts();
+    if (category && category !== 'All') {
+      return all.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+    }
+    return all;
+  });
+  const loading = false;
   const [showFilters, setShowFilters] = useState(false);
   const [sort, setSort] = useState<SortOption>('featured');
   const [inStockOnly, setInStockOnly] = useState(false);
@@ -30,21 +40,32 @@ export function ProductsPage() {
   const [loadError] = useState(false);
   const [bomModalOpen, setBomModalOpen] = useState(false);
 
-  const category = searchParams.get('category') || '';
-  const query = searchParams.get('q') || '';
-  usePageMeta(
-    `${category || 'All Components'} | A2 Microtech`,
-    `Shop ${category || 'electronic components and development boards'} online from A2 Microtech. Cash on Delivery across India.`,
-  );
+  usePageMeta({
+    title: `${category || 'All Electronic Components'} | A2 Microtech Electronics`,
+    description: `Shop ${category || '200+ tested electronic components, Arduino, ESP32, sensors, and GSM controllers'} online from A2 Microtech Electronics with Cash on Delivery across India.`,
+    canonicalPath: '/products',
+    noindex: Boolean(query),
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: category ? `${category} — A2 Microtech Electronics` : 'Electronic Components Catalog — A2 Microtech',
+        url: `${SITE_URL}/products`,
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Electronics Store', path: '/electronics' },
+        { name: category || 'Products', path: '/products' },
+      ]),
+    ],
+  });
 
   useEffect(() => {
-    setLoading(true);
     let all = getAllProducts();
     if (category && category !== 'All') {
       all = all.filter((p) => p.category.toLowerCase() === category.toLowerCase());
     }
     setProducts(all);
-    setLoading(false);
   }, [category]);
 
   const filtered = useMemo(() => {

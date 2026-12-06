@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /Order
+Disallow: /myorders
+Disallow: /order/
+Disallow: /order-confirmation
+Disallow: /order-success
+Disallow: /wishlist
+Disallow: /app/search
+
+Sitemap: https://a2microtech.in/sitemap.xml

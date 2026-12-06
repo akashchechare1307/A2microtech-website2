@@ -10,12 +10,19 @@ import {
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { CORPORATE, BUSINESS_DIVISIONS } from '@/lib/corporateData';
 import { DivisionCard } from '@/components/DivisionCard';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 
 export function BusinessesPage() {
-  usePageMeta(
-    `Our Businesses — Business Divisions of ${CORPORATE.name}`,
-    `Discover the business divisions of A2 Microtech, including A2 Microtech Electronics (our e-commerce division) and engineering prototyping solutions.`
-  );
+  usePageMeta({
+    title: `Our Businesses — Business Divisions of ${CORPORATE.name}`,
+    description:
+      'Discover the business divisions of A2 Microtech (A2Microtech), including A2 Microtech Electronics e-commerce store and applied engineering prototyping.',
+    canonicalPath: '/businesses',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Our Businesses', path: '/businesses' },
+    ]),
+  });
 
   const activeDivisions = BUSINESS_DIVISIONS.filter((d) => d.status === 'Active Division');
   const futureDivisions = BUSINESS_DIVISIONS.filter((d) => d.status !== 'Active Division');

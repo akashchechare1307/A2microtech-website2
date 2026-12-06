@@ -9,12 +9,19 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { CORPORATE, COMPANY_UPDATES } from '@/lib/corporateData';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 
 export function NewsPage() {
-  usePageMeta(
-    `News & Updates — Corporate Announcements | ${CORPORATE.name}`,
-    `Stay informed with official corporate announcements, division updates, and technology releases from A2 Microtech.`
-  );
+  usePageMeta({
+    title: `News & Updates — Corporate Announcements | ${CORPORATE.name}`,
+    description:
+      'Stay informed with official corporate announcements, division updates, and technology releases from A2 Microtech and A2 Microtech Electronics.',
+    canonicalPath: '/news',
+    jsonLd: buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'News & Updates', path: '/news' },
+    ]),
+  });
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 

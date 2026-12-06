@@ -26,8 +26,11 @@ import { formatINR } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import type { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
-import { useGsmProduct } from '@/hooks/useGsmProduct';
+import { useGsmProduct, DEFAULT_GSM_PRODUCT } from '@/hooks/useGsmProduct';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { getAllProducts } from '@/lib/products';
+import { GSM_PATH } from '@/lib/routes';
+import { buildBreadcrumbSchema, buildFaqSchema, buildProductSchema } from '@/lib/seo';
 import { GsmImage } from '@/components/GsmImage';
 import { ProductCard } from '@/components/ProductCard';
 import { WishlistButton } from '@/components/WishlistButton';
@@ -82,14 +85,44 @@ const FARMER_REVIEWS = [
 type StarterType = 'dol' | 'stardelta' | 'submersible';
 
 export function GsmProductPage() {
-  usePageMeta(GSM.seoTitle, GSM.seoDescription);
   const { product, loading } = useGsmProduct();
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
+  const activeProduct = product || DEFAULT_GSM_PRODUCT;
+  usePageMeta({
+    title: GSM.seoTitle,
+    description: GSM.seoDescription,
+    canonicalPath: GSM_PATH,
+    ogType: 'product',
+    ogImage: activeProduct.image || '/products/gsm-motor-controller.jpg',
+    keywords:
+      'A2 Microtech GSM motor controller, agricultural pump starter, mobile pump controller Pune, GSM water pump starter India, 3 phase motor GSM starter',
+    jsonLd: [
+      buildProductSchema(activeProduct, GSM_PATH, {
+        description: GSM.seoDescription,
+        reviews: FARMER_REVIEWS.map((r) => ({
+          author: r.name,
+          ratingValue: r.rating,
+          reviewBody: r.comment,
+        })),
+      }),
+      buildFaqSchema(GSM.faq),
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Electronics Store', path: '/electronics' },
+        { name: GSM.name, path: GSM_PATH },
+      ]),
+    ],
+  });
+
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [related, setRelated] = useState<Product[]>([]);
+  const [related, setRelated] = useState<Product[]>(() =>
+    getAllProducts()
+      .filter((p) => ['Motors', 'IOT & Wireless', 'Development Boards'].includes(p.category) && p.id !== DEFAULT_GSM_PRODUCT.id)
+      .slice(0, 4),
+  );
   const [open, setOpen] = useState<number | null>(0);
   const [selectedStarter, setSelectedStarter] = useState<StarterType>('dol');
   const [enq, setEnq] = useState({ name: '', phone: '', message: '' });
@@ -100,39 +133,20 @@ export function GsmProductPage() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
-        .from('products')
-        .select('*')
-        .in('category', ['Motors', 'IOT & Wireless', 'Development Boards'])
-        .limit(8);
-      if (data) setRelated((data as Product[]).filter((p) => p.id !== product?.id).slice(0, 4));
+      try {
+        const { data } = await supabase
+          .from('products')
+          .select('*')
+          .in('category', ['Motors', 'IOT & Wireless', 'Development Boards'])
+          .limit(8);
+        if (data && data.length > 0) {
+          setRelated((data as Product[]).filter((p) => p.id !== product?.id).slice(0, 4));
+        }
+      } catch {
+        // Fallback already initialized synchronously
+      }
     })();
   }, [product?.id]);
-
-  useEffect(() => {
-    if (!product) return;
-    const el = document.createElement('script');
-    el.type = 'application/ld+json';
-    el.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      brand: { '@type': 'Brand', name: GSM.brand },
-      description: GSM.seoDescription,
-      image: product.image || undefined,
-      sku: product.sku || undefined,
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: Number(product.price),
-        availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      },
-    });
-    document.head.appendChild(el);
-    return () => {
-      document.head.removeChild(el);
-    };
-  }, [product]);
 
   const handleAdd = () => {
     if (!product) return;

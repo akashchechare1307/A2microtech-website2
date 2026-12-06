@@ -12,7 +12,12 @@ import { COMPANY } from '@/lib/company';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function MyOrdersPage() {
-  usePageMeta('My Orders & Tracking | A2 Microtech', 'View and track your electronic component orders and invoices.');
+  usePageMeta({
+    title: 'My Orders & Tracking | A2 Microtech',
+    description: 'View and track your electronic component orders and invoices.',
+    canonicalPath: '/myorders',
+    noindex: true,
+  });
   const [orders, setOrders] = useState<StoredOrder[]>([]);
   const navigate = useNavigate();
 

@@ -19,6 +19,7 @@ import {
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { CORPORATE } from '@/lib/corporateData';
 import { supabase } from '@/lib/supabase';
+import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 type InquiryType =
   | 'general'
@@ -27,10 +28,25 @@ type InquiryType =
   | 'engineering-project';
 
 export function ContactPage() {
-  usePageMeta(
-    `Contact & Inquiries — Corporate Office Pune | ${CORPORATE.name}`,
-    `Connect with A2 Microtech in Talwade, Pune for corporate inquiries, electronics product support, partnerships, or custom engineering solutions.`
-  );
+  usePageMeta({
+    title: `Contact & Inquiries — Talwade, Pune | ${CORPORATE.name}`,
+    description:
+      'Connect with A2 Microtech (A2Microtech) in Talwade, Pune for corporate inquiries, electronics store order support, GSM motor controller questions, or custom hardware engineering.',
+    canonicalPath: '/contact',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'Contact A2 Microtech Pvt Ltd',
+        url: `${SITE_URL}/contact`,
+        mainEntity: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Contact Us', path: '/contact' },
+      ]),
+    ],
+  });
 
   const [searchParams] = useSearchParams();
   const initialInquiry = (searchParams.get('inquiry') || 'general') as InquiryType;

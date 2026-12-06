@@ -3,10 +3,11 @@ import { Home, ShoppingBag, Search } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function NotFoundPage() {
-  usePageMeta(
-    'Page Not Found (404) | A2 Microtech',
-    'The requested page could not be found on A2 Microtech corporate portal or store.'
-  );
+  usePageMeta({
+    title: 'Page Not Found (404) | A2 Microtech',
+    description: 'The requested page could not be found on A2 Microtech corporate portal or store.',
+    noindex: true,
+  });
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center bg-slate-50 py-16 px-4">

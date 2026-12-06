@@ -27,10 +27,12 @@ export function OrderDetailPage() {
   const [order, setOrder] = useState<StoredOrder | null>(null);
   const [copied, setCopied] = useState(false);
 
-  usePageMeta(
-    order ? `Order ${order.orderNumber} | A2 Microtech` : 'Order Tracking | A2 Microtech',
-    'Track your order status and view GST invoice.'
-  );
+  usePageMeta({
+    title: order ? `Order ${order.orderNumber} | A2 Microtech` : 'Order Tracking | A2 Microtech',
+    description: 'Track your order status and view GST invoice.',
+    canonicalPath: '/myorders',
+    noindex: true,
+  });
 
   useEffect(() => {
     if (!id) return;

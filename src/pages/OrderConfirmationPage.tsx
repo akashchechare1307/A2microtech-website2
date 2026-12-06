@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Package, ArrowRight, Copy } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { formatINR } from '@/lib/format';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 interface OrderDetail {
   order_number: string;
@@ -15,6 +16,12 @@ interface OrderDetail {
 }
 
 export function OrderConfirmationPage() {
+  usePageMeta({
+    title: 'Order Confirmation | A2 Microtech Electronics',
+    description: 'Your A2 Microtech Electronics order confirmation details.',
+    canonicalPath: '/order-confirmation',
+    noindex: true,
+  });
   const [searchParams] = useSearchParams();
   const orderNumber = searchParams.get('order') || '';
   const [order, setOrder] = useState<OrderDetail | null>(null);

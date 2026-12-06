@@ -10,34 +10,43 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { CORPORATE, FAQ_CORPORATE } from '@/lib/corporateData';
+import { FAQ_CORPORATE } from '@/lib/corporateData';
 import { COMPANY } from '@/lib/company';
 import { GSM_PATH } from '@/lib/routes';
+import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
 
 export function CorporateHomePage() {
-  usePageMeta(
-    `${CORPORATE.name} — Hardware Engineering & Electronic Components`,
-    CORPORATE.subheadline
-  );
+  usePageMeta({
+    title: 'A2 Microtech (A2Microtech) — Hardware Engineering, GSM Controllers & Electronics Store | Pune',
+    description:
+      'Official website of A2 Microtech Pvt Ltd in Talwade, Pune. Makers of A2 Microtech GSM Smart Agricultural Motor Controllers and A2 Microtech Electronics store with 200+ tested boards, sensors, Arduino & ESP32 parts (Cash on Delivery across India).',
+    canonicalPath: '/',
+    keywords:
+      'A2 Microtech, A2Microtech, A2 Microtech Electronics, A2 Microtech Pune, A2 Microtech Pvt Ltd, GSM motor controller, agricultural pump controller, electronic components store India',
+    jsonLd: [
+      buildFaqSchema(FAQ_CORPORATE.slice(0, 4)),
+      buildBreadcrumbSchema([{ name: 'Home', path: '/' }]),
+    ],
+  });
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen bg-black text-slate-100">
       {/* ── 1. HERO HEADER SECTION ── */}
-      <section className="relative bg-black text-white pt-20 pb-20 sm:pt-24 sm:pb-24 text-center border-b border-slate-800">
+      <section className="relative bg-black text-white pt-16 pb-16 sm:pt-24 sm:pb-24 text-center border-b border-slate-800 tech-grid-dots-dark">
         <div className="container-app relative z-10 max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/60 px-4 py-1.5 text-xs font-mono font-semibold text-blue-300 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/70 px-4 py-1.5 text-xs font-mono font-semibold text-blue-300 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>PHYSICS-DRIVEN HARDWARE · PUNE, INDIA</span>
+            <span>A2 MICROTECH (A2MICROTECH) · TALWADE, PUNE, INDIA</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white font-heading leading-[1.08]">
-            Applied Hardware Engineering &amp; Autonomous Electronics
+            A2 Microtech — Applied Hardware Engineering &amp; Autonomous Electronics
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal">
-            Headquartered in Talwade, Pune, <strong>A2 Microtech</strong> engineers smart agricultural GSM motor controllers for Indian farmers and supplies 200+ tested development boards, sensors, and robotics modules with pan-India Cash on Delivery.
+            Headquartered in Talwade, Pune, <strong>A2 Microtech Pvt Ltd</strong> (<strong>A2Microtech</strong>) engineers smart agricultural GSM motor controllers for Indian farmers and operates the <strong>A2 Microtech Electronics</strong> store supplying 200+ tested development boards, sensors, and robotics modules with pan-India Cash on Delivery.
           </p>
 
           {/* Primary Action CTAs */}
@@ -57,6 +66,13 @@ export function CorporateHomePage() {
             >
               <Radio className="h-4 w-4 text-emerald-400" />
               <span>GSM Controller (शेतकरी)</span>
+            </Link>
+
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-200 px-5 py-3.5 text-xs sm:text-sm font-bold transition-all"
+            >
+              <span>About A2 Microtech</span>
             </Link>
           </div>
         </div>
@@ -214,6 +230,8 @@ export function CorporateHomePage() {
               <div key={f.q}>
                 <button
                   type="button"
+                  aria-expanded={openFaq === i}
+                  aria-controls={`home-faq-${i}`}
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="flex w-full items-center justify-between gap-4 p-5 text-left text-xs sm:text-sm font-bold text-white hover:bg-slate-800/60 transition-colors"
                 >
@@ -225,7 +243,7 @@ export function CorporateHomePage() {
                   />
                 </button>
                 {openFaq === i && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 bg-slate-950/40">
+                  <div id={`home-faq-${i}`} className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 bg-slate-950/40">
                     {f.a}
                   </div>
                 )}
