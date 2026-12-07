@@ -19,6 +19,8 @@ import {
   Copy,
   Database,
   ExternalLink,
+  Users,
+  UserCheck,
 } from 'lucide-react';
 import type { Product } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
@@ -29,7 +31,16 @@ import type { ProductUpsertInput, SiteConfig } from '@/lib/storeConfig';
 import { supabase } from '@/lib/supabase';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-type AdminTab = 'products' | 'website' | 'orders';
+type AdminTab = 'products' | 'website' | 'orders' | 'users';
+
+interface UserAccountRow {
+  id: string;
+  email: string;
+  full_name: string | null;
+  phone: string | null;
+  role: 'customer' | 'admin';
+  created_at: string;
+}
 
 interface OrderRecord {
   id: string;
@@ -343,6 +354,9 @@ export function AdminPage() {
   const [cmsForm, setCmsForm] = useState<SiteConfig>(siteConfig);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
+  const [usersList, setUsersList] = useState<UserAccountRow[]>([]);
+  const [loadingUsers, setLoadingUsers] = useState(false);
+  const [promoteEmail, setPromoteEmail] = useState('');
 
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
@@ -375,11 +389,31 @@ export function AdminPage() {
     }
   }, []);
 
+  const loadUsers = useCallback(async () => {
+    setLoadingUsers(true);
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, email, full_name, phone, role, created_at')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (!error && data) {
+        setUsersList(data as UserAccountRow[]);
+      }
+    } catch {
+      // Handled gracefully
+    } finally {
+      setLoadingUsers(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (isAdmin && tab === 'orders') {
       void loadOrders();
+    } else if (isAdmin && tab === 'users') {
+      void loadUsers();
     }
-  }, [isAdmin, tab, loadOrders]);
+  }, [isAdmin, tab, loadOrders, loadUsers]);
 
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -615,6 +649,48 @@ export function AdminPage() {
     }
   };
 
+  const handleSetUserRole = async (targetEmail: string, nextRole: 'admin' | 'customer') => {
+    const cleanEmail = targetEmail.trim().toLowerCase();
+    if (!cleanEmail) return;
+    if (cleanEmail === (user?.email || '').toLowerCase() && nextRole !== 'admin') {
+      showToast('err', 'You cannot remove your own admin role while signed in.');
+      return;
+    }
+
+    setBusyKey(`role-${cleanEmail}`);
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({ role: nextRole })
+      .ilike('email', cleanEmail)
+      .select('id, email, full_name, phone, role, created_at');
+    setBusyKey(null);
+
+    if (error) {
+      showToast('err', `Role update failed: ${error.message}`);
+      return;
+    }
+    if (!data || data.length === 0) {
+      showToast(
+        'err',
+        `No registered account found for "${cleanEmail}". Ask them to sign up on /login first.`,
+      );
+      return;
+    }
+
+    setPromoteEmail('');
+    setUsersList((prev) => {
+      const updatedMap = new Map(prev.map((u) => [u.id, u]));
+      for (const row of data as UserAccountRow[]) {
+        updatedMap.set(row.id, row);
+      }
+      return Array.from(updatedMap.values());
+    });
+    showToast(
+      'ok',
+      `${cleanEmail} is now ${nextRole === 'admin' ? 'an Administrator' : 'a Customer'}.`,
+    );
+  };
+
   const dbSyncedCount = products.filter((p) => Boolean(p.dbId)).length;
 
   return (
@@ -719,6 +795,19 @@ export function AdminPage() {
           >
             <ClipboardList className="h-4 w-4 text-amber-400" />
             <span>Customer Orders</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab('users')}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
+              tab === 'users'
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Users className="h-4 w-4 text-purple-400" />
+            <span>Users &amp; Admin Access</span>
           </button>
         </div>
 
@@ -1314,6 +1403,146 @@ export function AdminPage() {
                 </table>
               </div>
             )}
+          </div>
+        )}
+
+        {/* ── TAB 4: USERS & ADMIN ACCESS ── */}
+        {tab === 'users' && (
+          <div className="space-y-4">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-black text-slate-900">
+                    Grant Admin Access by Email
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    The person must first create an account on <code className="rounded bg-slate-100 px-1 py-0.5">/login</code>, then enter their email below to grant Admin access.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadUsers()}
+                  className="btn-secondary !py-1.5 !px-3 text-xs"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>Reload Users</span>
+                </button>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void handleSetUserRole(promoteEmail, 'admin');
+                }}
+                className="flex flex-wrap gap-2.5 pt-1"
+              >
+                <input
+                  type="email"
+                  required
+                  value={promoteEmail}
+                  onChange={(e) => setPromoteEmail(e.target.value)}
+                  placeholder="Enter registered user email (e.g. partner@a2microtech.in)"
+                  className="input-field flex-1 min-w-[240px] text-xs"
+                />
+                <button
+                  type="submit"
+                  disabled={Boolean(busyKey)}
+                  className="btn-primary !py-2.5 px-5 text-xs"
+                >
+                  <UserCheck className="h-4 w-4" />
+                  <span>Grant Admin Access</span>
+                </button>
+              </form>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+              <div className="border-b border-slate-100 p-5">
+                <h3 className="text-sm font-black text-slate-900">
+                  Registered Users ({usersList.length})
+                </h3>
+              </div>
+
+              {loadingUsers ? (
+                <div className="p-12 flex justify-center">
+                  <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
+                </div>
+              ) : usersList.length === 0 ? (
+                <div className="p-10 text-center text-xs text-slate-500">
+                  No user profiles found yet.
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      <tr>
+                        <th className="py-3 px-4">User</th>
+                        <th className="py-3 px-4">Phone</th>
+                        <th className="py-3 px-4">Role</th>
+                        <th className="py-3 px-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {usersList.map((u) => {
+                        const isSelf = u.id === user.id;
+                        const rowBusy = busyKey === `role-${u.email.toLowerCase()}`;
+                        return (
+                          <tr key={u.id} className="hover:bg-slate-50/70">
+                            <td className="py-3 px-4">
+                              <p className="font-bold text-slate-900">
+                                {u.full_name || u.email.split('@')[0]}
+                                {isSelf && (
+                                  <span className="ml-1.5 text-[10px] font-bold text-blue-600">
+                                    (You)
+                                  </span>
+                                )}
+                              </p>
+                              <p className="text-[11px] text-slate-500">{u.email}</p>
+                            </td>
+                            <td className="py-3 px-4 font-mono text-slate-600">
+                              {u.phone || '—'}
+                            </td>
+                            <td className="py-3 px-4">
+                              <span
+                                className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                                  u.role === 'admin'
+                                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {u.role}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              {isSelf ? (
+                                <span className="text-[11px] text-slate-400">Active Admin</span>
+                              ) : u.role === 'admin' ? (
+                                <button
+                                  type="button"
+                                  disabled={rowBusy}
+                                  onClick={() => void handleSetUserRole(u.email, 'customer')}
+                                  className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 text-[11px] font-bold"
+                                >
+                                  Demote to Customer
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  disabled={rowBusy}
+                                  onClick={() => void handleSetUserRole(u.email, 'admin')}
+                                  className="rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-400 px-3 py-1.5 text-[11px] font-bold"
+                                >
+                                  Make Admin
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>
