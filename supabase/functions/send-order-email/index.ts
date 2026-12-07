@@ -211,12 +211,31 @@ Deno.serve(async (req: Request) => {
           order: verifiedOrder,
         }),
       });
+      if (hookRes.url.includes("accounts.google.com")) {
+        return new Response(
+          JSON.stringify({
+            delivered: false,
+            via: "webhook",
+            reason: "Google Apps Script returned a login screen. Redeploy the Web App with 'Who has access: Anyone' and update ORDER_WEBHOOK_URL.",
+          }),
+          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
       if (hookRes.ok) {
         return new Response(
           JSON.stringify({ delivered: true, via: "webhook", recipientsCount: recipients.length }),
           { headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
+      const hookErr = await hookRes.text();
+      return new Response(
+        JSON.stringify({
+          delivered: false,
+          via: "webhook",
+          reason: `Webhook failed (${hookRes.status}): ${hookErr.slice(0, 160)}`,
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
 
     // 2. Brevo Transactional Email API (300/day free, sends to any recipient)

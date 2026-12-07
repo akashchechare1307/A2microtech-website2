@@ -552,6 +552,7 @@ export function AdminPage() {
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
   const [copiedSql, setCopiedSql] = useState(false);
+  const [copiedScript, setCopiedScript] = useState(false);
 
   useEffect(() => {
     setCmsForm(siteConfig);
@@ -1683,18 +1684,89 @@ export function AdminPage() {
                 </p>
                 {testEmailFeedback && (
                   <div
-                    className={`rounded-xl border p-3 text-xs font-semibold flex items-start gap-2 ${
+                    className={`rounded-xl border p-3.5 text-xs space-y-2 ${
                       testEmailFeedback.ok
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900 font-semibold'
                         : 'border-amber-300 bg-amber-50 text-amber-950'
                     }`}
                   >
-                    {testEmailFeedback.ok ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    ) : (
-                      <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 font-semibold">
+                      {testEmailFeedback.ok ? (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      ) : (
+                        <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                      )}
+                      <span>{testEmailFeedback.msg}</span>
+                    </div>
+                    {!testEmailFeedback.ok && (
+                      <div className="rounded-lg border border-amber-200 bg-white p-3 space-y-2 text-[11px] text-slate-700">
+                        <p className="font-bold text-slate-900">
+                          Quick 1-Minute Free Gmail Activation (No API Account Needed):
+                        </p>
+                        <ol className="list-decimal pl-4 space-y-1">
+                          <li>
+                            Open{' '}
+                            <a
+                              href="https://script.google.com/home/start"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-bold text-emerald-700 hover:underline"
+                            >
+                              script.google.com
+                            </a>{' '}
+                            → click <strong>New project</strong> → click <strong>Copy Gmail Script</strong> below and paste it.
+                          </li>
+                          <li>
+                            Click <strong>Deploy → New deployment → Web app</strong> → set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong> → click <strong>Deploy</strong> and copy the Web App URL.
+                          </li>
+                          <li>
+                            Open{' '}
+                            <a
+                              href={`https://supabase.com/dashboard/project/${new URL(SUPABASE_URL).hostname.split('.')[0]}/functions/secrets`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-bold text-emerald-700 hover:underline"
+                            >
+                              Supabase Edge Function Secrets
+                            </a>{' '}
+                            → add secret <code className="rounded bg-slate-100 px-1 py-0.5 font-mono">ORDER_WEBHOOK_URL</code> = that URL, then re-test above.
+                          </li>
+                        </ol>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const gasCode = `function doPost(e) {\n  const data = JSON.parse(e.postData.contents);\n  MailApp.sendEmail({\n    to: data.to || 'akashchechare9937@gmail.com, avinashghalme8@gmail.com',\n    subject: data.subject,\n    htmlBody: data.html,\n  });\n  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);\n}`;
+                              navigator.clipboard.writeText(gasCode);
+                              setCopiedScript(true);
+                              setTimeout(() => setCopiedScript(false), 2500);
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 text-white px-3 py-1.5 font-bold hover:bg-slate-800"
+                          >
+                            <Copy className="h-3 w-3" />
+                            <span>{copiedScript ? 'Copied Gmail Script!' : 'Copy Gmail Script'}</span>
+                          </button>
+                          <a
+                            href="https://script.google.com/home/start"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-800 hover:bg-slate-50"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                            <span>Open script.google.com</span>
+                          </a>
+                          <a
+                            href={`https://supabase.com/dashboard/project/${new URL(SUPABASE_URL).hostname.split('.')[0]}/functions/secrets`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 text-white px-3 py-1.5 font-bold hover:bg-emerald-700"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                            <span>Open Supabase Secrets</span>
+                          </a>
+                        </div>
+                      </div>
                     )}
-                    <span>{testEmailFeedback.msg}</span>
                   </div>
                 )}
               </div>
