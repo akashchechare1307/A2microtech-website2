@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
-    let adminEmails = new Set<string>(
+    const adminEmails = new Set<string>(
       (body.recipientEmails || [])
         .map((e) => e.trim().toLowerCase())
         .filter((e) => e.includes("@")),
@@ -75,7 +75,6 @@ Deno.serve(async (req: Request) => {
     if (supabaseUrl && serviceRoleKey) {
       const adminClient = createClient(supabaseUrl, serviceRoleKey);
 
-      // Load all verified admins from profiles
       const { data: adminProfiles } = await adminClient
         .from("profiles")
         .select("email")
@@ -89,7 +88,6 @@ Deno.serve(async (req: Request) => {
         }
       }
 
-      // If real order (not synthetic test), fetch authoritative row from orders + order_items
       if (!body.isTest) {
         const { data: dbOrder } = await adminClient
           .from("orders")
@@ -155,6 +153,7 @@ Deno.serve(async (req: Request) => {
       )
       .join("");
 
+    const subject = `${verifiedOrder.isTest ? "[TEST] " : ""}New Order ${verifiedOrder.orderNumber} — ${formatRupees(Number(verifiedOrder.total || 0))}`;
     const html = `
       <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
         <div style="background:#0f172a;color:#ffffff;padding:20px 24px;">
@@ -198,31 +197,100 @@ Deno.serve(async (req: Request) => {
       </div>
     `;
 
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") || "A2 Microtech Orders <onboarding@resend.dev>";
-
-    if (resendApiKey) {
-      const resendRes = await fetch("https://api.resend.com/emails", {
+    // 1. Custom HTTP Webhook / Google Apps Script URL (free unlimited Gmail dispatch)
+    const webhookUrl = Deno.env.get("ORDER_WEBHOOK_URL")?.trim();
+    if (webhookUrl) {
+      const hookRes = await fetch(webhookUrl, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: fromEmail,
-          to: recipients,
-          subject: `${verifiedOrder.isTest ? "[TEST] " : ""}New Order ${verifiedOrder.orderNumber} — ${formatRupees(Number(verifiedOrder.total || 0))}`,
+          to: recipients.join(","),
+          recipients,
+          subject,
           html,
+          order: verifiedOrder,
         }),
       });
+      if (hookRes.ok) {
+        return new Response(
+          JSON.stringify({ delivered: true, via: "webhook", recipientsCount: recipients.length }),
+          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+    }
 
-      if (resendRes.ok) {
+    // 2. Brevo Transactional Email API (300/day free, sends to any recipient)
+    const brevoApiKey = Deno.env.get("BREVO_API_KEY")?.trim();
+    if (brevoApiKey) {
+      const senderEmail = Deno.env.get("SENDER_EMAIL")?.trim() || recipients[0];
+      const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "api-key": brevoApiKey,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          sender: { name: "A2 Microtech Orders", email: senderEmail },
+          to: recipients.map((email) => ({ email })),
+          subject,
+          htmlContent: html,
+        }),
+      });
+      if (brevoRes.ok) {
+        return new Response(
+          JSON.stringify({ delivered: true, via: "brevo", recipientsCount: recipients.length }),
+          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      const brevoErr = await brevoRes.text();
+      return new Response(
+        JSON.stringify({ delivered: false, via: "brevo", reason: brevoErr }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // 3. Resend API (per official Supabase Edge Function pattern)
+    const resendApiKey = Deno.env.get("RESEND_API_KEY")?.trim();
+    const fromEmail = Deno.env.get("RESEND_FROM_EMAIL")?.trim() || "A2 Microtech Orders <onboarding@resend.dev>";
+
+    if (resendApiKey) {
+      const sendViaResend = async (toList: string[]) =>
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: toList,
+            subject,
+            html,
+          }),
+        });
+
+      const primaryRes = await sendViaResend(recipients);
+      if (primaryRes.ok) {
         return new Response(
           JSON.stringify({ delivered: true, via: "resend", recipientsCount: recipients.length }),
           { headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
-      const errText = await resendRes.text();
+
+      // If unverified Resend sandbox blocks multiple recipients, retry sending per-recipient so owner still receives it
+      const errText = await primaryRes.text();
+      if (recipients.length > 1) {
+        const individualResults = await Promise.all(recipients.map((email) => sendViaResend([email])));
+        const deliveredCount = individualResults.filter((r) => r.ok).length;
+        if (deliveredCount > 0) {
+          return new Response(
+            JSON.stringify({ delivered: true, via: "resend", recipientsCount: deliveredCount }),
+            { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+          );
+        }
+      }
+
       return new Response(
         JSON.stringify({ delivered: false, via: "resend", reason: errText }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } },
@@ -230,7 +298,10 @@ Deno.serve(async (req: Request) => {
     }
 
     return new Response(
-      JSON.stringify({ delivered: false, reason: "RESEND_API_KEY secret not set" }),
+      JSON.stringify({
+        delivered: false,
+        reason: "No email provider secret set on Supabase (add BREVO_API_KEY, RESEND_API_KEY, or ORDER_WEBHOOK_URL in Edge Function Secrets).",
+      }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (err) {

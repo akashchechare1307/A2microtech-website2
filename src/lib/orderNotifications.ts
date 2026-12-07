@@ -109,21 +109,28 @@ export async function notifyAdminsOfNewOrder(
       ? payload.recipientEmails
       : DEFAULT_ALERT_EMAILS;
 
-  // 1. Prefer Supabase Edge Function when deployed and configured with RESEND_API_KEY
+  // 1. Prefer Supabase Edge Function (Brevo, Resend, or Webhook secrets)
+  let edgeReason = '';
   try {
     const { data, error } = await supabase.functions.invoke('send-order-email', {
       body: { ...payload, recipientEmails: recipients },
     });
-    if (!error && data && (data as { delivered?: boolean }).delivered) {
+    const edgeData = data as { delivered?: boolean; via?: string; recipientsCount?: number; reason?: string } | null;
+    if (!error && edgeData?.delivered) {
       return {
         sent: true,
         via: 'supabase-edge',
         recipients,
-        message: `Order alert sent via Supabase Edge Function to ${recipients.join(', ')}.`,
+        message: `Order alert email sent via ${edgeData.via || 'Supabase Edge Function'} (${edgeData.recipientsCount ?? recipients.length} recipient${(edgeData.recipientsCount ?? recipients.length) === 1 ? '' : 's'}).`,
       };
     }
-  } catch {
-    // Fall through cleanly to FormSubmit notification channel
+    if (edgeData?.reason) {
+      edgeReason = edgeData.reason;
+    } else if (error?.message) {
+      edgeReason = error.message;
+    }
+  } catch (err) {
+    edgeReason = err instanceof Error ? err.message : 'Edge function unreachable';
   }
 
   // 2. Fallback: FormSubmit AJAX endpoint per admin inbox
@@ -154,6 +161,8 @@ export async function notifyAdminsOfNewOrder(
     sent: false,
     via: 'none',
     recipients,
-    message: 'Could not reach email notification endpoint right now.',
+    message: edgeReason
+      ? `${edgeReason} (FormSubmit fallback server is also offline right now.)`
+      : 'Email provider not configured in Supabase Edge Function Secrets yet (and FormSubmit.co is offline).',
   };
 }

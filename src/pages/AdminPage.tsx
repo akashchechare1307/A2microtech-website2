@@ -541,6 +541,10 @@ export function AdminPage() {
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
   const [orderSearch, setOrderSearch] = useState('');
   const [testingEmail, setTestingEmail] = useState(false);
+  const [testEmailFeedback, setTestEmailFeedback] = useState<{
+    ok: boolean;
+    msg: string;
+  } | null>(null);
   const [usersList, setUsersList] = useState<UserAccountRow[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [promoteEmail, setPromoteEmail] = useState('');
@@ -903,6 +907,7 @@ export function AdminPage() {
 
   const handleTestOrderEmail = async () => {
     setTestingEmail(true);
+    setTestEmailFeedback(null);
     try {
       const res = await notifyAdminsOfNewOrder({
         orderNumber: 'A2-TEST-EMAIL',
@@ -927,13 +932,16 @@ export function AdminPage() {
         recipientEmails: parseAdminAlertEmails(cmsForm.commerce.orderAlertEmails),
         isTest: true,
       });
+      setTestEmailFeedback({ ok: res.sent, msg: res.message });
       if (res.sent) {
         showToast('ok', res.message);
       } else {
         showToast('err', res.message);
       }
     } catch {
-      showToast('err', 'Failed to send test order notification.');
+      const msg = 'Failed to send test order notification.';
+      setTestEmailFeedback({ ok: false, msg });
+      showToast('err', msg);
     } finally {
       setTestingEmail(false);
     }
@@ -1662,8 +1670,33 @@ export function AdminPage() {
                   </button>
                 </div>
                 <p className="text-[11px] text-slate-500">
-                  Every new order emails product items, quantities, total price, phone, and full delivery address to these emails. Click <strong>Send Test Order Alert</strong> once and confirm the FormSubmit activation email in each admin Gmail inbox (or set <code className="rounded bg-slate-100 px-1 py-0.5">RESEND_API_KEY</code> in Supabase Secrets).
+                  Every new order calls Supabase Edge Function <code className="rounded bg-slate-100 px-1 py-0.5">send-order-email</code> to notify these admin emails with ordered products, quantities, customer phone, and delivery address.{' '}
+                  <a
+                    href={`https://supabase.com/dashboard/project/${new URL(SUPABASE_URL).hostname.split('.')[0]}/functions/secrets`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-emerald-700 hover:underline"
+                  >
+                    Open Supabase Edge Function Secrets →
+                  </a>{' '}
+                  to add a free <code className="rounded bg-slate-100 px-1 py-0.5">BREVO_API_KEY</code>, <code className="rounded bg-slate-100 px-1 py-0.5">RESEND_API_KEY</code>, or <code className="rounded bg-slate-100 px-1 py-0.5">ORDER_WEBHOOK_URL</code>.
                 </p>
+                {testEmailFeedback && (
+                  <div
+                    className={`rounded-xl border p-3 text-xs font-semibold flex items-start gap-2 ${
+                      testEmailFeedback.ok
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                        : 'border-amber-300 bg-amber-50 text-amber-950'
+                    }`}
+                  >
+                    {testEmailFeedback.ok ? (
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    )}
+                    <span>{testEmailFeedback.msg}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
