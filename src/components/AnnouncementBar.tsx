@@ -11,7 +11,7 @@ export function AnnouncementBar() {
     <div className="bg-emerald-800 text-emerald-50 text-xs border-b border-emerald-900 overflow-hidden">
       <div className="container-app flex min-h-9 items-center justify-between gap-4 py-1.5">
         {/* Ticker marquee */}
-        <div className="flex items-center gap-4 overflow-hidden flex-1">
+        <div className="flex items-center gap-3 sm:gap-4 overflow-hidden flex-1 min-w-0">
           <div className="flex items-center gap-1.5 bg-emerald-900/60 rounded px-2 py-0.5 text-amber-300 font-bold uppercase tracking-wider text-[11px] shrink-0">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
             {announcement.badge}
@@ -54,7 +54,7 @@ export function AnnouncementBar() {
         </div>
 
         {/* Right contact quick-links */}
-        <div className="hidden sm:flex items-center gap-3 text-[11px] font-semibold shrink-0">
+        <div className="hidden md:flex items-center gap-3 text-[11px] font-semibold shrink-0 whitespace-nowrap">
           <a
             href={`tel:${commerce.supportPhone.replace(/\s/g, '')}`}
             className="flex items-center gap-1.5 text-emerald-100 hover:text-white transition-colors"

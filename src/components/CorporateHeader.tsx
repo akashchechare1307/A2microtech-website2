@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import {
   Menu,
@@ -16,6 +16,8 @@ import { AccountMenuButton } from './AccountMenuButton';
 import { useAuth } from '@/hooks/useAuth';
 
 export function CorporateHeader() {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.toLowerCase().startsWith('/admin');
   const { user, profile, isAdmin, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +44,7 @@ export function CorporateHeader() {
   }, []);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative text-xs lg:text-[13px] font-semibold tracking-normal transition-colors py-1.5 ${
+    `relative whitespace-nowrap text-xs xl:text-[13px] font-semibold tracking-normal transition-colors py-1.5 ${
       isActive
         ? 'text-blue-400 font-bold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-blue-400 after:rounded-full'
         : 'text-slate-300 hover:text-white'
@@ -50,110 +52,110 @@ export function CorporateHeader() {
 
   return (
     <>
-      {/* Top Corporate Strip */}
-      <div className="border-b border-slate-800 bg-[#070e1a] text-slate-300 text-[11px] py-1.5 px-4 hidden sm:block">
-        <div className="container-app flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <strong className="text-white font-semibold">A2 Microtech</strong> — Corporate Enterprise · Pune, India
-            </span>
-            <span className="text-slate-700">|</span>
-            <span className="text-slate-400">
-              Commercial Division: <span className="text-emerald-400 font-medium">A2 Microtech Electronics</span>
-            </span>
-          </div>
+      {/* Top Corporate Strip (hidden on Admin workspace & compact screens to keep workspace focused) */}
+      {!isAdminRoute && (
+        <div className="border-b border-slate-800 bg-[#070e1a] text-slate-300 text-[11px] py-1.5 hidden lg:block">
+          <div className="container-app flex items-center justify-between gap-4 whitespace-nowrap">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="flex items-center gap-1.5 text-slate-300 shrink-0">
+                <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <strong className="text-white font-semibold">A2 Microtech</strong> · Pune, India
+              </span>
+              <span className="hidden xl:inline text-slate-700">|</span>
+              <span className="hidden xl:inline text-slate-400 truncate">
+                Commercial Division: <span className="text-emerald-400 font-medium">A2 Microtech Electronics</span>
+              </span>
+            </div>
 
-          <div className="flex items-center gap-5 text-xs">
-            <a
-              href={`tel:${CORPORATE.contact.phones[0].replace(/\s/g, '')}`}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
-            >
-              <Phone className="h-3 w-3 text-emerald-400" />
-              <span>{CORPORATE.contact.phones[0]}</span>
-            </a>
-            <a
-              href={`mailto:${CORPORATE.contact.primaryEmail}`}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
-            >
-              <Mail className="h-3 w-3 text-blue-400" />
-              <span>{CORPORATE.contact.primaryEmail}</span>
-            </a>
-            <Link
-              to="/electronics"
-              className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
-            >
-              <span>Electronics Store</span>
-              <ArrowRight className="h-2.5 w-2.5" />
-            </Link>
+            <div className="flex items-center gap-4 text-xs shrink-0">
+              <a
+                href={`tel:${CORPORATE.contact.phones[0].replace(/\s/g, '')}`}
+                className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+              >
+                <Phone className="h-3 w-3 text-emerald-400" />
+                <span>{CORPORATE.contact.phones[0]}</span>
+              </a>
+              <a
+                href={`mailto:${CORPORATE.contact.primaryEmail}`}
+                className="hidden xl:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+              >
+                <Mail className="h-3 w-3 text-blue-400" />
+                <span>{CORPORATE.contact.primaryEmail}</span>
+              </a>
+              <Link
+                to="/electronics"
+                className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+              >
+                <span>Electronics Store</span>
+                <ArrowRight className="h-2.5 w-2.5" />
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Corporate Header */}
       <header
-        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
           scrolled
             ? 'border-slate-800 bg-black/95 shadow-md backdrop-blur-md'
             : 'border-slate-800/80 bg-black'
         }`}
       >
-        <div className="container-app flex h-16 sm:h-[4.5rem] items-center justify-between gap-4">
+        <div className="container-app flex h-16 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
           {/* Corporate Brand Logo */}
-          <div className="flex items-center shrink-0">
-            <Logo variant="dark" mode="corporate" to="/" />
-          </div>
+          <Logo variant="dark" mode="corporate" to="/" />
 
-          {/* Desktop Corporate Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
+          {/* Desktop Corporate Navigation — crisp single-line labels across lg/xl/2xl */}
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 whitespace-nowrap">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
             <NavLink to="/about" className={navLinkClass}>
-              About Us
+              About
             </NavLink>
             <NavLink to="/businesses" className={navLinkClass}>
-              Our Businesses
+              Businesses
             </NavLink>
             <NavLink to="/solutions" className={navLinkClass}>
-              Products & Solutions
+              Solutions
             </NavLink>
             <NavLink to="/portfolio" className={navLinkClass}>
-              Projects / Portfolio
+              Portfolio
             </NavLink>
             <NavLink to="/news" className={navLinkClass}>
-              News & Updates
+              News
             </NavLink>
             <NavLink to="/contact" className={navLinkClass}>
-              Contact Us
+              Contact
             </NavLink>
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Quick Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 hover:border-slate-700 px-3 py-2 text-xs text-slate-300 transition-colors"
+              className="flex h-9 items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 hover:bg-slate-800 hover:border-slate-700 px-2.5 text-xs text-slate-300 transition-colors shrink-0"
               title="Search components (Ctrl+K)"
               aria-label="Search components and products"
             >
               <Search className="h-3.5 w-3.5 text-slate-400" />
-              <span className="hidden xl:inline text-slate-300">Search components...</span>
-              <kbd className="hidden sm:inline-flex items-center rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 border border-slate-700">
+              <span className="hidden 2xl:inline text-slate-300">Search parts...</span>
+              <kbd className="hidden xl:inline-flex items-center rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 border border-slate-700">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Prominent Explore Electronics Button */}
+            {/* Prominent Store CTA (single-line, never wraps) */}
             <Link
               to="/electronics"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-3 xl:px-4 py-2 text-xs font-bold whitespace-nowrap shadow-sm transition-all shrink-0"
               aria-label="Explore A2 Microtech Electronics Store"
             >
-              <ShoppingBag className="h-4 w-4 text-white" />
-              <span className="hidden sm:inline">Explore</span>
-              <span>Electronics Store</span>
+              <ShoppingBag className="h-3.5 w-3.5 text-white shrink-0" />
+              <span className="xl:hidden">Store</span>
+              <span className="hidden xl:inline">Electronics Store</span>
             </Link>
 
             {/* Customer / Admin Account Menu */}
@@ -162,11 +164,11 @@ export function CorporateHeader() {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200 hover:bg-slate-800 lg:hidden shrink-0"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5 text-slate-200" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4 text-slate-200" />}
             </button>
           </div>
         </div>

@@ -76,24 +76,25 @@ export function StoreHeader() {
   return (
     <>
       {/* Top Corporate Heritage & Return Bar */}
-      <div className="border-b border-emerald-950/20 bg-slate-900 text-slate-200 text-xs py-1.5 px-4">
-        <div className="container-app flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="border-b border-emerald-950/20 bg-slate-900 text-slate-200 text-xs py-1.5">
+        <div className="container-app flex items-center justify-between gap-2 whitespace-nowrap">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-semibold transition-colors group"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-semibold transition-colors group shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-400" />
-              <span>Return to A2 Microtech Corporate</span>
+              <span className="sm:hidden">Corporate</span>
+              <span className="hidden sm:inline">Return to A2 Microtech Corporate</span>
             </Link>
             <span className="hidden md:inline text-slate-600">|</span>
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400 truncate">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
               Official E-Commerce Division
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] sm:text-xs">
+          <div className="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs shrink-0">
             <a
               href={`https://wa.me/${COMPANY.whatsapp}`}
               target="_blank"
@@ -101,14 +102,14 @@ export function StoreHeader() {
               className="hidden sm:inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
             >
               <MessageCircle className="h-3 w-3" />
-              <span>WhatsApp Store Support</span>
+              <span>WhatsApp Support</span>
             </a>
             <a
               href={`tel:${COMPANY.phones[0]}`}
               className="flex items-center gap-1 text-slate-300 hover:text-white font-medium"
             >
               <Phone className="h-3 w-3 text-emerald-400" />
-              <span>Call: {COMPANY.phones[0]}</span>
+              <span>{COMPANY.phones[0]}</span>
             </a>
           </div>
         </div>
@@ -116,41 +117,39 @@ export function StoreHeader() {
 
       {/* Main E-Commerce Header */}
       <header
-        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
           scrolled
             ? 'border-slate-200 bg-white/95 shadow-sm backdrop-blur-md'
             : 'border-slate-200 bg-white'
         }`}
       >
-        <div className="container-app flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
+        <div className="container-app flex h-16 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
           {/* Logo with Division Badge */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Logo variant="light" mode="electronics" to="/electronics" />
-          </div>
+          <Logo variant="light" mode="electronics" to="/electronics" />
 
           {/* Interactive Live Search Trigger Bar */}
-          <div className="hidden md:flex flex-1 max-w-md lg:max-w-lg items-center mx-2">
+          <div className="hidden md:flex flex-1 min-w-0 max-w-md lg:max-w-lg items-center mx-1 sm:mx-2">
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              className="group relative flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-emerald-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
+              className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-emerald-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
             >
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-emerald-600 transition-colors" />
               <span className="truncate">Search 200+ components, GSM Controller, Arduino, sensors...</span>
-              <kbd className="ml-2 hidden lg:inline-flex items-center rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500">
+              <kbd className="ml-2 hidden xl:inline-flex items-center rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500 shrink-0">
                 ⌘K
               </kbd>
             </button>
           </div>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
             {/* Direct WhatsApp Callout */}
             <a
               href={`https://wa.me/${COMPANY.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors shadow-2xs"
+              className="hidden 2xl:inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors shadow-2xs"
             >
               <MessageCircle className="h-4 w-4 text-emerald-600" />
               WhatsApp Help
@@ -159,16 +158,16 @@ export function StoreHeader() {
             {/* Bulk / Project Inquiry Button */}
             <button
               onClick={() => setBomModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-2 text-xs font-bold shadow-xs transition-colors"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 text-xs font-bold shadow-xs transition-colors"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" />
-              Project / Bulk List
+              <span>Bulk / BOM</span>
             </button>
 
             {/* Mobile Search Button */}
             <button
               onClick={() => setSearchModalOpen(true)}
-              className="flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-emerald-600"
+              className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-emerald-600 shrink-0"
               aria-label="Open search"
             >
               <Search className="h-4 w-4" />
@@ -177,7 +176,7 @@ export function StoreHeader() {
             {/* Wishlist */}
             <Link
               to="/wishlist"
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors"
+              className="hidden sm:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shrink-0"
               aria-label={`Wishlist (${wishIds.length} items)`}
             >
               <Heart className="h-4 w-4" />
@@ -194,10 +193,10 @@ export function StoreHeader() {
             {/* Cart Button */}
             <button
               onClick={openCart}
-              className="relative flex h-10 items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 text-white transition-colors shadow-sm"
+              className="relative flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 sm:px-3.5 text-white transition-colors shadow-sm shrink-0"
               aria-label={`Shopping cart (${cartCount} items)`}
             >
-              <ShoppingCart className="h-4 w-4" />
+              <ShoppingCart className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline text-xs font-bold">Cart</span>
               <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-emerald-800">
                 {cartCount}
@@ -207,19 +206,19 @@ export function StoreHeader() {
             {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden shrink-0"
               aria-label="Toggle menu"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
         {/* Secondary Navigation Strip */}
         <div className="hidden lg:block border-t border-slate-100 bg-slate-50/90">
-          <div className="container-app flex h-11 items-center justify-between">
+          <div className="container-app flex h-11 items-center justify-between gap-4 whitespace-nowrap">
             {/* Nav Links */}
-            <nav className="flex items-center gap-6">
+            <nav className="flex items-center gap-4 xl:gap-6 whitespace-nowrap">
               <NavLink to="/electronics" end className={navLinkClass}>
                 Store Home
               </NavLink>
@@ -229,8 +228,8 @@ export function StoreHeader() {
                 to={GSM_PATH}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100/80 px-2.5 py-1 text-xs font-bold text-emerald-900 border border-emerald-300/80 hover:bg-emerald-200/80 transition-colors"
               >
-                <Radio className="h-3.5 w-3.5 text-emerald-700" />
-                GSM Motor Controller (शेतकरी)
+                <Radio className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                <span>GSM Controller (शेतकरी)</span>
               </NavLink>
 
               {/* Categories Dropdown */}
@@ -249,7 +248,7 @@ export function StoreHeader() {
                 </button>
 
                 {catDropdownOpen && (
-                  <div className="absolute left-0 top-full w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 grid grid-cols-2 gap-2 animate-fadeIn">
+                  <div className="absolute left-0 top-full w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 grid grid-cols-2 gap-2 animate-fadeIn whitespace-normal">
                     {CATEGORIES.map((cat) => (
                       <Link
                         key={cat}
@@ -277,18 +276,18 @@ export function StoreHeader() {
                 All Products
               </NavLink>
               <NavLink to="/request/project/idea" className={navLinkClass}>
-                💡 Custom Project Idea
+                Custom Project
               </NavLink>
               <NavLink to="/myorders" className={navLinkClass}>
-                📦 Track Order
+                Track Order
               </NavLink>
             </nav>
 
             {/* Quick phone call & corporate jump */}
-            <div className="flex items-center gap-4 text-xs">
+            <div className="flex items-center gap-4 text-xs shrink-0">
               <Link
                 to="/"
-                className="flex items-center gap-1 text-slate-500 hover:text-slate-900 font-semibold transition-colors"
+                className="hidden xl:flex items-center gap-1 text-slate-500 hover:text-slate-900 font-semibold transition-colors"
               >
                 <Building className="h-3.5 w-3.5 text-blue-600" />
                 <span>Parent: A2 Microtech</span>
@@ -298,7 +297,7 @@ export function StoreHeader() {
                 className="flex items-center gap-1.5 font-bold text-slate-700 hover:text-emerald-700 transition-colors"
               >
                 <Phone className="h-3.5 w-3.5 text-emerald-600" />
-                <span>Call: {COMPANY.phones[0]}</span>
+                <span>{COMPANY.phones[0]}</span>
               </a>
             </div>
           </div>
@@ -456,6 +455,20 @@ export function StoreHeader() {
                 className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 flex items-center gap-2"
               >
                 <span>📦</span> Track Order / My Orders
+              </NavLink>
+              <NavLink
+                to="/wishlist"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 flex items-center justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Heart className="h-3.5 w-3.5 text-rose-500" /> Saved Wishlist
+                </span>
+                {wishIds.length > 0 && (
+                  <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                    {wishIds.length}
+                  </span>
+                )}
               </NavLink>
               <NavLink
                 to="/about"

@@ -27,11 +27,11 @@ export function Logo({
   return (
     <Link
       to={linkTarget}
-      className={`flex items-center gap-3 group transition-transform ${className}`}
+      className={`flex items-center gap-2.5 sm:gap-3 group transition-transform shrink-0 ${className}`}
       aria-label={mode === 'electronics' ? 'A2 Microtech Electronics Store' : 'A2 Microtech Corporate Home'}
     >
       {/* Brand Icon / Logo Image */}
-      <div className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-slate-700/20 bg-slate-950 p-1 shadow-sm group-hover:scale-105 transition-transform">
+      <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-slate-700/20 bg-slate-950 p-1 shadow-sm group-hover:scale-105 transition-transform">
         {!imgError ? (
           <img
             src="/a2microtech-logo.jpg"
@@ -47,10 +47,10 @@ export function Logo({
       </div>
 
       {/* Brand Typography */}
-      <div className="flex flex-col leading-tight">
+      <div className="flex flex-col leading-tight whitespace-nowrap">
         <div className="flex items-baseline gap-1">
-          <span className={`text-lg sm:text-xl font-black tracking-tight ${textColor}`}>
-            A<sup className="text-xs font-bold -top-1 ml-0.5">2</sup> <span className="font-extrabold tracking-tight">MICROTECH</span>
+          <span className={`text-base sm:text-lg xl:text-xl font-black tracking-tight ${textColor}`}>
+            A<sup className="text-[11px] font-bold -top-1 ml-0.5">2</sup> <span className="font-extrabold tracking-tight">MICROTECH</span>
           </span>
           {mode === 'electronics' && (
             <span className="hidden sm:inline-block rounded-md bg-emerald-100 dark:bg-emerald-950/80 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 ml-1 border border-emerald-300 dark:border-emerald-700/50">
@@ -62,12 +62,12 @@ export function Logo({
         {showSubtitle && (
           <div className="flex items-center gap-1.5 mt-0.5">
             {mode === 'electronics' ? (
-              <span className={`text-[10px] sm:text-[11px] font-semibold tracking-wide text-emerald-600 dark:text-emerald-400`}>
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-emerald-600 dark:text-emerald-400">
                 An A2 Microtech business
               </span>
             ) : (
               <span className={`text-[10px] sm:text-[11px] font-medium tracking-wide ${subtitleColor}`}>
-                Engineering & Technology
+                Engineering &amp; Technology
               </span>
             )}
           </div>

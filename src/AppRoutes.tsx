@@ -34,7 +34,7 @@ import { ProjectIdeaPage } from '@/pages/ProjectIdeaPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { AccountPage } from '@/pages/AccountPage';
 import { AdminPage } from '@/pages/AdminPage';
-import { GSM_PATH } from '@/lib/routes';
+import { GSM_PATH, isStoreDivisionRoute } from '@/lib/routes';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -53,27 +53,7 @@ function ScrollToTop() {
 
 function ConditionalAnnouncementBar() {
   const { pathname } = useLocation();
-  const p = pathname.toLowerCase();
-  const isStore =
-    p.startsWith('/electronics') ||
-    p.startsWith('/store') ||
-    p.startsWith('/shop') ||
-    p.startsWith('/products') ||
-    p.startsWith('/app/search') ||
-    p.startsWith('/gsm-motor-controller') ||
-    p.startsWith('/wishlist') ||
-    p.startsWith('/checkout') ||
-    p.startsWith('/order') ||
-    p.startsWith('/myorders') ||
-    p.startsWith('/request/project/idea') ||
-    p.startsWith('/compinfo') ||
-    p.startsWith('/login') ||
-    p.startsWith('/signup') ||
-    p.startsWith('/register') ||
-    p.startsWith('/account') ||
-    p.startsWith('/admin');
-
-  return isStore ? <AnnouncementBar /> : null;
+  return isStoreDivisionRoute(pathname) ? <AnnouncementBar /> : null;
 }
 
 export function AppRoutes() {
@@ -83,7 +63,7 @@ export function AppRoutes() {
         <CartProvider>
           <WishlistProvider>
             <ScrollToTop />
-            <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+            <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-slate-50 text-slate-900">
               <a
                 href="#main"
                 className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold text-slate-900 shadow-md"

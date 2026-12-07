@@ -897,16 +897,16 @@ export function AdminPage() {
   const dbSyncedCount = products.filter((p) => Boolean(p.dbId)).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 sm:py-10">
-      <div className="container-app space-y-6">
+    <div className="min-h-screen bg-slate-50 py-6 sm:py-8">
+      <div className="container-app space-y-5">
         {/* Top Admin Banner */}
-        <div className="rounded-3xl bg-slate-950 text-white p-6 sm:p-8 border border-slate-800 shadow-lg flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Admin Control Center · {user.email}</span>
+        <div className="rounded-3xl bg-slate-950 text-white p-5 sm:p-8 border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div className="min-w-0">
+            <div className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Admin Control Center · {user.email}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight">
               Website, Pricing &amp; Order Management
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
@@ -914,10 +914,10 @@ export function AdminPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               to="/electronics"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-200 whitespace-nowrap"
             >
               <ExternalLink className="h-3.5 w-3.5 text-emerald-400" />
               <span>View Storefront</span>
@@ -925,7 +925,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void refreshStore()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-200 whitespace-nowrap"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Refresh</span>
@@ -933,13 +933,75 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 hover:bg-rose-600/30 px-3.5 py-2.5 text-xs font-bold text-rose-300"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 hover:bg-rose-600/30 px-3.5 py-2.5 text-xs font-bold text-rose-300 whitespace-nowrap"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
             </button>
           </div>
         </div>
+
+        {/* Executive Overview Summary Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Catalog Items</p>
+            <p className="mt-1 text-xl sm:text-2xl font-black text-slate-900 font-mono">{products.length}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">Storefront listings</p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live in Database</p>
+            <p
+              className={`mt-1 text-xl sm:text-2xl font-black font-mono ${
+                dbSyncedCount > 0 ? 'text-emerald-600' : 'text-amber-600'
+              }`}
+            >
+              {dbSyncedCount}/{products.length}
+            </p>
+            <p className="text-[11px] text-slate-400 mt-0.5">
+              {dbSyncedCount > 0 ? 'Supabase cloud synced' : 'Click Sync Catalog below'}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Shipping Rule</p>
+            <p className="mt-1 text-xl sm:text-2xl font-black text-slate-900 font-mono">
+              ₹{cmsForm.commerce.shippingFee}
+            </p>
+            <p className="text-[11px] text-slate-400 mt-0.5">
+              Free over ₹{cmsForm.commerce.freeShippingAbove}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Admin</p>
+            <p className="mt-1 text-sm sm:text-base font-black text-slate-900 truncate">
+              {profile?.full_name || user.email?.split('@')[0] || 'Administrator'}
+            </p>
+            <p className="text-[11px] text-emerald-600 font-semibold mt-0.5 truncate">{user.email}</p>
+          </div>
+        </div>
+
+        {dbSyncedCount === 0 && !schemaMissing && (
+          <div className="rounded-2xl border border-blue-200 bg-blue-50/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-blue-950 min-w-0">
+              <p className="font-black">First-Time Store Sync Recommended ({products.length} products)</p>
+              <p className="text-blue-800 mt-0.5">
+                Your Supabase database tables are ready! Click <strong>Sync Catalog to DB</strong> so all product prices and inventory sync live across every visitor&apos;s browser.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={busyKey === 'sync-catalog'}
+              onClick={() => void handleSyncCatalog()}
+              className="btn-primary !py-2 !px-4 text-xs whitespace-nowrap shrink-0"
+            >
+              <Database className="h-3.5 w-3.5" />
+              <span>
+                {busyKey === 'sync-catalog'
+                  ? 'Syncing...'
+                  : `Sync All ${products.length} Products`}
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Live Toast Notification */}
         {toast && (
@@ -955,12 +1017,12 @@ export function AdminPage() {
             ) : (
               <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />
             )}
-            <span>{toast.msg}</span>
+            <span className="min-w-0 break-words">{toast.msg}</span>
           </div>
         )}
 
         {/* Tab Bar */}
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 sm:p-2 shadow-2xs">
           <button
             type="button"
             onClick={() => setTab('products')}
@@ -1019,8 +1081,8 @@ export function AdminPage() {
           <div className="space-y-4">
             {/* Toolbar */}
             <div className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
-              <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
-                <div className="relative flex-1 min-w-[200px] max-w-md">
+              <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0 sm:min-w-[260px]">
+                <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-md">
                   <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                   <input
                     type="text"
@@ -1217,8 +1279,8 @@ export function AdminPage() {
         {tab === 'website' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 1. Corporate Hero Editor */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-black text-slate-900">Homepage Hero Text</h2>
                 <button
                   type="button"
@@ -1277,9 +1339,9 @@ export function AdminPage() {
             </div>
 
             {/* 2. Store Promo & Announcement Bar */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-5 min-w-0">
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-base font-black text-slate-900">Announcement Ticker Bar</h2>
                   <button
                     type="button"
@@ -1334,7 +1396,7 @@ export function AdminPage() {
               </div>
 
               <div className="border-t border-slate-100 pt-4 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-sm font-black text-slate-900">Storewide Promo Banner</h3>
                   <button
                     type="button"
@@ -1376,8 +1438,8 @@ export function AdminPage() {
             </div>
 
             {/* 3. Commerce, Shipping & Contact */}
-            <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-black text-slate-900">
                     Checkout Shipping, Payment Methods &amp; Support Contacts
@@ -1645,7 +1707,7 @@ export function AdminPage() {
                   value={promoteEmail}
                   onChange={(e) => setPromoteEmail(e.target.value)}
                   placeholder="Enter registered user email (e.g. partner@a2microtech.in)"
-                  className="input-field flex-1 min-w-[240px] text-xs"
+                  className="input-field w-full sm:flex-1 sm:min-w-[240px] text-xs"
                 />
                 <button
                   type="submit"

@@ -20,7 +20,7 @@ export function Footer() {
     <footer className="border-t border-slate-800 bg-[#070e1b] text-slate-300">
       {/* Top Value Assurance Ribbon */}
       <div className="border-b border-slate-800/80 bg-[#0b1527]">
-        <div className="container-app grid grid-cols-2 md:grid-cols-4 gap-6 py-6">
+        <div className="container-app grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
               <Cpu className="h-5 w-5" />
@@ -92,7 +92,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
               to="/electronics"
               className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30 transition-colors"
@@ -255,7 +255,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] text-slate-500">
+          <div className="flex flex-wrap justify-center items-center gap-4 text-[11px] text-slate-500">
             <Link to="/about" className="hover:text-slate-300">About</Link>
             <span>·</span>
             <Link to="/businesses" className="hover:text-slate-300">Divisions</Link>

@@ -46,19 +46,19 @@ export function AccountMenuButton({ variant = 'light' }: AccountMenuButtonProps)
     return (
       <Link
         to="/login"
-        className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors shrink-0 ${
+        className={`inline-flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
           isDark
             ? 'border border-slate-800 bg-slate-900/90 text-slate-200 hover:bg-slate-800 hover:text-white'
             : 'border border-slate-200 bg-white text-slate-800 hover:border-emerald-500 hover:text-emerald-700 shadow-2xs'
         }`}
         aria-label="Sign in or create account"
       >
-        <LogIn className={`h-4 w-4 ${isDark ? 'text-blue-400' : 'text-emerald-600'}`} />
+        <LogIn className={`h-4 w-4 shrink-0 ${isDark ? 'text-blue-400' : 'text-emerald-600'}`} />
         <div className="hidden sm:flex flex-col text-left leading-tight">
           <span className={`text-[10px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Hello, Sign in
           </span>
-          <span className="text-xs font-bold">Account &amp; Orders</span>
+          <span className="text-xs font-bold">Account</span>
         </div>
         <span className="sm:hidden">Sign In</span>
       </Link>
@@ -83,7 +83,7 @@ export function AccountMenuButton({ variant = 'light' }: AccountMenuButtonProps)
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors ${
+        className={`inline-flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs whitespace-nowrap transition-colors ${
           isDark
             ? 'border border-slate-700 bg-slate-900 text-white hover:bg-slate-800'
             : 'border border-emerald-200 bg-emerald-50/70 text-slate-900 hover:bg-emerald-100/70 shadow-2xs'
