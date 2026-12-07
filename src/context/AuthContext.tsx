@@ -193,6 +193,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setProfile(null);
   };
 
+  const resendConfirmation = async (targetEmail: string) => {
+    const trimmed = targetEmail.trim().toLowerCase();
+    if (!trimmed || !trimmed.includes('@')) {
+      return { error: 'Please enter a valid email address first.' };
+    }
+    const emailRedirectTo = typeof window !== 'undefined' ? `${window.location.origin}/login` : undefined;
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: trimmed,
+      options: emailRedirectTo ? { emailRedirectTo } : undefined,
+    });
+    return { error: error ? error.message : null };
+  };
+
   const updateProfile = async (updates: ProfileUpdateInput) => {
     if (!user) return { error: 'Please sign in first.' };
 
@@ -252,6 +266,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signIn,
         signUp,
         signOut,
+        resendConfirmation,
         updateProfile,
         refreshProfile,
       }}

@@ -46,6 +46,7 @@ export interface AuthContextValue {
     input: SignUpInput,
   ) => Promise<{ error: string | null; needsEmailConfirm: boolean }>;
   signOut: () => Promise<void>;
+  resendConfirmation: (email: string) => Promise<{ error: string | null }>;
   updateProfile: (
     updates: ProfileUpdateInput,
   ) => Promise<{ error: string | null }>;

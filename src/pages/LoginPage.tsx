@@ -22,7 +22,7 @@ type AuthMode = 'customer-signin' | 'customer-signup' | 'admin-signin';
 export function LoginPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user, profile, isAdmin, signIn, signUp, signOut } = useAuth();
+  const { user, profile, isAdmin, signIn, signUp, signOut, resendConfirmation } = useAuth();
 
   const initialTab = searchParams.get('tab');
   const redirectParam = searchParams.get('redirect') || '';
@@ -40,8 +40,25 @@ export function LoginPage() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const isEmailUnconfirmed = Boolean(error && error.toLowerCase().includes('confirm'));
+
+  const handleResendConfirmation = async () => {
+    setResending(true);
+    const { error: resendErr } = await resendConfirmation(email);
+    setResending(false);
+    if (resendErr) {
+      setError(resendErr);
+      return;
+    }
+    setError(null);
+    setNotice(
+      `Confirmation email resent to ${email.trim().toLowerCase()}. Please click the verification link in that inbox, then sign in.`,
+    );
+  };
 
   usePageMeta({
     title:
@@ -316,7 +333,27 @@ export function LoginPage() {
           {error && (
             <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800">
               <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <div className="space-y-2">
+                <p className="font-semibold">{error}</p>
+                {isEmailUnconfirmed && (
+                  <div className="space-y-2 text-[11px] text-rose-700">
+                    <p>
+                      This email address has not completed verification yet. Click the link sent to{' '}
+                      <strong>{email.trim().toLowerCase()}</strong> or resend it below
+                      {isAdminTab ? ' (or confirm the user in your Supabase SQL Editor).' : '.'}
+                    </p>
+                    <button
+                      type="button"
+                      disabled={resending}
+                      onClick={() => void handleResendConfirmation()}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-[11px] font-bold text-rose-800 hover:bg-rose-100 disabled:opacity-60"
+                    >
+                      {resending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Mail className="h-3 w-3" />}
+                      <span>{resending ? 'Sending link...' : 'Resend Confirmation Email'}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
