@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -24,6 +24,8 @@ import { COMPANY } from '@/lib/company';
 import { saveStoredOrder } from '@/lib/products';
 import { openRazorpayCheckout, RAZORPAY_KEY_ID } from '@/lib/razorpay';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/hooks/useAuth';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 interface FormData {
   firstName: string;
@@ -59,15 +61,49 @@ export function CheckoutPage() {
     noindex: true,
   });
   const { items, cartTotal, clearCart } = useCart();
+  const { user, profile } = useAuth();
+  const { siteConfig } = useStoreConfig();
   const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(EMPTY);
+  const prefilledRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [submittingMsg, setSubmittingMsg] = useState('Processing...');
   const [error, setError] = useState<string | null>(null);
   const [upiCopied, setUpiCopied] = useState(false);
 
-  const shipping = cartTotal > 999 ? 0 : 30;
+  const { commerce } = siteConfig;
+  const freeThreshold = commerce.freeShippingAbove;
+  const shipping = cartTotal > freeThreshold ? 0 : commerce.shippingFee;
   const grandTotal = cartTotal + shipping;
+
+  useEffect(() => {
+    if (!user || !profile || prefilledRef.current) return;
+    prefilledRef.current = true;
+    const parts = (profile.full_name || '').trim().split(/\s+/);
+    const first = parts[0] || '';
+    const last = parts.slice(1).join(' ') || '';
+    setForm((prev) => ({
+      ...prev,
+      firstName: prev.firstName || first,
+      lastName: prev.lastName || last,
+      email: prev.email || profile.email || user.email || '',
+      phone: prev.phone || profile.phone || '',
+      address: prev.address || profile.address || '',
+      city: prev.city || profile.city || '',
+      state: prev.state || profile.state || '',
+      pincode: prev.pincode || profile.pincode || '',
+    }));
+  }, [user, profile]);
+
+  useEffect(() => {
+    const enabledMethods: FormData['paymentMethod'][] = [];
+    if (commerce.razorpayEnabled) enabledMethods.push('Razorpay');
+    if (commerce.codEnabled) enabledMethods.push('Cash on Delivery');
+    if (commerce.upiEnabled) enabledMethods.push('UPI / QR Code');
+    if (enabledMethods.length > 0 && !enabledMethods.includes(form.paymentMethod)) {
+      setForm((prev) => ({ ...prev, paymentMethod: enabledMethods[0] }));
+    }
+  }, [commerce.razorpayEnabled, commerce.codEnabled, commerce.upiEnabled, form.paymentMethod]);
 
   const update = (field: keyof FormData, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -169,29 +205,34 @@ export function CheckoutPage() {
 
           // Sync to Supabase orders table
           try {
-            const { data: orderData } = await supabase
+            const basePayload = {
+              order_number: orderNumber,
+              first_name: form.firstName,
+              last_name: form.lastName,
+              email: form.email,
+              phone: form.phone,
+              address: form.address,
+              city: form.city,
+              state: form.state,
+              pincode: form.pincode,
+              payment_method: `Online Payment (Razorpay - ${res.razorpay_payment_id})`,
+              total_amount: grandTotal,
+              status: 'Paid',
+            };
+            let orderRes = await supabase
               .from('orders')
-              .insert({
-                order_number: orderNumber,
-                first_name: form.firstName,
-                last_name: form.lastName,
-                email: form.email,
-                phone: form.phone,
-                address: form.address,
-                city: form.city,
-                state: form.state,
-                pincode: form.pincode,
-                payment_method: `Online Payment (Razorpay - ${res.razorpay_payment_id})`,
-                total_amount: grandTotal,
-                status: 'Paid',
-              })
+              .insert(user ? { ...basePayload, user_id: user.id } : basePayload)
               .select()
               .single();
+            if (orderRes.error && user) {
+              orderRes = await supabase.from('orders').insert(basePayload).select().single();
+            }
+            const orderData = orderRes.data;
 
             if (orderData) {
               const orderItems = items.map((item) => ({
                 order_id: orderData.id,
-                product_id: item.product.id,
+                product_id: item.product.dbId ?? null,
                 product_name: item.product.name,
                 product_image: item.product.image,
                 unit_price: Number(item.product.price),
@@ -277,29 +318,34 @@ export function CheckoutPage() {
     });
 
     try {
-      const { data: orderData } = await supabase
+      const basePayload = {
+        order_number: orderNumber,
+        first_name: form.firstName,
+        last_name: form.lastName,
+        email: form.email,
+        phone: form.phone,
+        address: form.address,
+        city: form.city,
+        state: form.state,
+        pincode: form.pincode,
+        payment_method: form.paymentMethod,
+        total_amount: grandTotal,
+        status: 'Pending',
+      };
+      let orderRes = await supabase
         .from('orders')
-        .insert({
-          order_number: orderNumber,
-          first_name: form.firstName,
-          last_name: form.lastName,
-          email: form.email,
-          phone: form.phone,
-          address: form.address,
-          city: form.city,
-          state: form.state,
-          pincode: form.pincode,
-          payment_method: form.paymentMethod,
-          total_amount: grandTotal,
-          status: 'Pending',
-        })
+        .insert(user ? { ...basePayload, user_id: user.id } : basePayload)
         .select()
         .single();
+      if (orderRes.error && user) {
+        orderRes = await supabase.from('orders').insert(basePayload).select().single();
+      }
+      const orderData = orderRes.data;
 
       if (orderData) {
         const orderItems = items.map((item) => ({
           order_id: orderData.id,
-          product_id: item.product.id,
+          product_id: item.product.dbId ?? null,
           product_name: item.product.name,
           product_image: item.product.image,
           unit_price: Number(item.product.price),
@@ -360,6 +406,29 @@ export function CheckoutPage() {
         <p className="mt-1 text-xs sm:text-sm text-slate-500">
           Enter your delivery details and choose online payment via Razorpay or Cash on Delivery.
         </p>
+
+        {!user ? (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs">
+            <span className="text-slate-700 font-medium">
+              Have an A2 Microtech account? Sign in to auto-fill your saved address &amp; sync orders.
+            </span>
+            <Link
+              to="/login?redirect=/checkout"
+              className="rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 font-bold transition-colors"
+            >
+              Sign In / Register
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-900">
+            <span>
+              Signed in as <strong>{profile?.full_name || user.email}</strong> ({user.email})
+            </span>
+            <Link to="/account" className="font-bold text-emerald-700 hover:underline">
+              Manage Saved Address
+            </Link>
+          </div>
+        )}
 
         <form
           onSubmit={handleSubmit}
@@ -513,6 +582,7 @@ export function CheckoutPage() {
 
               <div className="space-y-3.5">
                 {/* 1. RAZORPAY GATEWAY (RECOMMENDED) */}
+                {commerce.razorpayEnabled && (
                 <label
                   className={`relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4.5 transition-all ${
                     form.paymentMethod === 'Razorpay'
@@ -576,8 +646,10 @@ export function CheckoutPage() {
                     )}
                   </div>
                 </label>
+                )}
 
                 {/* 2. CASH ON DELIVERY */}
+                {commerce.codEnabled && (
                 <label
                   className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                     form.paymentMethod === 'Cash on Delivery'
@@ -607,8 +679,10 @@ export function CheckoutPage() {
                     </p>
                   </div>
                 </label>
+                )}
 
                 {/* 3. DIRECT UPI QR CODE SCAN */}
+                {commerce.upiEnabled && (
                 <label
                   className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                     form.paymentMethod === 'UPI / QR Code'
@@ -690,6 +764,7 @@ export function CheckoutPage() {
                     )}
                   </div>
                 </label>
+                )}
               </div>
             </div>
           </div>
@@ -746,11 +821,11 @@ export function CheckoutPage() {
                 </div>
                 {shipping === 0 ? (
                   <p className="text-xs font-semibold text-emerald-700">
-                    🎉 Free shipping applied on orders above ₹999!
+                    🎉 Free shipping applied on orders above {formatINR(freeThreshold)}!
                   </p>
                 ) : (
                   <p className="text-xs text-slate-500">
-                    Add ₹{formatINR(999 - cartTotal)} more for FREE shipping
+                    Add {formatINR(Math.max(0, freeThreshold - cartTotal))} more for FREE shipping
                   </p>
                 )}
               </div>

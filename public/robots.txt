@@ -8,5 +8,10 @@ Disallow: /order-confirmation
 Disallow: /order-success
 Disallow: /wishlist
 Disallow: /app/search
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /account
+Disallow: /admin
 
 Sitemap: https://a2microtech.in/sitemap.xml

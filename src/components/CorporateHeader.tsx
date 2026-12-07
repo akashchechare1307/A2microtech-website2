@@ -12,8 +12,11 @@ import {
 import { Logo } from './Logo';
 import { CORPORATE } from '@/lib/corporateData';
 import { QuickSearchModal } from './QuickSearchModal';
+import { AccountMenuButton } from './AccountMenuButton';
+import { useAuth } from '@/hooks/useAuth';
 
 export function CorporateHeader() {
+  const { user, profile, isAdmin, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -153,6 +156,9 @@ export function CorporateHeader() {
               <span>Electronics Store</span>
             </Link>
 
+            {/* Customer / Admin Account Menu */}
+            <AccountMenuButton variant="dark" />
+
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -249,6 +255,52 @@ export function CorporateHeader() {
                 </NavLink>
               ))}
             </nav>
+
+            {/* Mobile Account / Admin Controls */}
+            <div className="mt-4 pt-4 border-t border-slate-800 space-y-2">
+              {user ? (
+                <>
+                  <div className="px-2 py-1 text-xs">
+                    <p className="font-bold text-white truncate">{profile?.full_name || user.email}</p>
+                    <p className="text-[11px] text-slate-400 truncate">{user.email}</p>
+                  </div>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-xl bg-amber-500/20 border border-amber-400/40 px-3.5 py-2 text-xs font-bold text-amber-300"
+                    >
+                      Admin Control Panel
+                    </Link>
+                  )}
+                  <Link
+                    to="/account"
+                    onClick={() => setMobileOpen(false)}
+                    className="block rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-900"
+                  >
+                    My Account &amp; Orders
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMobileOpen(false);
+                      await signOut();
+                    }}
+                    className="block w-full text-left rounded-xl px-3.5 py-2 text-xs font-bold text-rose-400 hover:bg-slate-900"
+                  >
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+                >
+                  Sign In / Create Account
+                </Link>
+              )}
+            </div>
 
             {/* Footer in Drawer */}
             <div className="mt-auto border-t border-slate-800 pt-4 text-xs text-slate-400">

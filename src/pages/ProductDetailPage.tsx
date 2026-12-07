@@ -19,69 +19,74 @@ import { COMPANY } from '@/lib/company';
 import { ProductCard } from '@/components/ProductCard';
 import { GSM_PATH, isGsmProduct, productPath } from '@/lib/routes';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { getAllProducts, getProductBySlugOrId } from '@/lib/products';
 import { PincodeChecker } from '@/components/PincodeChecker';
 import { WishlistButton } from '@/components/WishlistButton';
 import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/seo';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addToCart, openCart } = useCart();
+  const { products: allProducts, findProduct } = useStoreConfig();
 
-  const initialProduct = slug ? getProductBySlugOrId(slug) || null : null;
-  const [product, setProduct] = useState<Product | null>(initialProduct);
-  const [related, setRelated] = useState<Product[]>(() =>
-    initialProduct
-      ? getAllProducts()
-          .filter((p) => p.category === initialProduct.category && p.id !== initialProduct.id)
-          .slice(0, 4)
-      : [],
-  );
+  const initialProduct = slug ? findProduct(slug) || null : null;
+  const [fetchedProduct, setFetchedProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(!initialProduct && Boolean(slug));
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+
+  const product = initialProduct || fetchedProduct;
+  const related = product
+    ? allProducts
+        .filter((p) => p.category === product.category && p.slug !== product.slug)
+        .slice(0, 4)
+    : [];
 
   useEffect(() => {
     (async () => {
       setAdded(false);
       setQuantity(1);
-      let prod: Product | null = slug ? getProductBySlugOrId(slug) || null : null;
+      const localProd = slug ? findProduct(slug) || null : null;
 
-      if (!prod) {
-        setLoading(true);
-        try {
-          const { data } = await supabase
-            .from('products')
-            .select('*')
-            .eq('slug', slug)
-            .maybeSingle();
-          if (data) prod = data as Product;
-        } catch {
-          // Handled
+      if (localProd) {
+        if (isGsmProduct(localProd)) {
+          navigate(GSM_PATH, { replace: true });
+          return;
         }
-      }
-
-      if (!prod) {
-        setProduct(null);
         setLoading(false);
         return;
       }
 
-      if (isGsmProduct(prod)) {
-        navigate(GSM_PATH, { replace: true });
+      if (!slug) {
+        setLoading(false);
         return;
       }
-      setProduct(prod);
 
-      const rel = getAllProducts()
-        .filter((p) => p.category === prod!.category && p.id !== prod!.id)
-        .slice(0, 4);
-      setRelated(rel);
-
-      setLoading(false);
+      setLoading(true);
+      try {
+        const { data } = await supabase
+          .from('products')
+          .select('*')
+          .eq('slug', slug)
+          .maybeSingle();
+        if (data) {
+          const prod = data as Product;
+          if (isGsmProduct(prod)) {
+            navigate(GSM_PATH, { replace: true });
+            return;
+          }
+          setFetchedProduct(prod);
+        } else {
+          setFetchedProduct(null);
+        }
+      } catch {
+        setFetchedProduct(null);
+      } finally {
+        setLoading(false);
+      }
     })();
-  }, [slug, navigate]);
+  }, [slug, findProduct, navigate]);
 
   const canonical = product ? productPath(product) : `/products/${slug || ''}`;
   usePageMeta({

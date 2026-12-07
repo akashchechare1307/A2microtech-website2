@@ -7,7 +7,7 @@ import {
   ShoppingCart,
   Radio,
 } from 'lucide-react';
-import { getAllProducts } from '@/lib/products';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { productPath, GSM_PATH } from '@/lib/routes';
 import { formatINR } from '@/lib/format';
 import { useCart } from '@/context/CartContext';
@@ -24,7 +24,7 @@ export function QuickSearchModal({ isOpen, onClose }: QuickSearchModalProps) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
 
-  const allProducts = useMemo(() => getAllProducts(), []);
+  const { products: allProducts } = useStoreConfig();
 
   // Filter products based on search query
   const filteredProducts = useMemo(() => {

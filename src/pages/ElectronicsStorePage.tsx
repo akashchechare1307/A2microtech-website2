@@ -21,10 +21,8 @@ import {
   Package,
   ArrowLeft,
 } from 'lucide-react';
-import type { Product } from '@/types';
 import { ProductCard } from '@/components/ProductCard';
 import { GsmImage } from '@/components/GsmImage';
-import { getAllProducts } from '@/lib/products';
 import {
   COMPANY,
   CATEGORIES,
@@ -35,12 +33,12 @@ import {
 import { GSM } from '@/content/gsmController';
 import { GSM_PATH, isGsmProduct } from '@/lib/routes';
 import { formatINR } from '@/lib/format';
-import { useGsmProduct } from '@/hooks/useGsmProduct';
 import { useCart } from '@/context/CartContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
 import { useScrollReveal, useCountUp } from '@/hooks/useScrollReveal';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 /* ── Animated Counter Widget ── */
 function AnimatedStat({
@@ -139,9 +137,8 @@ export function ElectronicsStorePage() {
     ],
   });
 
-  const { product: gsm } = useGsmProduct();
+  const { products, gsmProduct: gsm, siteConfig } = useStoreConfig();
   const { addToCart } = useCart();
-  const [products] = useState<Product[]>(() => getAllProducts());
   const loading = false;
   const [activeTab, setActiveTab] = useState<'all' | 'boards' | 'sensors' | 'ics'>('all');
   const [activeSlide, setActiveSlide] = useState(0);
@@ -215,6 +212,22 @@ export function ElectronicsStorePage() {
           </Link>
         </div>
       </div>
+
+      {siteConfig.storeBanner.enabled && (
+        <div className="bg-amber-400 text-slate-950 border-b border-amber-500 py-2.5 px-4">
+          <div className="container-app flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold text-center">
+            <span>{siteConfig.storeBanner.text}</span>
+            {siteConfig.storeBanner.ctaLabel && (
+              <Link
+                to={siteConfig.storeBanner.ctaLink || '/products'}
+                className="rounded-lg bg-slate-950 text-white px-3 py-1 text-xs font-bold hover:bg-slate-800 transition-colors"
+              >
+                {siteConfig.storeBanner.ctaLabel} →
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ============================================================ */}
       {/* 1. FRESH HERO SECTION WITH FLOATING ANIMATIONS              */}

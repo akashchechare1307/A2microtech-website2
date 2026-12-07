@@ -22,8 +22,11 @@ import { Logo } from './Logo';
 import { COMPANY, CATEGORIES } from '@/lib/company';
 import { BomModal } from './BomModal';
 import { QuickSearchModal } from './QuickSearchModal';
+import { AccountMenuButton } from './AccountMenuButton';
+import { useAuth } from '@/hooks/useAuth';
 
 export function StoreHeader() {
+  const { user, profile, isAdmin, signOut } = useAuth();
   const { cartCount, openCart } = useCart();
   const { ids: wishIds } = useWishlist();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -119,7 +122,7 @@ export function StoreHeader() {
             : 'border-slate-200 bg-white'
         }`}
       >
-        <div className="container-app flex h-18 items-center justify-between gap-4">
+        <div className="container-app flex h-16 sm:h-[4.5rem] items-center justify-between gap-3">
           {/* Logo with Division Badge */}
           <div className="flex items-center gap-3 shrink-0">
             <Logo variant="light" mode="electronics" to="/electronics" />
@@ -184,6 +187,9 @@ export function StoreHeader() {
                 </span>
               )}
             </Link>
+
+            {/* Amazon/Flipkart-Style Account & Sign In Menu */}
+            <AccountMenuButton variant="light" />
 
             {/* Cart Button */}
             <button
@@ -330,6 +336,56 @@ export function StoreHeader() {
               </span>
               <span className="text-[10px] text-blue-300 font-mono">Main</span>
             </Link>
+
+            {/* Mobile Account / Admin Card */}
+            <div className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              {user ? (
+                <div className="space-y-2">
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 truncate">
+                      Hello, {profile?.full_name || user.email}
+                    </p>
+                    <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Link
+                      to="/account"
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg bg-emerald-600 text-white px-2.5 py-1.5 text-[11px] font-bold"
+                    >
+                      My Account
+                    </Link>
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setMobileOpen(false)}
+                        className="rounded-lg bg-amber-400 text-slate-950 px-2.5 py-1.5 text-[11px] font-black"
+                      >
+                        Admin Panel
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        setMobileOpen(false);
+                        await signOut();
+                      }}
+                      className="rounded-lg border border-rose-200 bg-rose-50 text-rose-700 px-2.5 py-1.5 text-[11px] font-bold"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center rounded-lg bg-slate-900 text-white py-2 text-xs font-bold hover:bg-slate-800"
+                >
+                  Sign In / Create Account
+                </Link>
+              )}
+            </div>
 
             {/* Search */}
             <form onSubmit={handleSearch} className="mb-4">

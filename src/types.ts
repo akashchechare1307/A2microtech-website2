@@ -1,5 +1,6 @@
 export interface Product {
   id: number;
+  dbId?: number;
   name: string;
   slug: string;
   category: string;

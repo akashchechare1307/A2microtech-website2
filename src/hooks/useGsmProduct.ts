@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase';
 import type { Product } from '@/types';
 
 export const DEFAULT_GSM_PRODUCT: Product = {
-  id: 100,
+  id: 1000,
   name: 'A2 Microtech GSM Smart Motor Controller',
   slug: 'gsm-motor-controller',
   description:

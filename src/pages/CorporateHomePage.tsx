@@ -14,8 +14,12 @@ import { FAQ_CORPORATE } from '@/lib/corporateData';
 import { COMPANY } from '@/lib/company';
 import { GSM_PATH } from '@/lib/routes';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 export function CorporateHomePage() {
+  const { siteConfig } = useStoreConfig();
+  const { corporateHero } = siteConfig;
+
   usePageMeta({
     title: 'A2 Microtech (A2Microtech) — Hardware Engineering, GSM Controllers & Electronics Store | Pune',
     description:
@@ -38,15 +42,15 @@ export function CorporateHomePage() {
         <div className="container-app relative z-10 max-w-4xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/70 px-4 py-1.5 text-xs font-mono font-semibold text-blue-300 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>A2 MICROTECH (A2MICROTECH) · TALWADE, PUNE, INDIA</span>
+            <span>{corporateHero.badgeText}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white font-heading leading-[1.08]">
-            A2 Microtech — Applied Hardware Engineering &amp; Autonomous Electronics
+            {corporateHero.headline}
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal">
-            Headquartered in Talwade, Pune, <strong>A2 Microtech Pvt Ltd</strong> (<strong>A2Microtech</strong>) engineers smart agricultural GSM motor controllers for Indian farmers and operates the <strong>A2 Microtech Electronics</strong> store supplying 200+ tested development boards, sensors, and robotics modules with pan-India Cash on Delivery.
+            {corporateHero.subheadline}
           </p>
 
           {/* Primary Action CTAs */}
@@ -237,9 +241,8 @@ export function CorporateHomePage() {
                 >
                   <span>{f.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
-                      openFaq === i ? 'rotate-180 text-blue-400' : ''
-                    }`}
+                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${openFaq === i ? 'rotate-180 text-blue-400' : ''
+                      }`}
                   />
                 </button>
                 {openFaq === i && (

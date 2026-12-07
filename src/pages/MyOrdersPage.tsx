@@ -10,6 +10,8 @@ import { getStoredOrders, StoredOrder } from '@/lib/products';
 import { formatINR } from '@/lib/format';
 import { COMPANY } from '@/lib/company';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/lib/supabase';
 
 export function MyOrdersPage() {
   usePageMeta({
@@ -18,13 +20,85 @@ export function MyOrdersPage() {
     canonicalPath: '/myorders',
     noindex: true,
   });
-  const [orders, setOrders] = useState<StoredOrder[]>([]);
+  const [orders, setOrders] = useState<StoredOrder[]>(() => getStoredOrders());
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const list = getStoredOrders();
-    setOrders(list);
-  }, []);
+    const localList = getStoredOrders();
+    setOrders(localList);
+
+    if (!user?.email) return;
+
+    let active = true;
+    (async () => {
+      try {
+        const { data } = await supabase
+          .from('orders')
+          .select('*')
+          .eq('email', user.email)
+          .order('created_at', { ascending: false })
+          .limit(30);
+
+        if (!active || !data) return;
+
+        const map = new Map<string, StoredOrder>();
+        for (const o of localList) {
+          map.set(o.orderNumber, o);
+        }
+        for (const row of data as Array<{
+          order_number: string;
+          created_at: string;
+          status: string;
+          first_name: string;
+          last_name: string;
+          email: string;
+          phone: string;
+          address: string;
+          city: string;
+          state: string;
+          pincode: string;
+          payment_method: string;
+          total_amount: number;
+        }>) {
+          if (!map.has(row.order_number)) {
+            map.set(row.order_number, {
+              id: row.order_number,
+              orderNumber: row.order_number,
+              date: new Date(row.created_at).toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              }),
+              status: row.status,
+              customer: {
+                firstName: row.first_name,
+                lastName: row.last_name,
+                email: row.email,
+                phone: row.phone,
+                street: row.address,
+                city: row.city,
+                state: row.state,
+                zipcode: row.pincode,
+              },
+              items: [],
+              paymentMethod: row.payment_method,
+              subtotal: Number(row.total_amount),
+              shipping: 0,
+              total: Number(row.total_amount),
+            });
+          }
+        }
+        setOrders(Array.from(map.values()));
+      } catch {
+        // Local orders already displayed
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [user?.email]);
 
   const getStatusBadge = (status: string) => {
     switch (status) {

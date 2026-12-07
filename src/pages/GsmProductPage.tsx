@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronRight,
@@ -23,14 +23,12 @@ import {
 import { GSM } from '@/content/gsmController';
 import { COMPANY } from '@/lib/company';
 import { formatINR } from '@/lib/format';
-import { supabase } from '@/lib/supabase';
-import type { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
-import { useGsmProduct, DEFAULT_GSM_PRODUCT } from '@/hooks/useGsmProduct';
+import { DEFAULT_GSM_PRODUCT } from '@/hooks/useGsmProduct';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { getAllProducts } from '@/lib/products';
 import { GSM_PATH } from '@/lib/routes';
 import { buildBreadcrumbSchema, buildFaqSchema, buildProductSchema } from '@/lib/seo';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { GsmImage } from '@/components/GsmImage';
 import { ProductCard } from '@/components/ProductCard';
 import { WishlistButton } from '@/components/WishlistButton';
@@ -85,7 +83,8 @@ const FARMER_REVIEWS = [
 type StarterType = 'dol' | 'stardelta' | 'submersible';
 
 export function GsmProductPage() {
-  const { product, loading } = useGsmProduct();
+  const { products: allProducts, gsmProduct: product } = useStoreConfig();
+  const loading = false;
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
@@ -118,11 +117,9 @@ export function GsmProductPage() {
 
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [related, setRelated] = useState<Product[]>(() =>
-    getAllProducts()
-      .filter((p) => ['Motors', 'IOT & Wireless', 'Development Boards'].includes(p.category) && p.id !== DEFAULT_GSM_PRODUCT.id)
-      .slice(0, 4),
-  );
+  const related = allProducts
+    .filter((p) => ['Motors', 'IOT & Wireless', 'Development Boards'].includes(p.category) && p.slug !== activeProduct.slug)
+    .slice(0, 4);
   const [open, setOpen] = useState<number | null>(0);
   const [selectedStarter, setSelectedStarter] = useState<StarterType>('dol');
   const [enq, setEnq] = useState({ name: '', phone: '', message: '' });
@@ -130,23 +127,6 @@ export function GsmProductPage() {
   const [enqDone, setEnqDone] = useState(false);
 
   const inStock = !!product && product.stock > 0;
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const { data } = await supabase
-          .from('products')
-          .select('*')
-          .in('category', ['Motors', 'IOT & Wireless', 'Development Boards'])
-          .limit(8);
-        if (data && data.length > 0) {
-          setRelated((data as Product[]).filter((p) => p.id !== product?.id).slice(0, 4));
-        }
-      } catch {
-        // Fallback already initialized synchronously
-      }
-    })();
-  }, [product?.id]);
 
   const handleAdd = () => {
     if (!product) return;

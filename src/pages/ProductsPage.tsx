@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
   SlidersHorizontal,
@@ -10,12 +10,12 @@ import {
   FileSpreadsheet,
   CreditCard,
 } from 'lucide-react';
-import type { Product } from '@/types';
 import { ProductCard } from '@/components/ProductCard';
-import { CATEGORIES, getAllProducts } from '@/lib/products';
+import { CATEGORIES } from '@/lib/products';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
 import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name';
 
@@ -24,13 +24,13 @@ export function ProductsPage() {
   const category = searchParams.get('category') || '';
   const query = searchParams.get('q') || '';
 
-  const [products, setProducts] = useState<Product[]>(() => {
-    const all = getAllProducts();
+  const { products: allProducts } = useStoreConfig();
+  const products = useMemo(() => {
     if (category && category !== 'All') {
-      return all.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+      return allProducts.filter((p) => p.category.toLowerCase() === category.toLowerCase());
     }
-    return all;
-  });
+    return allProducts;
+  }, [allProducts, category]);
   const loading = false;
   const [showFilters, setShowFilters] = useState(false);
   const [sort, setSort] = useState<SortOption>('featured');
@@ -59,14 +59,6 @@ export function ProductsPage() {
       ]),
     ],
   });
-
-  useEffect(() => {
-    let all = getAllProducts();
-    if (category && category !== 'All') {
-      all = all.filter((p) => p.category.toLowerCase() === category.toLowerCase());
-    }
-    setProducts(all);
-  }, [category]);
 
   const filtered = useMemo(() => {
     let result = [...products];
