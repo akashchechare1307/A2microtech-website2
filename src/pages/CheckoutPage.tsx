@@ -22,6 +22,7 @@ import { formatINR } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import { COMPANY } from '@/lib/company';
 import { saveStoredOrder } from '@/lib/products';
+import { notifyAdminsOfNewOrder, parseAdminAlertEmails } from '@/lib/orderNotifications';
 import { openRazorpayCheckout, RAZORPAY_KEY_ID } from '@/lib/razorpay';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useAuth } from '@/hooks/useAuth';
@@ -148,6 +149,127 @@ export function CheckoutPage() {
 
     setError(null);
     const orderNumber = `A2-${Date.now().toString().slice(-6)}`;
+    const orderDate = new Date().toLocaleDateString('en-IN', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+
+    const persistAndNotifyOrder = async (opts: {
+      localStatus: string;
+      dbStatus: string;
+      localPaymentMethod: string;
+      dbPaymentMethod: string;
+      paymentStatus: 'Paid' | 'Pending';
+      razorpayPaymentId?: string;
+      razorpayOrderId?: string;
+      utr?: string;
+    }) => {
+      const orderItemsSummary = items.map((it) => ({
+        productId: it.product.id,
+        name: it.product.name,
+        price: Number(it.product.price),
+        quantity: it.quantity,
+        image: it.product.image || '',
+      }));
+
+      // Save locally for instant order receipt / tracking
+      saveStoredOrder({
+        id: orderNumber,
+        orderNumber,
+        date: orderDate,
+        status: opts.localStatus,
+        customer: {
+          firstName: form.firstName,
+          lastName: form.lastName,
+          email: form.email,
+          phone: form.phone,
+          street: form.address,
+          city: form.city,
+          state: form.state,
+          zipcode: form.pincode,
+        },
+        items: orderItemsSummary,
+        paymentMethod: opts.localPaymentMethod,
+        paymentStatus: opts.paymentStatus,
+        razorpayPaymentId: opts.razorpayPaymentId,
+        razorpayOrderId: opts.razorpayOrderId,
+        utr: opts.utr,
+        subtotal: cartTotal,
+        shipping,
+        total: grandTotal,
+      });
+
+      // Persist order + itemized line items to Supabase
+      try {
+        const basePayload = {
+          order_number: orderNumber,
+          first_name: form.firstName,
+          last_name: form.lastName,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          city: form.city,
+          state: form.state,
+          pincode: form.pincode,
+          payment_method: opts.dbPaymentMethod,
+          total_amount: grandTotal,
+          status: opts.dbStatus,
+        };
+        let orderRes = await supabase
+          .from('orders')
+          .insert(user ? { ...basePayload, user_id: user.id } : basePayload)
+          .select()
+          .single();
+        if (orderRes.error && user) {
+          orderRes = await supabase.from('orders').insert(basePayload).select().single();
+        }
+        const orderData = orderRes.data;
+
+        if (orderData) {
+          const orderItems = items.map((item) => ({
+            order_id: orderData.id,
+            product_id: item.product.dbId ?? null,
+            product_name: item.product.name,
+            product_image: item.product.image,
+            unit_price: Number(item.product.price),
+            quantity: item.quantity,
+            subtotal: Number(item.product.price) * item.quantity,
+          }));
+          await supabase.from('order_items').insert(orderItems);
+        }
+      } catch {
+        // Local order snapshot already preserved
+      }
+
+      // Send email alert with full order details to all configured admins (non-blocking race cap)
+      const notifyTask = notifyAdminsOfNewOrder({
+        orderNumber,
+        orderDate,
+        status: opts.localStatus,
+        customerName: `${form.firstName} ${form.lastName}`.trim(),
+        customerEmail: form.email.trim(),
+        customerPhone: form.phone.trim(),
+        fullAddress: `${form.address}, ${form.city}, ${form.state} - ${form.pincode}`,
+        paymentMethod: opts.dbPaymentMethod,
+        paymentRef: opts.razorpayPaymentId || opts.utr,
+        subtotal: cartTotal,
+        shipping,
+        total: grandTotal,
+        items: orderItemsSummary.map((it) => ({
+          name: it.name,
+          price: it.price,
+          quantity: it.quantity,
+          subtotal: it.price * it.quantity,
+        })),
+        recipientEmails: parseAdminAlertEmails(commerce.orderAlertEmails),
+      }).catch(() => null);
+
+      await Promise.race([
+        notifyTask,
+        new Promise((resolve) => setTimeout(resolve, 2500)),
+      ]);
+    };
 
     // 1. ONLINE PAYMENT VIA RAZORPAY GATEWAY
     if (form.paymentMethod === 'Razorpay') {
@@ -165,92 +287,22 @@ export function CheckoutPage() {
         },
         description: `Order ${orderNumber} (${items.length} items) - A2 Microtech`,
         onSuccess: async (res) => {
-          setSubmittingMsg('Payment Verified! Generating your order invoice...');
-
-          // Save to local stored orders for instant tracking in My Orders
-          saveStoredOrder({
-            id: orderNumber,
-            orderNumber,
-            date: new Date().toLocaleDateString('en-IN', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            }),
-            status: 'Paid',
-            customer: {
-              firstName: form.firstName,
-              lastName: form.lastName,
-              email: form.email,
-              phone: form.phone,
-              street: form.address,
-              city: form.city,
-              state: form.state,
-              zipcode: form.pincode,
-            },
-            items: items.map((it) => ({
-              productId: it.product.id,
-              name: it.product.name,
-              price: Number(it.product.price),
-              quantity: it.quantity,
-              image: it.product.image || '',
-            })),
-            paymentMethod: 'Online Payment (Razorpay)',
+          setSubmittingMsg('Payment Verified! Saving order & notifying A2 Microtech...');
+          await persistAndNotifyOrder({
+            localStatus: 'Paid',
+            dbStatus: 'Paid',
+            localPaymentMethod: 'Online Payment (Razorpay)',
+            dbPaymentMethod: `Online Payment (Razorpay - ${res.razorpay_payment_id})`,
             paymentStatus: 'Paid',
             razorpayPaymentId: res.razorpay_payment_id,
             razorpayOrderId: res.razorpay_order_id,
-            subtotal: cartTotal,
-            shipping,
-            total: grandTotal,
           });
-
-          // Sync to Supabase orders table
-          try {
-            const basePayload = {
-              order_number: orderNumber,
-              first_name: form.firstName,
-              last_name: form.lastName,
-              email: form.email,
-              phone: form.phone,
-              address: form.address,
-              city: form.city,
-              state: form.state,
-              pincode: form.pincode,
-              payment_method: `Online Payment (Razorpay - ${res.razorpay_payment_id})`,
-              total_amount: grandTotal,
-              status: 'Paid',
-            };
-            let orderRes = await supabase
-              .from('orders')
-              .insert(user ? { ...basePayload, user_id: user.id } : basePayload)
-              .select()
-              .single();
-            if (orderRes.error && user) {
-              orderRes = await supabase.from('orders').insert(basePayload).select().single();
-            }
-            const orderData = orderRes.data;
-
-            if (orderData) {
-              const orderItems = items.map((item) => ({
-                order_id: orderData.id,
-                product_id: item.product.dbId ?? null,
-                product_name: item.product.name,
-                product_image: item.product.image,
-                unit_price: Number(item.product.price),
-                quantity: item.quantity,
-                subtotal: Number(item.product.price) * item.quantity,
-              }));
-              await supabase.from('order_items').insert(orderItems);
-            }
-          } catch {
-            // Handled gracefully: order already saved to localStorage
-          } finally {
-            clearCart();
-            setSubmitting(false);
-            navigate(
-              `/order/${orderNumber}?payment_id=${res.razorpay_payment_id}`,
-              { replace: true }
-            );
-          }
+          clearCart();
+          setSubmitting(false);
+          navigate(
+            `/order/${orderNumber}?payment_id=${res.razorpay_payment_id}`,
+            { replace: true },
+          );
         },
         onDismiss: () => {
           setSubmitting(false);
@@ -277,90 +329,23 @@ export function CheckoutPage() {
 
     // 2. CASH ON DELIVERY OR DIRECT UPI QR CODE
     setSubmitting(true);
-    setSubmittingMsg('Confirming your order...');
+    setSubmittingMsg('Confirming order & emailing A2 Microtech admins...');
 
-    const initialStatus =
-      form.paymentMethod === 'Cash on Delivery' ? 'Order Placed' : 'Order Placed';
-
-    // Save to local stored orders
-    saveStoredOrder({
-      id: orderNumber,
-      orderNumber,
-      date: new Date().toLocaleDateString('en-IN', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      }),
-      status: initialStatus,
-      customer: {
-        firstName: form.firstName,
-        lastName: form.lastName,
-        email: form.email,
-        phone: form.phone,
-        street: form.address,
-        city: form.city,
-        state: form.state,
-        zipcode: form.pincode,
-      },
-      items: items.map((it) => ({
-        productId: it.product.id,
-        name: it.product.name,
-        price: Number(it.product.price),
-        quantity: it.quantity,
-        image: it.product.image || '',
-      })),
-      paymentMethod: form.paymentMethod,
+    await persistAndNotifyOrder({
+      localStatus: 'Order Placed',
+      dbStatus: 'Pending',
+      localPaymentMethod: form.paymentMethod,
+      dbPaymentMethod:
+        form.paymentMethod === 'UPI / QR Code' && form.utr.trim()
+          ? `UPI / QR Code (UTR: ${form.utr.trim()})`
+          : form.paymentMethod,
       paymentStatus: 'Pending',
-      utr: form.paymentMethod === 'UPI / QR Code' ? form.utr : undefined,
-      subtotal: cartTotal,
-      shipping,
-      total: grandTotal,
+      utr: form.paymentMethod === 'UPI / QR Code' ? form.utr.trim() : undefined,
     });
 
-    try {
-      const basePayload = {
-        order_number: orderNumber,
-        first_name: form.firstName,
-        last_name: form.lastName,
-        email: form.email,
-        phone: form.phone,
-        address: form.address,
-        city: form.city,
-        state: form.state,
-        pincode: form.pincode,
-        payment_method: form.paymentMethod,
-        total_amount: grandTotal,
-        status: 'Pending',
-      };
-      let orderRes = await supabase
-        .from('orders')
-        .insert(user ? { ...basePayload, user_id: user.id } : basePayload)
-        .select()
-        .single();
-      if (orderRes.error && user) {
-        orderRes = await supabase.from('orders').insert(basePayload).select().single();
-      }
-      const orderData = orderRes.data;
-
-      if (orderData) {
-        const orderItems = items.map((item) => ({
-          order_id: orderData.id,
-          product_id: item.product.dbId ?? null,
-          product_name: item.product.name,
-          product_image: item.product.image,
-          unit_price: Number(item.product.price),
-          quantity: item.quantity,
-          subtotal: Number(item.product.price) * item.quantity,
-        }));
-        await supabase.from('order_items').insert(orderItems);
-      }
-    } catch {
-      // Handled gracefully: order already saved to localStorage
-    } finally {
-      clearCart();
-      setSubmitting(false);
-      navigate(`/order/${orderNumber}`, { replace: true });
-    }
+    clearCart();
+    setSubmitting(false);
+    navigate(`/order/${orderNumber}`, { replace: true });
   };
 
   if (items.length === 0) {

@@ -11,30 +11,15 @@ import {
   Loader2,
   ArrowRight,
   ShoppingBag,
+  Phone,
+  CreditCard,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-import { supabase } from '@/lib/supabase';
 import { getStoredOrders, type StoredOrder } from '@/lib/products';
+import { fetchOrdersWithItems, mergeLocalAndRemoteOrders } from '@/lib/orders';
 import { formatINR } from '@/lib/format';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useWishlist } from '@/context/WishlistContext';
-
-interface SupabaseOrderRow {
-  id: string;
-  order_number: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  state: string;
-  pincode: string;
-  payment_method: string;
-  total_amount: number;
-  status: string;
-  created_at: string;
-}
 
 export function AccountPage() {
   usePageMeta({
@@ -87,58 +72,23 @@ export function AccountPage() {
     (async () => {
       setLoadingOrders(true);
       const localOrders = getStoredOrders();
-      const mergedMap = new Map<string, StoredOrder>();
-      for (const o of localOrders) {
-        mergedMap.set(o.orderNumber, o);
-      }
 
       try {
-        const emailVal = user.email || '';
-        const { data } = await supabase
-          .from('orders')
-          .select('*')
-          .eq('email', emailVal)
-          .order('created_at', { ascending: false })
-          .limit(30);
-
-        if (data) {
-          for (const row of data as SupabaseOrderRow[]) {
-            if (!mergedMap.has(row.order_number)) {
-              mergedMap.set(row.order_number, {
-                id: row.order_number,
-                orderNumber: row.order_number,
-                date: new Date(row.created_at).toLocaleDateString('en-IN', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                }),
-                status: row.status,
-                customer: {
-                  firstName: row.first_name,
-                  lastName: row.last_name,
-                  email: row.email,
-                  phone: row.phone,
-                  street: row.address,
-                  city: row.city,
-                  state: row.state,
-                  zipcode: row.pincode,
-                },
-                items: [],
-                paymentMethod: row.payment_method,
-                subtotal: Number(row.total_amount),
-                shipping: 0,
-                total: Number(row.total_amount),
-              });
-            }
-          }
+        const { orders: dbOrders } = await fetchOrdersWithItems({
+          email: user.email || undefined,
+          limit: 30,
+        });
+        if (active) {
+          setOrders(mergeLocalAndRemoteOrders(localOrders, dbOrders));
         }
       } catch {
-        // Local orders still preserved
-      }
-
-      if (active) {
-        setOrders(Array.from(mergedMap.values()));
-        setLoadingOrders(false);
+        if (active) {
+          setOrders(localOrders);
+        }
+      } finally {
+        if (active) {
+          setLoadingOrders(false);
+        }
       }
     })();
 
@@ -326,36 +276,107 @@ export function AccountPage() {
                 </Link>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {orders.map((order) => (
                   <div
                     key={order.orderNumber}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 hover:border-emerald-400 transition-colors"
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-emerald-400 transition-colors shadow-2xs"
                   >
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-black text-emerald-800">
+                    {/* Order Summary Top Strip */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 sm:px-5 py-3.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-xs sm:text-sm font-black text-emerald-800">
                           {order.orderNumber}
                         </span>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                        <span className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
                           {order.status}
                         </span>
+                        <span className="text-[11px] text-slate-500">
+                          Placed on {order.date}
+                        </span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">
-                        {order.date} · {order.paymentMethod}
-                      </p>
+
+                      <div className="flex items-center gap-3">
+                        <span className="text-base font-black text-slate-900 font-mono">
+                          {formatINR(order.total)}
+                        </span>
+                        <Link
+                          to={`/order/${order.orderNumber}`}
+                          className="btn-secondary !py-1.5 !px-3 text-xs whitespace-nowrap"
+                        >
+                          Track / Invoice
+                        </Link>
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <span className="text-base font-black text-slate-900">
-                        {formatINR(order.total)}
-                      </span>
-                      <Link
-                        to={`/order/${order.orderNumber}`}
-                        className="btn-secondary !py-2 !px-3 text-xs"
-                      >
-                        Track / Invoice
-                      </Link>
+                    {/* Product Items + Delivery Address Details */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 sm:p-5 text-xs">
+                      {/* Ordered Products */}
+                      <div className="md:col-span-7 space-y-2.5 min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          Ordered Items ({order.items.length})
+                        </p>
+                        {order.items.length === 0 ? (
+                          <p className="text-slate-500 italic">
+                            Open Track / Invoice to view full item breakdown.
+                          </p>
+                        ) : (
+                          <div className="space-y-2">
+                            {order.items.map((it, idx) => (
+                              <div key={idx} className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-2">
+                                <img
+                                  src={it.image || '/products/gsm-motor-controller.jpg'}
+                                  alt={it.name}
+                                  className="h-10 w-10 rounded-lg border border-slate-200 bg-white object-contain p-0.5 shrink-0"
+                                  onError={(e) => {
+                                    (e.target as HTMLImageElement).src = '/products/gsm-motor-controller.jpg';
+                                  }}
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-bold text-slate-900 truncate">{it.name}</p>
+                                  <p className="text-[11px] text-slate-500 font-mono">
+                                    Qty: {it.quantity} × {formatINR(it.price)} ={' '}
+                                    <strong className="text-slate-800">{formatINR(it.price * it.quantity)}</strong>
+                                  </p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Delivery Address & Payment */}
+                      <div className="md:col-span-5 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-2 min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          Delivery &amp; Payment Details
+                        </p>
+                        <p className="font-bold text-slate-900">
+                          {[order.customer.firstName, order.customer.lastName].filter(Boolean).join(' ') || 'Customer'}
+                        </p>
+                        <p className="flex items-start gap-1.5 text-slate-600 leading-relaxed">
+                          <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span className="break-words">
+                            {[
+                              order.customer.street,
+                              order.customer.city,
+                              order.customer.state,
+                              order.customer.zipcode ? `- ${order.customer.zipcode}` : '',
+                            ]
+                              .filter(Boolean)
+                              .join(', ')}
+                          </span>
+                        </p>
+                        {order.customer.phone && (
+                          <p className="flex items-center gap-1.5 text-slate-700 font-mono">
+                            <Phone className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                            <span>{order.customer.phone}</span>
+                          </p>
+                        )}
+                        <p className="flex items-center gap-1.5 text-slate-600 pt-1 border-t border-slate-200/80">
+                          <CreditCard className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                          <span className="truncate">{order.paymentMethod}</span>
+                        </p>
+                      </div>
                     </div>
                   </div>
                 ))}

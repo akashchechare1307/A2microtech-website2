@@ -9,6 +9,7 @@ import {
   Check,
 } from 'lucide-react';
 import { getStoredOrderById, StoredOrder } from '@/lib/products';
+import { fetchOrderWithItemsByNumber, fullOrderToStoredOrder } from '@/lib/orders';
 import { formatINR } from '@/lib/format';
 import { COMPANY } from '@/lib/company';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -25,6 +26,7 @@ export function OrderDetailPage() {
   const [searchParams] = useSearchParams();
   const paymentIdParam = searchParams.get('payment_id');
   const [order, setOrder] = useState<StoredOrder | null>(null);
+  const [notFound, setNotFound] = useState(false);
   const [copied, setCopied] = useState(false);
 
   usePageMeta({
@@ -36,56 +38,44 @@ export function OrderDetailPage() {
 
   useEffect(() => {
     if (!id) return;
-    const found = getStoredOrderById(id);
-    if (found) {
-      if (paymentIdParam && !found.razorpayPaymentId) {
-        found.razorpayPaymentId = paymentIdParam;
-        found.paymentStatus = 'Paid';
+    let active = true;
+    setNotFound(false);
+
+    const applyPaymentRef = (target: StoredOrder): StoredOrder => {
+      if (paymentIdParam && !target.razorpayPaymentId) {
+        return { ...target, razorpayPaymentId: paymentIdParam, paymentStatus: 'Paid' };
       }
-      setOrder(found);
-    } else {
-      // Create a demo order if accessing sample ID for testing
-      setOrder({
-        id: id,
-        orderNumber: id.startsWith('A2-') ? id : `A2-TN-${id.slice(-6).toUpperCase()}`,
-        date: new Date().toLocaleDateString('en-IN', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric',
-        }),
-        status: 'Order Confirm',
-        customer: {
-          firstName: 'Customer',
-          lastName: 'Patil',
-          email: 'customer@example.com',
-          phone: '+91 9876543210',
-          street: 'Main Road, Farm Plot 42',
-          city: 'Pune',
-          state: 'Maharashtra',
-          zipcode: '411014',
-        },
-        items: [
-          {
-            productId: 'demo-1',
-            name: 'Arduino UNO R3 Development Board',
-            price: 599,
-            quantity: 1,
-            image: 'https://technest-electronic.onrender.com/assets/1735272097163Photodiode_1_1024x1024@2x-BE_kEaDo.webp',
-          },
-          {
-            productId: 'demo-2',
-            name: 'SG90 Micro Servo Motor 9g',
-            price: 129,
-            quantity: 2,
-            image: 'https://technest-electronic.onrender.com/assets/1735123682900LED_Red_LED-1ne-mEZj.png',
-          },
-        ],
-        paymentMethod: 'Cash on Delivery (COD)',
-        subtotal: 857,
-        shipping: 49,
-        total: 906,
-      });
+      return target;
+    };
+
+    const localFound = getStoredOrderById(id);
+    if (localFound && localFound.items.length > 0) {
+      setOrder(applyPaymentRef(localFound));
     }
+
+    (async () => {
+      const remoteOrder = await fetchOrderWithItemsByNumber(id);
+      if (!active) return;
+      if (remoteOrder) {
+        const mapped = fullOrderToStoredOrder(remoteOrder);
+        setOrder(
+          applyPaymentRef({
+            ...mapped,
+            items: mapped.items.length > 0 ? mapped.items : localFound?.items || [],
+            utr: localFound?.utr,
+            razorpayOrderId: localFound?.razorpayOrderId,
+          }),
+        );
+      } else if (localFound) {
+        setOrder(applyPaymentRef(localFound));
+      } else {
+        setNotFound(true);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [id, paymentIdParam]);
 
   const copyOrder = () => {
@@ -116,6 +106,20 @@ export function OrderDetailPage() {
   const handlePrint = () => {
     window.print();
   };
+
+  if (notFound) {
+    return (
+      <div className="container-app py-20 text-center space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">Order {id} not found</h2>
+        <p className="text-xs sm:text-sm text-slate-500">
+          Please verify the order number or return to your orders list.
+        </p>
+        <Link to="/myorders" className="btn-primary inline-flex text-xs">
+          Back to My Orders
+        </Link>
+      </div>
+    );
+  }
 
   if (!order) {
     return (
@@ -272,13 +276,7 @@ export function OrderDetailPage() {
               <div>
                 <p className="font-bold uppercase tracking-wider text-slate-400 mb-1.5">Billed &amp; Shipped To</p>
                 <p className="font-bold text-slate-900 text-sm">
-                  {(() => {
-                    const full = `${order.customer.firstName} ${order.customer.lastName}`.trim();
-                    if (full.toLowerCase().includes('akash') || full.toLowerCase().includes('chechare')) {
-                      return 'Customer';
-                    }
-                    return full || 'Customer';
-                  })()}
+                  {`${order.customer.firstName} ${order.customer.lastName}`.trim() || 'Customer'}
                 </p>
                 <p className="text-slate-600 mt-1">{order.customer.street}</p>
                 <p className="text-slate-600">

@@ -30,6 +30,7 @@ export interface CommerceConfig {
   supportPhone: string;
   whatsappNumber: string;
   supportEmail: string;
+  orderAlertEmails?: string;
 }
 
 export interface SiteConfig {
@@ -67,6 +68,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     supportPhone: '+91 9175702325',
     whatsappNumber: '919175702325',
     supportEmail: 'support@a2microtech.in',
+    orderAlertEmails: 'akashchechare9937@gmail.com, avinashghalme8@gmail.com',
   },
 };
 

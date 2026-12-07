@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -21,6 +21,13 @@ import {
   ExternalLink,
   Users,
   UserCheck,
+  ChevronDown,
+  ChevronUp,
+  MapPin,
+  Phone,
+  Mail,
+  Send,
+  FileText,
 } from 'lucide-react';
 import type { Product } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
@@ -28,6 +35,8 @@ import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { CATEGORIES } from '@/lib/products';
 import { formatINR } from '@/lib/format';
 import type { ProductUpsertInput, SiteConfig } from '@/lib/storeConfig';
+import { fetchOrdersWithItems, type FullOrderRecord } from '@/lib/orders';
+import { notifyAdminsOfNewOrder, parseAdminAlertEmails } from '@/lib/orderNotifications';
 import { supabase, SUPABASE_URL } from '@/lib/supabase';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -39,23 +48,6 @@ interface UserAccountRow {
   full_name: string | null;
   phone: string | null;
   role: 'customer' | 'admin';
-  created_at: string;
-}
-
-interface OrderRecord {
-  id: string;
-  order_number: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  state: string;
-  pincode: string;
-  payment_method: string;
-  total_amount: number;
-  status: string;
   created_at: string;
 }
 
@@ -544,8 +536,11 @@ export function AdminPage() {
   const [isCreatingProduct, setIsCreatingProduct] = useState(false);
 
   const [cmsForm, setCmsForm] = useState<SiteConfig>(siteConfig);
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [orders, setOrders] = useState<FullOrderRecord[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
+  const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
+  const [orderSearch, setOrderSearch] = useState('');
+  const [testingEmail, setTestingEmail] = useState(false);
   const [usersList, setUsersList] = useState<UserAccountRow[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [promoteEmail, setPromoteEmail] = useState('');
@@ -560,19 +555,15 @@ export function AdminPage() {
 
   const showToast = (type: 'ok' | 'err', msg: string) => {
     setToast({ type, msg });
-    setTimeout(() => setToast(null), 4500);
+    setTimeout(() => setToast(null), 5500);
   };
 
   const loadOrders = useCallback(async () => {
     setLoadingOrders(true);
     try {
-      const { data, error } = await supabase
-        .from('orders')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(100);
-      if (!error && data) {
-        setOrders(data as OrderRecord[]);
+      const { orders: fetched, error } = await fetchOrdersWithItems({ limit: 100 });
+      if (!error) {
+        setOrders(fetched);
       }
     } catch {
       // Handled gracefully
@@ -622,6 +613,22 @@ export function AdminPage() {
       );
     });
   }, [products, search, categoryFilter]);
+
+  const filteredOrders = useMemo(() => {
+    const q = orderSearch.trim().toLowerCase();
+    if (!q) return orders;
+    return orders.filter(
+      (o) =>
+        o.orderNumber.toLowerCase().includes(q) ||
+        `${o.firstName} ${o.lastName}`.toLowerCase().includes(q) ||
+        o.phone.toLowerCase().includes(q) ||
+        o.email.toLowerCase().includes(q) ||
+        o.address.toLowerCase().includes(q) ||
+        o.city.toLowerCase().includes(q) ||
+        o.pincode.toLowerCase().includes(q) ||
+        o.items.some((it) => it.productName.toLowerCase().includes(q)),
+    );
+  }, [orders, orderSearch]);
 
   if (loading) {
     return (
@@ -892,6 +899,44 @@ export function AdminPage() {
       'ok',
       `${cleanEmail} is now ${nextRole === 'admin' ? 'an Administrator' : 'a Customer'}.`,
     );
+  };
+
+  const handleTestOrderEmail = async () => {
+    setTestingEmail(true);
+    try {
+      const res = await notifyAdminsOfNewOrder({
+        orderNumber: 'A2-TEST-EMAIL',
+        orderDate: new Date().toLocaleDateString('en-IN'),
+        status: 'Test Alert',
+        customerName: profile?.full_name || 'A2 Microtech Test Customer',
+        customerEmail: user?.email || 'support@a2microtech.in',
+        customerPhone: cmsForm.commerce.supportPhone,
+        fullAddress: 'Talwade Technical Center, Pimpri-Chinchwad, Pune - 411062, Maharashtra',
+        paymentMethod: 'Cash on Delivery',
+        subtotal: 3499,
+        shipping: 0,
+        total: 3499,
+        items: [
+          {
+            name: 'A2 Microtech GSM Smart Motor Controller (Test Item)',
+            price: 3499,
+            quantity: 1,
+            subtotal: 3499,
+          },
+        ],
+        recipientEmails: parseAdminAlertEmails(cmsForm.commerce.orderAlertEmails),
+        isTest: true,
+      });
+      if (res.sent) {
+        showToast('ok', res.message);
+      } else {
+        showToast('err', res.message);
+      }
+    } catch {
+      showToast('err', 'Failed to send test order notification.');
+    } finally {
+      setTestingEmail(false);
+    }
   };
 
   const dbSyncedCount = products.filter((p) => Boolean(p.dbId)).length;
@@ -1578,6 +1623,48 @@ export function AdminPage() {
                   <span>Razorpay Online Gateway</span>
                 </label>
               </div>
+
+              <div className="border-t border-slate-100 pt-4 space-y-2 text-xs">
+                <label className="block font-bold text-slate-700">
+                  Admin Order Email Notifications (comma-separated recipients)
+                </label>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative w-full sm:flex-1 sm:min-w-[260px]">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                    <input
+                      type="text"
+                      value={
+                        cmsForm.commerce.orderAlertEmails ??
+                        'akashchechare9937@gmail.com, avinashghalme8@gmail.com'
+                      }
+                      onChange={(e) =>
+                        setCmsForm((p) => ({
+                          ...p,
+                          commerce: { ...p.commerce, orderAlertEmails: e.target.value },
+                        }))
+                      }
+                      placeholder="admin1@gmail.com, admin2@gmail.com"
+                      className="input-field !pl-10"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    disabled={testingEmail}
+                    onClick={() => void handleTestOrderEmail()}
+                    className="btn-secondary !py-2.5 !px-4 text-xs whitespace-nowrap"
+                  >
+                    {testingEmail ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Send className="h-3.5 w-3.5 text-emerald-600" />
+                    )}
+                    <span>{testingEmail ? 'Sending...' : 'Send Test Order Alert'}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-slate-500">
+                  Every new order emails product items, quantities, total price, phone, and full delivery address to these emails. Click <strong>Send Test Order Alert</strong> once and confirm the FormSubmit activation email in each admin Gmail inbox (or set <code className="rounded bg-slate-100 px-1 py-0.5">RESEND_API_KEY</code> in Supabase Secrets).
+                </p>
+              </div>
             </div>
           </div>
         )}
@@ -1585,85 +1672,308 @@ export function AdminPage() {
         {/* ── TAB 3: ORDERS MANAGEMENT ── */}
         {tab === 'orders' && (
           <div className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 p-5">
-              <h2 className="text-base font-black text-slate-900">
-                Customer Orders ({orders.length})
-              </h2>
-              <button
-                type="button"
-                onClick={() => void loadOrders()}
-                className="btn-secondary !py-1.5 !px-3 text-xs"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                <span>Reload Orders</span>
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4 sm:p-5">
+              <div>
+                <h2 className="text-base font-black text-slate-900">
+                  Customer Orders ({filteredOrders.length}
+                  {orderSearch.trim() ? ` of ${orders.length}` : ''})
+                </h2>
+                <p className="text-[11px] text-slate-500">
+                  Shows ordered products, quantities, full delivery address, customer phone, and invoice details.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                <div className="relative flex-1 sm:w-64 min-w-[200px]">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                  <input
+                    type="text"
+                    value={orderSearch}
+                    onChange={(e) => setOrderSearch(e.target.value)}
+                    placeholder="Search order ID, product, customer, pincode..."
+                    className="input-field !pl-9 !py-2 text-xs"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadOrders()}
+                  className="btn-secondary !py-2 !px-3 text-xs whitespace-nowrap"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>Reload Orders</span>
+                </button>
+              </div>
             </div>
 
             {loadingOrders ? (
               <div className="p-12 flex justify-center">
                 <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
               </div>
-            ) : orders.length === 0 ? (
+            ) : filteredOrders.length === 0 ? (
               <div className="p-12 text-center text-xs text-slate-500">
-                No orders found in Supabase yet.
+                No matching orders found in Supabase.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <tr>
-                      <th className="py-3 px-4">Order #</th>
-                      <th className="py-3 px-4">Customer</th>
-                      <th className="py-3 px-4">Shipping</th>
-                      <th className="py-3 px-4">Payment</th>
-                      <th className="py-3 px-4">Total</th>
-                      <th className="py-3 px-4">Status</th>
+                      <th className="py-3.5 px-4">Order #</th>
+                      <th className="py-3.5 px-4">Ordered Products</th>
+                      <th className="py-3.5 px-4">Customer &amp; Full Address</th>
+                      <th className="py-3.5 px-4">Total &amp; Payment</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-4 text-right">Details</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {orders.map((o) => (
-                      <tr key={o.id} className="hover:bg-slate-50/70">
-                        <td className="py-3 px-4">
-                          <span className="font-mono font-bold text-emerald-800">
-                            {o.order_number}
-                          </span>
-                          <p className="text-[10px] text-slate-400">
-                            {new Date(o.created_at).toLocaleDateString('en-IN')}
-                          </p>
-                        </td>
-                        <td className="py-3 px-4">
-                          <p className="font-bold text-slate-900">
-                            {o.first_name} {o.last_name}
-                          </p>
-                          <p className="text-[11px] text-slate-500">{o.phone}</p>
-                          <p className="text-[10px] text-slate-400">{o.email}</p>
-                        </td>
-                        <td className="py-3 px-4 text-slate-600 max-w-[220px]">
-                          {o.city}, {o.state} - {o.pincode}
-                        </td>
-                        <td className="py-3 px-4 text-slate-600 max-w-[180px] truncate">
-                          {o.payment_method}
-                        </td>
-                        <td className="py-3 px-4 font-mono font-bold text-slate-900">
-                          {formatINR(Number(o.total_amount))}
-                        </td>
-                        <td className="py-3 px-4">
-                          <select
-                            value={o.status}
-                            disabled={busyKey === `order-${o.id}`}
-                            onChange={(e) => void handleUpdateOrderStatus(o.id, e.target.value)}
-                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
-                            aria-label={`Order status for ${o.order_number}`}
-                          >
-                            {ORDER_STATUSES.map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
-                        </td>
-                      </tr>
-                    ))}
+                    {filteredOrders.map((o) => {
+                      const isExpanded = expandedOrderId === o.id;
+                      const fullAddress = [
+                        o.address,
+                        o.city,
+                        o.state,
+                        o.pincode ? `- ${o.pincode}` : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ');
+                      const firstItem = o.items[0];
+                      return (
+                        <Fragment key={o.id}>
+                          <tr className="hover:bg-slate-50/70 align-top">
+                            <td className="py-3.5 px-4 whitespace-nowrap">
+                              <span className="font-mono font-bold text-emerald-800">
+                                {o.orderNumber}
+                              </span>
+                              <p className="text-[10px] text-slate-400 mt-0.5">
+                                {o.dateFormatted}
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-4 min-w-[220px] max-w-[280px]">
+                              {firstItem ? (
+                                <div className="flex items-start gap-2.5">
+                                  <img
+                                    src={firstItem.productImage}
+                                    alt={firstItem.productName}
+                                    className="h-9 w-9 rounded-lg border border-slate-200 bg-white object-contain p-0.5 shrink-0"
+                                    onError={(e) => {
+                                      (e.target as HTMLImageElement).src =
+                                        '/products/gsm-motor-controller.jpg';
+                                    }}
+                                  />
+                                  <div className="min-w-0">
+                                    <p className="font-bold text-slate-900 line-clamp-2 leading-snug">
+                                      {firstItem.quantity}× {firstItem.productName}
+                                    </p>
+                                    <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                                      {formatINR(firstItem.unitPrice)} each
+                                      {o.items.length > 1 && (
+                                        <span className="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-700">
+                                          +{o.items.length - 1} more item
+                                          {o.items.length - 1 > 1 ? 's' : ''}
+                                        </span>
+                                      )}
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <span className="text-[11px] text-slate-400 italic">
+                                  No item rows recorded
+                                </span>
+                              )}
+                            </td>
+
+                            <td className="py-3.5 px-4 min-w-[240px] max-w-[300px]">
+                              <p className="font-bold text-slate-900">
+                                {o.firstName} {o.lastName}
+                              </p>
+                              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px]">
+                                <a
+                                  href={`tel:${o.phone}`}
+                                  className="inline-flex items-center gap-1 font-mono font-semibold text-blue-700 hover:underline"
+                                >
+                                  <Phone className="h-3 w-3" />
+                                  {o.phone}
+                                </a>
+                                <span className="text-slate-400 truncate max-w-[170px]">
+                                  {o.email}
+                                </span>
+                              </div>
+                              <p className="mt-1 flex items-start gap-1 text-[11px] text-slate-600 leading-snug">
+                                <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{fullAddress}</span>
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-4 whitespace-nowrap">
+                              <p className="font-mono font-black text-slate-900 text-sm">
+                                {formatINR(o.totalAmount)}
+                              </p>
+                              <p className="text-[11px] text-slate-500 max-w-[160px] truncate mt-0.5">
+                                {o.paymentMethod}
+                              </p>
+                            </td>
+
+                            <td className="py-3.5 px-4">
+                              <select
+                                value={o.status}
+                                disabled={busyKey === `order-${o.id}`}
+                                onChange={(e) => void handleUpdateOrderStatus(o.id, e.target.value)}
+                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
+                                aria-label={`Order status for ${o.orderNumber}`}
+                              >
+                                {ORDER_STATUSES.map((st) => (
+                                  <option key={st} value={st}>
+                                    {st}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+
+                            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedOrderId(isExpanded ? null : o.id)
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:border-emerald-500 hover:text-emerald-700"
+                                >
+                                  <span>{isExpanded ? 'Hide' : 'Details'}</span>
+                                  {isExpanded ? (
+                                    <ChevronUp className="h-3.5 w-3.5" />
+                                  ) : (
+                                    <ChevronDown className="h-3.5 w-3.5" />
+                                  )}
+                                </button>
+                                <Link
+                                  to={`/order/${o.orderNumber}`}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800"
+                                  title="Open Printable Invoice"
+                                >
+                                  <FileText className="h-3.5 w-3.5 text-emerald-400" />
+                                  <span>Invoice</span>
+                                </Link>
+                              </div>
+                            </td>
+                          </tr>
+
+                          {isExpanded && (
+                            <tr className="bg-slate-50/90">
+                              <td colSpan={6} className="px-4 sm:px-6 py-4 border-t border-slate-200/70">
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                  {/* Itemized Products List */}
+                                  <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+                                    <div className="flex items-center justify-between">
+                                      <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+                                        Ordered Products ({o.items.length})
+                                      </h3>
+                                      <span className="font-mono text-xs font-bold text-emerald-700">
+                                        {o.orderNumber}
+                                      </span>
+                                    </div>
+                                    {o.items.length === 0 ? (
+                                      <p className="text-xs text-slate-500 italic">
+                                        No line items were inserted in `order_items` for this order.
+                                      </p>
+                                    ) : (
+                                      <div className="divide-y divide-slate-100">
+                                        {o.items.map((item, idx) => (
+                                          <div
+                                            key={idx}
+                                            className="flex items-center justify-between gap-3 py-2.5"
+                                          >
+                                            <div className="flex items-center gap-3 min-w-0">
+                                              <img
+                                                src={item.productImage}
+                                                alt={item.productName}
+                                                className="h-11 w-11 rounded-lg border border-slate-200 bg-white object-contain p-1 shrink-0"
+                                                onError={(e) => {
+                                                  (e.target as HTMLImageElement).src =
+                                                    '/products/gsm-motor-controller.jpg';
+                                                }}
+                                              />
+                                              <div className="min-w-0">
+                                                <p className="font-bold text-slate-900 truncate">
+                                                  {item.productName}
+                                                </p>
+                                                <p className="text-[11px] text-slate-500 font-mono">
+                                                  Qty: {item.quantity} × {formatINR(item.unitPrice)}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <span className="font-mono font-bold text-slate-900 shrink-0">
+                                              {formatINR(item.subtotal)}
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+                                    <div className="border-t border-slate-100 pt-2.5 flex flex-wrap justify-between gap-2 text-xs">
+                                      <span className="text-slate-500">
+                                        Items Subtotal: <strong className="text-slate-800">{formatINR(o.subtotalAmount)}</strong> · Shipping:{' '}
+                                        <strong className="text-slate-800">
+                                          {o.shippingFee === 0 ? 'FREE' : formatINR(o.shippingFee)}
+                                        </strong>
+                                      </span>
+                                      <span className="font-mono font-black text-emerald-700 text-sm">
+                                        Total: {formatINR(o.totalAmount)}
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  {/* Full Shipping & Contact Card */}
+                                  <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-3">
+                                    <div className="space-y-1.5 text-xs">
+                                      <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+                                        Shipping Address &amp; Contact
+                                      </h3>
+                                      <p className="text-sm font-black text-slate-900 pt-1">
+                                        {o.firstName} {o.lastName}
+                                      </p>
+                                      <p className="text-slate-700 leading-relaxed">{fullAddress}</p>
+                                      <p className="text-slate-700">
+                                        Mobile: <strong className="font-mono">{o.phone}</strong>
+                                      </p>
+                                      <p className="text-slate-600">
+                                        Email: <span className="font-mono">{o.email}</span>
+                                      </p>
+                                      <p className="text-slate-600">
+                                        Payment: <strong>{o.paymentMethod}</strong>
+                                      </p>
+                                    </div>
+
+                                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          const shippingText = `${o.firstName} ${o.lastName}\n${fullAddress}\nPhone: ${o.phone}\nOrder: ${o.orderNumber}`;
+                                          navigator.clipboard.writeText(shippingText);
+                                          showToast('ok', `Copied shipping label for ${o.orderNumber}.`);
+                                        }}
+                                        className="btn-secondary !py-1.5 !px-3 text-[11px]"
+                                      >
+                                        <Copy className="h-3.5 w-3.5" />
+                                        <span>Copy Shipping Label</span>
+                                      </button>
+                                      <a
+                                        href={`https://wa.me/91${o.phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(`Namaste ${o.firstName}, update for your A2 Microtech order ${o.orderNumber} (${formatINR(o.totalAmount)}): Status is ${o.status}.`)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-[11px] font-bold"
+                                      >
+                                        <span>WhatsApp Customer</span>
+                                      </a>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                        </Fragment>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

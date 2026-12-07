@@ -105,21 +105,7 @@ export function getStoredOrders(): StoredOrder[] {
   try {
     const data = localStorage.getItem(ORDERS_KEY);
     if (!data) return [];
-    const orders: StoredOrder[] = JSON.parse(data);
-    return orders.map((o) => {
-      const full = `${o.customer?.firstName || ''} ${o.customer?.lastName || ''}`.trim().toLowerCase();
-      if (full.includes('akash') || full.includes('chechare')) {
-        return {
-          ...o,
-          customer: {
-            ...o.customer,
-            firstName: 'Customer',
-            lastName: '(A2 Microtech)',
-          },
-        };
-      }
-      return o;
-    });
+    return JSON.parse(data) as StoredOrder[];
   } catch {
     return [];
   }
