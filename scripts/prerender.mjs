@@ -32,19 +32,19 @@ async function main() {
 
   try {
     const serverEntryPath = path.join(ssrOutDir, 'entry-server.js');
-    const { render, getPrerenderRoutes, buildSitemapXml } = await import(
+    const { render, getAllAppPrerenderRoutes, buildSitemapXml } = await import(
       pathToFileURL(serverEntryPath).href
     );
 
     const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-    // 3. Generate sitemap.xml for both public/ (git tracked) and dist/
+    // 3. Generate sitemap.xml (indexable routes only) for both public/ (git tracked) and dist/
     const sitemap = buildSitemapXml();
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap, 'utf8');
     fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 
-    // 4. Prerender all indexable routes
-    const routes = getPrerenderRoutes();
+    // 4. Prerender all indexable routes + app shell routes (login/account/admin remain noindex)
+    const routes = getAllAppPrerenderRoutes();
     for (const route of routes) {
       const rendered = render(route);
       const outHtml = injectRouteHtml(template, rendered);

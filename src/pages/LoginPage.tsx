@@ -129,7 +129,13 @@ export function LoginPage() {
     setSubmitting(false);
 
     if (signInErr) {
-      setError(signInErr);
+      if (signInErr.toLowerCase().includes('failed to fetch')) {
+        setError(
+          'Unable to reach the authentication server (network or configuration error). Please refresh the page or check your internet connection.',
+        );
+      } else {
+        setError(signInErr);
+      }
       return;
     }
 

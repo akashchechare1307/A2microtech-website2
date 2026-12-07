@@ -29,6 +29,20 @@ export function getPrerenderRoutes(): string[] {
   return Array.from(new Set([...staticRoutes, ...productRoutes]));
 }
 
+export function getAllAppPrerenderRoutes(): string[] {
+  const appShellRoutes = [
+    '/login',
+    '/account',
+    '/admin',
+    '/wishlist',
+    '/checkout',
+    '/order-confirmation',
+    '/order-success',
+    '/myorders',
+  ];
+  return Array.from(new Set([...getPrerenderRoutes(), ...appShellRoutes]));
+}
+
 export function buildSitemapXml(): string {
   const routes = getPrerenderRoutes();
   const today = new Date().toISOString().split('T')[0];

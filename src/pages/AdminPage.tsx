@@ -28,7 +28,7 @@ import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { CATEGORIES } from '@/lib/products';
 import { formatINR } from '@/lib/format';
 import type { ProductUpsertInput, SiteConfig } from '@/lib/storeConfig';
-import { supabase } from '@/lib/supabase';
+import { supabase, SUPABASE_URL } from '@/lib/supabase';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 type AdminTab = 'products' | 'website' | 'orders' | 'users';
@@ -324,9 +324,7 @@ function ProductEditorModal({
 
 function getSupabaseSqlEditorUrl(): string | null {
   try {
-    const rawUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-    if (!rawUrl) return null;
-    const host = new URL(rawUrl).hostname;
+    const host = new URL(SUPABASE_URL).hostname;
     const ref = host.split('.')[0];
     if (!ref || ref === 'placeholder') return null;
     return `https://supabase.com/dashboard/project/${ref}/sql/new`;
