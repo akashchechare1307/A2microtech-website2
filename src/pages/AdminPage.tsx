@@ -322,6 +322,200 @@ function ProductEditorModal({
   );
 }
 
+function getSupabaseSqlEditorUrl(): string | null {
+  try {
+    const rawUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+    if (!rawUrl) return null;
+    const host = new URL(rawUrl).hostname;
+    const ref = host.split('.')[0];
+    if (!ref || ref === 'placeholder') return null;
+    return `https://supabase.com/dashboard/project/${ref}/sql/new`;
+  } catch {
+    return null;
+  }
+}
+
+function buildCompleteAdminSetupSql(userEmail: string): string {
+  const safeEmail = userEmail.replace(/'/g, "''").trim().toLowerCase();
+  return `-- Complete A2 Microtech Store, Auth & Admin CMS Setup
+CREATE TABLE IF NOT EXISTS public.products (
+  id serial PRIMARY KEY,
+  name text NOT NULL,
+  slug text UNIQUE NOT NULL,
+  category text NOT NULL DEFAULT 'Electronic Components',
+  subcategory text,
+  brand text,
+  sku text UNIQUE,
+  price numeric(10,2) NOT NULL,
+  old_price numeric(10,2),
+  stock integer NOT NULL DEFAULT 0,
+  image text,
+  description text,
+  specifications jsonb DEFAULT '{}'::jsonb,
+  featured boolean NOT NULL DEFAULT false,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_select_products" ON public.products;
+CREATE POLICY "public_select_products" ON public.products FOR SELECT TO anon, authenticated USING (true);
+
+CREATE TABLE IF NOT EXISTS public.orders (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  order_number text UNIQUE NOT NULL,
+  first_name text NOT NULL,
+  last_name text NOT NULL,
+  email text NOT NULL,
+  phone text NOT NULL,
+  address text NOT NULL,
+  city text NOT NULL,
+  state text NOT NULL,
+  pincode text NOT NULL,
+  payment_method text NOT NULL DEFAULT 'Cash on Delivery',
+  total_amount numeric(10,2) NOT NULL,
+  status text NOT NULL DEFAULT 'Pending',
+  created_at timestamptz DEFAULT now()
+);
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_insert_orders" ON public.orders;
+CREATE POLICY "public_insert_orders" ON public.orders FOR INSERT TO anon, authenticated WITH CHECK (true);
+DROP POLICY IF EXISTS "public_select_orders" ON public.orders;
+CREATE POLICY "public_select_orders" ON public.orders FOR SELECT TO anon, authenticated USING (true);
+
+CREATE TABLE IF NOT EXISTS public.order_items (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
+  product_id integer REFERENCES public.products(id) ON DELETE SET NULL,
+  product_name text NOT NULL,
+  product_image text,
+  unit_price numeric(10,2) NOT NULL,
+  quantity integer NOT NULL DEFAULT 1,
+  subtotal numeric(10,2) NOT NULL,
+  created_at timestamptz DEFAULT now()
+);
+ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_insert_order_items" ON public.order_items;
+CREATE POLICY "public_insert_order_items" ON public.order_items FOR INSERT TO anon, authenticated WITH CHECK (true);
+DROP POLICY IF EXISTS "public_select_order_items" ON public.order_items;
+CREATE POLICY "public_select_order_items" ON public.order_items FOR SELECT TO anon, authenticated USING (true);
+
+CREATE SCHEMA IF NOT EXISTS private;
+REVOKE ALL ON SCHEMA private FROM PUBLIC;
+GRANT USAGE ON SCHEMA private TO authenticated;
+
+CREATE TABLE IF NOT EXISTS public.profiles (
+  id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  email text NOT NULL,
+  full_name text,
+  phone text,
+  role text NOT NULL DEFAULT 'customer' CHECK (role IN ('customer', 'admin')),
+  address text,
+  city text,
+  state text,
+  pincode text,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.profiles TO authenticated;
+
+CREATE OR REPLACE FUNCTION private.is_admin()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
+AS $$
+  SELECT (select auth.uid()) IS NOT NULL
+    AND EXISTS (SELECT 1 FROM public.profiles WHERE id = (select auth.uid()) AND role = 'admin');
+$$;
+REVOKE ALL ON FUNCTION private.is_admin() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.is_admin() TO authenticated;
+
+CREATE OR REPLACE FUNCTION private.handle_new_user()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  INSERT INTO public.profiles (id, email, full_name, phone, role)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.email, ''),
+    NULLIF(TRIM(COALESCE(NEW.raw_user_meta_data ->> 'full_name', '')), ''),
+    NULLIF(TRIM(COALESCE(NEW.raw_user_meta_data ->> 'phone', '')), ''),
+    'customer'
+  )
+  ON CONFLICT (id) DO UPDATE SET email = EXCLUDED.email, updated_at = now();
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION private.handle_new_user() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION private.handle_new_user();
+
+CREATE OR REPLACE FUNCTION private.prevent_non_admin_role_change()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+BEGIN
+  IF NEW.role IS DISTINCT FROM OLD.role THEN
+    IF (select auth.uid()) IS NOT NULL AND NOT private.is_admin() THEN
+      RAISE EXCEPTION 'Only administrators can change account roles.';
+    END IF;
+  END IF;
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION private.prevent_non_admin_role_change() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS protect_profile_role ON public.profiles;
+CREATE TRIGGER protect_profile_role BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION private.prevent_non_admin_role_change();
+
+DROP POLICY IF EXISTS "profiles_select_own_or_admin" ON public.profiles;
+CREATE POLICY "profiles_select_own_or_admin" ON public.profiles FOR SELECT TO authenticated USING ((select auth.uid()) = id OR (select private.is_admin()));
+DROP POLICY IF EXISTS "profiles_insert_own_customer" ON public.profiles;
+CREATE POLICY "profiles_insert_own_customer" ON public.profiles FOR INSERT TO authenticated WITH CHECK ((select auth.uid()) = id AND role = 'customer');
+DROP POLICY IF EXISTS "profiles_update_own_or_admin" ON public.profiles;
+CREATE POLICY "profiles_update_own_or_admin" ON public.profiles FOR UPDATE TO authenticated USING ((select auth.uid()) = id OR (select private.is_admin())) WITH CHECK ((select auth.uid()) = id OR (select private.is_admin()));
+
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamptz DEFAULT now(),
+  updated_by uuid REFERENCES auth.users(id) ON DELETE SET NULL
+);
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON TABLE public.site_settings TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.site_settings TO authenticated;
+DROP POLICY IF EXISTS "public_select_site_settings" ON public.site_settings;
+CREATE POLICY "public_select_site_settings" ON public.site_settings FOR SELECT TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "admin_insert_site_settings" ON public.site_settings;
+CREATE POLICY "admin_insert_site_settings" ON public.site_settings FOR INSERT TO authenticated WITH CHECK ((select private.is_admin()));
+DROP POLICY IF EXISTS "admin_update_site_settings" ON public.site_settings;
+CREATE POLICY "admin_update_site_settings" ON public.site_settings FOR UPDATE TO authenticated USING ((select private.is_admin())) WITH CHECK ((select private.is_admin()));
+DROP POLICY IF EXISTS "admin_delete_site_settings" ON public.site_settings;
+CREATE POLICY "admin_delete_site_settings" ON public.site_settings FOR DELETE TO authenticated USING ((select private.is_admin()));
+
+GRANT SELECT ON TABLE public.products TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.products TO authenticated;
+DROP POLICY IF EXISTS "admin_insert_products" ON public.products;
+CREATE POLICY "admin_insert_products" ON public.products FOR INSERT TO authenticated WITH CHECK ((select private.is_admin()));
+DROP POLICY IF EXISTS "admin_update_products" ON public.products;
+CREATE POLICY "admin_update_products" ON public.products FOR UPDATE TO authenticated USING ((select private.is_admin())) WITH CHECK ((select private.is_admin()));
+DROP POLICY IF EXISTS "admin_delete_products" ON public.products;
+CREATE POLICY "admin_delete_products" ON public.products FOR DELETE TO authenticated USING ((select private.is_admin()));
+
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL;
+GRANT UPDATE ON TABLE public.orders TO authenticated;
+DROP POLICY IF EXISTS "admin_update_orders" ON public.orders;
+CREATE POLICY "admin_update_orders" ON public.orders FOR UPDATE TO authenticated USING ((select private.is_admin())) WITH CHECK ((select private.is_admin()));
+
+INSERT INTO public.profiles (id, email, full_name, phone, role)
+SELECT
+  id,
+  COALESCE(email, ''),
+  NULLIF(TRIM(COALESCE(raw_user_meta_data ->> 'full_name', '')), ''),
+  NULLIF(TRIM(COALESCE(raw_user_meta_data ->> 'phone', '')), ''),
+  CASE WHEN LOWER(email) = '${safeEmail}' THEN 'admin' ELSE 'customer' END
+FROM auth.users
+ON CONFLICT (id) DO UPDATE SET
+  role = CASE WHEN LOWER(public.profiles.email) = '${safeEmail}' THEN 'admin' ELSE public.profiles.role END;`;
+}
+
 export function AdminPage() {
   usePageMeta({
     title: 'Admin Control Center | A2 Microtech',
@@ -465,7 +659,8 @@ export function AdminPage() {
   }
 
   if (!isAdmin) {
-    const setupSql = `-- Run in Supabase SQL Editor (after running migration 20261207000000_auth_roles_and_admin_cms.sql):\nUPDATE public.profiles SET role = 'admin' WHERE email = '${user.email || 'admin@example.com'}';`;
+    const setupSql = buildCompleteAdminSetupSql(user.email || 'admin@example.com');
+    const sqlEditorUrl = getSupabaseSqlEditorUrl();
 
     return (
       <div className="min-h-[75vh] bg-slate-50 py-14 px-4">
@@ -498,13 +693,9 @@ export function AdminPage() {
                 <span>Initial Supabase Admin Setup Needed</span>
               </div>
               <p className="text-xs text-amber-900 leading-relaxed">
-                To enable database-enforced Admin edits, run the migration file{' '}
-                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
-                  supabase/migrations/20261207000000_auth_roles_and_admin_cms.sql
-                </code>{' '}
-                in your Supabase SQL Editor, then promote your admin email:
+                Your Supabase database tables have not been created yet. Click <strong>Copy Complete Setup SQL</strong>, open your Supabase SQL Editor, paste and click <strong>Run</strong>, then click <strong>Re-check Admin Role</strong>:
               </p>
-              <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3 text-[11px] font-mono text-emerald-300">
+              <pre className="max-h-40 overflow-auto rounded-xl bg-slate-950 p-3 text-[11px] font-mono text-emerald-300">
                 {setupSql}
               </pre>
               <div className="flex flex-wrap gap-2">
@@ -518,11 +709,25 @@ export function AdminPage() {
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs font-bold hover:bg-slate-800"
                 >
                   <Copy className="h-3.5 w-3.5" />
-                  <span>{copiedSql ? 'Copied SQL!' : 'Copy Promotion SQL'}</span>
+                  <span>{copiedSql ? 'Copied Full SQL!' : 'Copy Complete Setup SQL'}</span>
                 </button>
+                {sqlEditorUrl && (
+                  <a
+                    href={sqlEditorUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 text-xs font-bold"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Open Supabase SQL Editor</span>
+                  </a>
+                )}
                 <button
                   type="button"
-                  onClick={() => void refreshProfile()}
+                  onClick={async () => {
+                    await refreshProfile();
+                    await refreshStore();
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400 bg-white px-3.5 py-2 text-xs font-bold text-amber-950 hover:bg-amber-100"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
