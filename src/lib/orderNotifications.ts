@@ -194,7 +194,17 @@ export async function notifyCustomerOrderStatus(
     });
 
     if (error) {
-      const msg = error.message || 'Customer notification request failed.';
+      let detailedMsg = '';
+      const errCtx = (error as { context?: unknown }).context;
+      if (errCtx && typeof (errCtx as Response).clone === 'function') {
+        try {
+          const body = (await (errCtx as Response).clone().json()) as { error?: string };
+          if (body?.error) detailedMsg = body.error;
+        } catch {
+          // ignore non-JSON error body
+        }
+      }
+      const msg = detailedMsg || error.message || 'Customer notification request failed.';
       return {
         email: { sent: false, via: 'none', reason: msg },
         sms: { sent: false, via: 'none', reason: msg },

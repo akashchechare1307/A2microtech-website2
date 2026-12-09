@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { createRemoteJWKSet, jwtVerify } from "npm:jose@5";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -433,6 +434,14 @@ async function sendCustomerSms(
   };
 }
 
+let cachedJwks: ReturnType<typeof createRemoteJWKSet> | null = null;
+function getJwks(supabaseUrl: string) {
+  if (!cachedJwks) {
+    cachedJwks = createRemoteJWKSet(new URL(`${supabaseUrl}/auth/v1/.well-known/jwks.json`));
+  }
+  return cachedJwks;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -455,15 +464,29 @@ Deno.serve(async (req: Request) => {
     }
 
     const adminClient = createClient(supabaseUrl, serviceRoleKey);
-    const { data: userData, error: userErr } = await adminClient.auth.getUser(token);
-    if (userErr || !userData?.user) {
+    let userId: string | undefined;
+
+    try {
+      const { payload } = await jwtVerify(token, getJwks(supabaseUrl), {
+        issuer: `${supabaseUrl}/auth/v1`,
+        audience: "authenticated",
+      });
+      if (typeof payload.sub === "string" && payload.sub.length > 0) {
+        userId = payload.sub;
+      }
+    } catch {
+      const { data: userData } = await adminClient.auth.getUser(token);
+      userId = userData?.user?.id;
+    }
+
+    if (!userId) {
       return jsonResponse({ ok: false, error: "Unauthorized: invalid or expired session." }, 401);
     }
 
     const { data: callerProfile } = await adminClient
       .from("profiles")
       .select("role")
-      .eq("id", userData.user.id)
+      .eq("id", userId)
       .maybeSingle();
 
     if (callerProfile?.role !== "admin") {
