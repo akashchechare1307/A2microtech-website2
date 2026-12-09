@@ -268,7 +268,7 @@ export const COMMERCIAL_PRODUCTS: CommercialProduct[] = [
       'Rich GPIO with ADC, DAC, Touch Sensors, and SPI/I2C',
       'Tested and verified with Cash on Delivery across India',
     ],
-    image: 'https://images.unsplash.com/photo-1608555895780-60b613ce5d72?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/development-boards.jpg',
   },
   {
     id: 'arduino-uno-r3',
@@ -288,7 +288,7 @@ export const COMMERCIAL_PRODUCTS: CommercialProduct[] = [
       '5V Operating Voltage with 7-12V Input Tolerant',
       'Full compatibility with Arduino IDE libraries',
     ],
-    image: 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/development-boards.jpg',
   },
   {
     id: 'ultrasonic-sensor-hc-sr04',
@@ -308,7 +308,7 @@ export const COMMERCIAL_PRODUCTS: CommercialProduct[] = [
       'Operating Voltage: 5V DC',
       'Compact 4-pin interface (VCC, Trig, Echo, GND)',
     ],
-    image: 'https://images.unsplash.com/photo-1595692682118-774e5182f484?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/sensors-modules.jpg',
   },
 ];
 
@@ -330,7 +330,7 @@ export const ENGINEERING_SOLUTIONS: EngineeringSolution[] = [
       'Auxiliary contactor coupling and isolation guidance',
     ],
     leadTimePlaceholder: 'Initial assessment within 24-48 hours',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/motor-starter-engineering.jpg',
   },
   {
     id: 'embedded-telemetry-prototyping',
@@ -349,7 +349,7 @@ export const ENGINEERING_SOLUTIONS: EngineeringSolution[] = [
       'Component selection & Bill of Materials (BOM) review',
     ],
     leadTimePlaceholder: 'Project scope discussed via technical inquiry',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/iot-wireless.jpg',
   },
   {
     id: 'student-academic-bom-fulfillment',
@@ -368,7 +368,7 @@ export const ENGINEERING_SOLUTIONS: EngineeringSolution[] = [
       'Circuit schematic verification and WhatsApp assistance',
     ],
     leadTimePlaceholder: 'BOM review within same business day',
-    image: 'https://images.unsplash.com/photo-1550496923-a0e3ef948e3a?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/tools-accessories.jpg',
   },
 ];
 
@@ -415,7 +415,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Provided reusable open schematics for engineering students and agricultural researchers',
     ],
     technologiesUsed: ['ESP32 Deep Sleep Modes', 'Capacitive Soil Moisture Sensors', 'LiFePO4 Solar Charging Circuit', 'LoRa / Wi-Fi Telemetry'],
-    image: 'https://images.unsplash.com/photo-1595692682118-774e5182f484?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/sensors-modules.jpg',
     isVerifiedRealProduct: false,
   },
   {
@@ -437,7 +437,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Incorporated into custom controller builds across Pune workshops',
     ],
     technologiesUsed: ['Optocoupler Optical Isolation', 'MOV Surge Suppression', 'RC Snubber Networks', 'High-Creepage PCB Layout'],
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/motor-starter-engineering.jpg',
     isVerifiedRealProduct: false,
   },
   {
@@ -459,7 +459,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Affordable pricing in Indian Rupees with safe Cash on Delivery',
     ],
     technologiesUsed: ['Arduino Prototyping', 'ESP32 IoT Modules', 'Motor Drivers & Actuators', 'I2C / SPI OLED Displays'],
-    image: 'https://images.unsplash.com/photo-1608555895780-60b613ce5d72?auto=format&fit=crop&w=800&q=80',
+    image: '/categories/development-boards.jpg',
     isVerifiedRealProduct: true,
   },
 ];

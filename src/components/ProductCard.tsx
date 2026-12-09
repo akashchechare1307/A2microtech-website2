@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white p-5 flex items-center justify-center border-b border-slate-100">
         <Link to={productPath(product)} className="w-full h-full flex items-center justify-center">
           <img
-            src={product.image || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&auto=format&fit=crop&q=80'}
+            src={product.image || '/categories/ics.jpg'}
             alt={product.name}
             width={320}
             height={320}
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
               const target = e.currentTarget;
               if (!target.dataset.fallback) {
                 target.dataset.fallback = 'true';
-                target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&auto=format&fit=crop&q=80';
+                target.src = '/categories/ics.jpg';
               }
             }}
           />

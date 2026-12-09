@@ -104,7 +104,7 @@ export const HERO_SLIDES = [
     badge: "FOR INDIAN FARMERS · शेतकरी बांधवांसाठी",
     title: "Remote GSM Motor Controller for Farm Pumps",
     subtitle: "Operate your agricultural water pump from your mobile phone anywhere via call or SMS. No internet or Wi-Fi required. Saves trips to the farm at night.",
-    bgImage: "https://images.unsplash.com/photo-1595692682118-774e5182f484?q=80&w=1920&auto=format&fit=crop",
+    bgImage: "/products/gsm-motor-controller.jpg",
     ctaPrimary: { label: "View GSM Controller", href: "/gsm-motor-controller" },
     ctaSecondary: { label: "Order on WhatsApp", href: "https://wa.me/919175702325?text=Hello%20A2%20Microtech%2C%20I%20want%20information%20about%20the%20GSM%20Motor%20Controller" },
     tag: "agricultural",
@@ -113,7 +113,7 @@ export const HERO_SLIDES = [
     badge: "STUDENT & COLLEGE PROJECTS",
     title: "Affordable Electronics for Projects & Robotics",
     subtitle: "Arduino, ESP32, sensors, motor drivers, OLED displays, and jumper wires. Send your project parts list on WhatsApp for student support.",
-    bgImage: "https://images.unsplash.com/photo-1608555895780-60b613ce5d72?q=80&w=1920&auto=format&fit=crop",
+    bgImage: "/categories/development-boards.jpg",
     ctaPrimary: { label: "Shop Project Parts", href: "/products" },
     ctaSecondary: { label: "Send Parts List", href: "#student-list" },
     tag: "student",
@@ -122,7 +122,7 @@ export const HERO_SLIDES = [
     badge: "CASH ON DELIVERY ACROSS INDIA",
     title: "Fast Delivery To Your Village Or City",
     subtitle: "Order genuine electronic components safely with Cash on Delivery (COD). Tested products delivered to your door.",
-    bgImage: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1920&auto=format&fit=crop",
+    bgImage: "/categories/sensors-modules.jpg",
     ctaPrimary: { label: "View All Products", href: "/products" },
     ctaSecondary: { label: "Call Support", href: "tel:+919175702325" },
     tag: "delivery",
@@ -155,30 +155,17 @@ export const CATEGORIES = [
 ] as const;
 
 export const CATEGORY_IMAGES: Record<string, string> = {
-  'Development Boards':
-    'https://images.unsplash.com/photo-1608555895780-60b613ce5d72?auto=format&fit=crop&w=800&q=80',
-  'Sensors & Modules':
-    'https://images.unsplash.com/photo-1595692682118-774e5182f484?auto=format&fit=crop&w=800&q=80',
-  'Motors':
-    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
-  'LEDs':
-    'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80',
-  'Resistors':
-    'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80',
-  'Displays':
-    'https://images.unsplash.com/photo-1550496923-a0e3ef948e3a?auto=format&fit=crop&w=800&q=80',
-  'IOT & Wireless':
-    'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
-  'ICs':
-    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-  'Transistors':
-    'https://images.unsplash.com/photo-1517055729445-fa7d27394b48?auto=format&fit=crop&w=800&q=80',
-  'Diodes':
-    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-  'Wires & Cables':
-    'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
-  'Battery & Power':
-    'https://images.unsplash.com/photo-1619725002198-6a689b72f41d?auto=format&fit=crop&w=800&q=80',
-  'Tools & Accessories':
-    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+  'Development Boards': '/categories/development-boards.jpg',
+  'Sensors & Modules': '/categories/sensors-modules.jpg',
+  'Motors': '/categories/motors.jpg',
+  'LEDs': '/categories/leds.jpg',
+  'Resistors': '/categories/resistors.webp',
+  'Displays': '/categories/displays.jpg',
+  'IOT & Wireless': '/categories/iot-wireless.jpg',
+  'ICs': '/categories/ics.jpg',
+  'Transistors': '/categories/transistors.jpg',
+  'Diodes': '/categories/diodes.jpg',
+  'Wires & Cables': '/categories/wires-cables.jpg',
+  'Battery & Power': '/categories/battery-power.jpg',
+  'Tools & Accessories': '/categories/tools-accessories.jpg',
 };

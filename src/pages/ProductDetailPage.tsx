@@ -204,14 +204,14 @@ export function ProductDetailPage() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8">
               <img
-                src={product.image || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80'}
+                src={product.image || '/categories/ics.jpg'}
                 alt={product.name}
                 className="aspect-square w-full object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (!target.dataset.fallback) {
                     target.dataset.fallback = 'true';
-                    target.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80';
+                    target.src = '/categories/ics.jpg';
                   }
                 }}
               />
