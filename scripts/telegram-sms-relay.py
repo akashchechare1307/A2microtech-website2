@@ -71,7 +71,7 @@ def call_sms_relay(
 
 
 def send_sim_sms(recipient: str, body: str, slot: int | None = None, dry_run: bool = False) -> None:
-    """Executes termux-sms-send using argument list (no shell)."""
+    """Executes termux-sms-send using argument list (no shell) and verifies real execution."""
     cmd = ["termux-sms-send", "-n", recipient]
     if slot is not None:
         cmd.extend(["-s", str(slot)])
@@ -81,7 +81,19 @@ def send_sim_sms(recipient: str, body: str, slot: int | None = None, dry_run: bo
         print(f"[dry-run] Would execute: {cmd}")
         return
 
-    subprocess.run(cmd, check=True, timeout=30)
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    combined_output = f"{proc.stdout or ''}\n{proc.stderr or ''}".strip()
+
+    if "not yet available on google play" in combined_output.lower() or "termux-play-store" in combined_output.lower():
+        raise RuntimeError(
+            "Google Play Termux cannot send SMS. Uninstall Play Store Termux and install BOTH Termux and Termux:API from F-Droid (https://f-droid.org)."
+        )
+
+    if proc.returncode != 0:
+        raise RuntimeError(combined_output or f"termux-sms-send exited with status {proc.returncode}")
+
+    if "error" in combined_output.lower() or "permission" in combined_output.lower():
+        raise RuntimeError(combined_output)
 
 
 def run_loop(
