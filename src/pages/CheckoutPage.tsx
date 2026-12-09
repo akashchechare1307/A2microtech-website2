@@ -286,6 +286,7 @@ export function CheckoutPage() {
           address: `${form.address}, ${form.city}, ${form.state} - ${form.pincode}`,
         },
         description: `Order ${orderNumber} (${items.length} items) - A2 Microtech`,
+        onStatusChange: (msg) => setSubmittingMsg(msg),
         onSuccess: async (res) => {
           setSubmittingMsg('Payment Verified! Saving order & notifying A2 Microtech...');
           await persistAndNotifyOrder({
@@ -618,10 +619,16 @@ export function CheckoutPage() {
                         <div className="flex items-center justify-between text-emerald-800 font-bold">
                           <span className="flex items-center gap-1.5">
                             <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                            Razorpay Gateway Ready ({RAZORPAY_KEY_ID.slice(0, 12)}...)
+                            {RAZORPAY_KEY_ID
+                              ? `Razorpay Gateway Ready (${RAZORPAY_KEY_ID.slice(0, 12)}...)`
+                              : 'Razorpay Gateway (Configure VITE_RAZORPAY_KEY_ID)'}
                           </span>
                           <span className="text-[10px] uppercase tracking-wider bg-emerald-100 px-2 py-0.5 rounded text-emerald-800 font-extrabold">
-                            Test Key Active
+                            {RAZORPAY_KEY_ID.startsWith('rzp_live_')
+                              ? 'Live Mode'
+                              : RAZORPAY_KEY_ID
+                                ? 'Test Key Active'
+                                : 'Key Missing'}
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-500">

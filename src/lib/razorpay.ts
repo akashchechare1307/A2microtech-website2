@@ -1,5 +1,6 @@
-export const RAZORPAY_KEY_ID =
-  (import.meta.env.VITE_RAZORPAY_KEY_ID as string) || 'rzp_test_TmRM2ywUO0mIur';
+export const RAZORPAY_KEY_ID = (
+  (import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined) || ''
+).trim();
 
 export interface RazorpaySuccessResponse {
   razorpay_payment_id: string;
@@ -17,9 +18,22 @@ export interface OpenRazorpayOptions {
     address?: string;
   };
   description?: string;
-  onSuccess: (response: RazorpaySuccessResponse) => void;
+  onStatusChange?: (status: string) => void;
+  onSuccess: (response: RazorpaySuccessResponse) => void | Promise<void>;
   onDismiss?: () => void;
   onError?: (error: unknown) => void;
+}
+
+interface CreateOrderResponse {
+  order_id?: string;
+  amount?: number;
+  currency?: string;
+  error?: string;
+}
+
+interface VerifyPaymentResponse {
+  verified?: boolean;
+  error?: string;
 }
 
 /**
@@ -35,89 +49,161 @@ export function loadRazorpayScript(): Promise<boolean> {
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     script.async = true;
-    script.onload = () => resolve(true);
+    script.onload = () => resolve(Boolean(window.Razorpay));
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
   });
 }
 
+async function createRazorpayOrder(amountInPaise: number, receipt: string) {
+  const response = await fetch('/api/create-order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      amount: amountInPaise,
+      currency: 'INR',
+      receipt,
+    }),
+  });
+
+  const data = (await response.json().catch(() => ({}))) as CreateOrderResponse;
+  if (!response.ok || !data.order_id || !data.amount || !data.currency) {
+    throw new Error(data.error || 'Unable to create Razorpay payment order.');
+  }
+
+  return {
+    order_id: data.order_id,
+    amount: data.amount,
+    currency: data.currency,
+  };
+}
+
+async function verifyRazorpayPayment(payload: {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}): Promise<void> {
+  const response = await fetch('/api/verify-payment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  const data = (await response.json().catch(() => ({}))) as VerifyPaymentResponse;
+  if (!response.ok || data.verified !== true) {
+    throw new Error(
+      data.error || 'Payment signature verification failed. Order was not marked as paid.'
+    );
+  }
+}
+
 /**
- * Opens Razorpay Standard Checkout popup.
+ * Opens Razorpay Standard Checkout popup with server-side order creation and signature verification.
  * Supports UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards (RuPay, Visa, Mastercard),
  * NetBanking across 50+ Indian banks, and Digital Wallets.
  */
 export async function openRazorpayCheckout(
   opts: OpenRazorpayOptions
 ): Promise<boolean> {
-  const loaded = await loadRazorpayScript();
-  if (!loaded) {
-    if (opts.onError) {
-      opts.onError(new Error('Razorpay SDK failed to load. Please check your internet connection.'));
-    }
+  if (!RAZORPAY_KEY_ID) {
+    opts.onError?.(
+      new Error('Razorpay Key ID is not configured (VITE_RAZORPAY_KEY_ID).')
+    );
     return false;
   }
 
   // Amount in subunits (paise for INR, 1 INR = 100 paise)
   const amountInPaise = Math.round(opts.amount * 100);
+  if (!Number.isFinite(amountInPaise) || amountInPaise < 100) {
+    opts.onError?.(new Error('Minimum payable amount for Razorpay is ₹1.00 (100 paise).'));
+    return false;
+  }
 
-  const options = {
-    key: RAZORPAY_KEY_ID,
-    amount: amountInPaise,
-    currency: 'INR',
-    name: 'A2 Microtech Pvt Ltd',
-    description:
-      opts.description ||
-      `Order ${opts.orderNumber} — A2 Microtech Pvt Ltd`,
-    image: 'https://technest-electronic.onrender.com/assets/1735272097163Photodiode_1_1024x1024@2x-BE_kEaDo.webp',
-    handler: function (response: RazorpaySuccessResponse) {
-      opts.onSuccess(response);
-    },
-    prefill: {
-      name: opts.customer.name,
-      email: opts.customer.email,
-      contact: opts.customer.phone,
-    },
-    notes: {
-      orderNumber: opts.orderNumber,
-      customerAddress: opts.customer.address || '',
-      merchantName: 'A2 Microtech Pvt Ltd',
-      company: 'A2 Microtech Pvt Ltd',
-      businessName: 'A2 Microtech Pvt Ltd',
-      billedBy: 'A2 Microtech Pvt Ltd',
-    },
-    theme: {
-      color: '#047857', // Emerald-700 matching A2 Microtech branding
-      backdrop_color: 'rgba(15, 23, 42, 0.6)',
-    },
-    modal: {
-      backdropclose: false,
-      escape: true,
-      handleback: true,
-      confirm_close: true,
-      ondismiss: function () {
-        if (opts.onDismiss) {
-          opts.onDismiss();
-        }
-      },
-    },
-  };
+  const loaded = await loadRazorpayScript();
+  if (!loaded || !window.Razorpay) {
+    opts.onError?.(
+      new Error('Razorpay SDK failed to load. Please check your internet connection.')
+    );
+    return false;
+  }
 
   try {
-    if (!window.Razorpay) {
-      throw new Error('Razorpay is not available');
-    }
+    opts.onStatusChange?.('Creating secure Razorpay order...');
+    const orderData = await createRazorpayOrder(amountInPaise, opts.orderNumber);
+
+    let paymentCompleted = false;
+
+    const options = {
+      key: RAZORPAY_KEY_ID,
+      amount: orderData.amount,
+      currency: orderData.currency,
+      order_id: orderData.order_id,
+      name: 'A2 Microtech Pvt Ltd',
+      description:
+        opts.description ||
+        `Order ${opts.orderNumber} — A2 Microtech Pvt Ltd`,
+      image:
+        'https://technest-electronic.onrender.com/assets/1735272097163Photodiode_1_1024x1024@2x-BE_kEaDo.webp',
+      handler: async (response: RazorpaySuccessResponse) => {
+        paymentCompleted = true;
+        try {
+          opts.onStatusChange?.('Verifying payment signature...');
+          const orderId = response.razorpay_order_id || orderData.order_id;
+          await verifyRazorpayPayment({
+            razorpay_order_id: orderId,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature || '',
+          });
+          await opts.onSuccess({
+            ...response,
+            razorpay_order_id: orderId,
+          });
+        } catch (err) {
+          opts.onError?.(err);
+        }
+      },
+      prefill: {
+        name: opts.customer.name,
+        email: opts.customer.email,
+        contact: opts.customer.phone,
+      },
+      notes: {
+        orderNumber: opts.orderNumber,
+        customerAddress: opts.customer.address || '',
+        merchantName: 'A2 Microtech Pvt Ltd',
+        company: 'A2 Microtech Pvt Ltd',
+        businessName: 'A2 Microtech Pvt Ltd',
+        billedBy: 'A2 Microtech Pvt Ltd',
+      },
+      theme: {
+        color: '#047857', // Emerald-700 matching A2 Microtech branding
+        backdrop_color: 'rgba(15, 23, 42, 0.6)',
+      },
+      modal: {
+        backdropclose: false,
+        escape: true,
+        handleback: true,
+        confirm_close: true,
+        ondismiss: () => {
+          if (!paymentCompleted) {
+            opts.onDismiss?.();
+          }
+        },
+      },
+    };
+
     const rzp = new window.Razorpay(options);
-    rzp.on('payment.failed', function (resp: unknown) {
-      if (opts.onError) {
-        opts.onError((resp as { error?: unknown })?.error || new Error('Payment transaction failed'));
-      }
+    rzp.on('payment.failed', (resp: unknown) => {
+      opts.onError?.(
+        (resp as { error?: unknown })?.error || new Error('Payment transaction failed')
+      );
     });
+
+    opts.onStatusChange?.('Complete payment in the Razorpay popup...');
     rzp.open();
     return true;
   } catch (err) {
-    if (opts.onError) {
-      opts.onError(err);
-    }
+    opts.onError?.(err);
     return false;
   }
 }
