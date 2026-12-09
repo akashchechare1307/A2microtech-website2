@@ -315,6 +315,7 @@ async function sendCustomerSms(
   smsText: string,
   order: VerifiedOrderRow,
   status: string,
+  adminClient?: ReturnType<typeof createClient>,
 ): Promise<ChannelOutcome> {
   const phone = normalizePhoneNumber(rawPhone);
   if (!phone) {
@@ -396,10 +397,19 @@ async function sendCustomerSms(
     return { sent: false, via: "twilio", recipient: phone.e164, reason: twilioErr.slice(0, 160) };
   }
 
-  // 4. Telegram Bot SMS Relay / Dispatch
+  // 4. Telegram Bot SMS Relay / Dispatch (+ Postgres sms_outbox for reliable Termux SIM pickup)
   const telegramToken = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
   const telegramChatId = Deno.env.get("TELEGRAM_CHAT_ID")?.trim();
   if (telegramToken && telegramChatId) {
+    if (adminClient) {
+      await adminClient.from("sms_outbox").insert({
+        order_number: order.order_number,
+        phone: phone.e164,
+        message: smsText,
+        status: "pending",
+      });
+    }
+
     const telegramPayloadText = [
       "📦 A2 MICROTECH SMS DISPATCH",
       `Order: ${order.order_number} (${status})`,
@@ -589,6 +599,7 @@ Deno.serve(async (req: Request) => {
         copy.smsText,
         verifiedOrder,
         effectiveStatus,
+        adminClient,
       ),
     ]);
 
