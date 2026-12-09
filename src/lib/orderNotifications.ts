@@ -239,8 +239,10 @@ export async function notifyCustomerOrderStatus(
     );
     parts.push(
       sms.sent
-        ? `SMS sent (${sms.recipient || sms.via})`
-        : `SMS not sent (${sms.reason || 'configure FAST2SMS_API_KEY / Twilio / Brevo SMS'})`,
+        ? sms.via === 'telegram-bot'
+          ? `Telegram SMS relay queued (${sms.recipient || 'bot'})`
+          : `SMS sent (${sms.recipient || sms.via})`
+        : `SMS not sent (${sms.reason || 'configure TELEGRAM_BOT_TOKEN / FAST2SMS_API_KEY / Twilio'})`,
     );
 
     return {

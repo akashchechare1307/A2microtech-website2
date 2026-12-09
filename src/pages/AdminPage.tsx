@@ -1860,7 +1860,7 @@ export function AdminPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline whitespace-nowrap"
               >
-                <span>SMS Secrets (FAST2SMS / Twilio / Webhook)</span>
+                <span>SMS Secrets (Telegram Bot / Fast2SMS / Twilio / Webhook)</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>

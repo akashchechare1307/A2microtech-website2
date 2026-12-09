@@ -396,7 +396,43 @@ async function sendCustomerSms(
     return { sent: false, via: "twilio", recipient: phone.e164, reason: twilioErr.slice(0, 160) };
   }
 
-  // 4. Brevo Transactional SMS (reuses existing BREVO_API_KEY if SMS credits are enabled on Brevo)
+  // 4. Telegram Bot SMS Relay / Dispatch
+  const telegramToken = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
+  const telegramChatId = Deno.env.get("TELEGRAM_CHAT_ID")?.trim();
+  if (telegramToken && telegramChatId) {
+    const telegramPayloadText = [
+      "📦 A2 MICROTECH SMS DISPATCH",
+      `Order: ${order.order_number} (${status})`,
+      `Customer: ${`${order.first_name || ""} ${order.last_name || ""}`.trim() || "Customer"}`,
+      `TO: ${phone.e164}`,
+      `MSG: ${smsText}`,
+    ].join("\n");
+
+    const tgRes = await fetch(
+      `https://api.telegram.org/bot${encodeURIComponent(telegramToken)}/sendMessage`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: telegramChatId,
+          text: telegramPayloadText,
+          disable_web_page_preview: true,
+        }),
+      },
+    );
+    if (tgRes.ok) {
+      return { sent: true, via: "telegram-bot", recipient: phone.e164 };
+    }
+    const tgErr = await tgRes.text();
+    return {
+      sent: false,
+      via: "telegram-bot",
+      recipient: phone.e164,
+      reason: `Telegram Bot: ${tgErr.slice(0, 140)}`,
+    };
+  }
+
+  // 5. Brevo Transactional SMS (reuses existing BREVO_API_KEY if SMS credits are enabled on Brevo)
   const brevoApiKey = Deno.env.get("BREVO_API_KEY")?.trim();
   if (brevoApiKey) {
     const sender = (Deno.env.get("BREVO_SMS_SENDER")?.trim() || "A2MICROTECH").slice(0, 11);
@@ -430,7 +466,7 @@ async function sendCustomerSms(
     sent: false,
     via: "none",
     recipient: phone.e164,
-    reason: "No SMS provider configured (add FAST2SMS_API_KEY, TWILIO_*, SMS_WEBHOOK_URL, or enable Brevo SMS credits).",
+    reason: "No SMS provider configured (add TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, FAST2SMS_API_KEY, TWILIO_*, or SMS_WEBHOOK_URL).",
   };
 }
 
