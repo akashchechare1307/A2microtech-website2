@@ -1,5 +1,5 @@
 import Razorpay from 'razorpay';
-import { requirePostJson, sendJson, type ApiRequest, type ApiResponse } from './_http';
+import { requirePostJson, sendJson, type ApiRequest, type ApiResponse } from './_http.js';
 
 interface CreateOrderBody extends Record<string, unknown> {
   amount?: unknown;

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { requirePostJson, sendJson, type ApiRequest, type ApiResponse } from './_http';
+import { requirePostJson, sendJson, type ApiRequest, type ApiResponse } from './_http.js';
 
 interface VerifyPaymentBody extends Record<string, unknown> {
   razorpay_order_id?: unknown;
