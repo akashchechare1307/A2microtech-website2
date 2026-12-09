@@ -28,6 +28,7 @@ import {
   Mail,
   Send,
   FileText,
+  MessageSquare,
 } from 'lucide-react';
 import type { Product } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
@@ -36,7 +37,12 @@ import { CATEGORIES } from '@/lib/products';
 import { formatINR } from '@/lib/format';
 import type { ProductUpsertInput, SiteConfig } from '@/lib/storeConfig';
 import { fetchOrdersWithItems, type FullOrderRecord } from '@/lib/orders';
-import { notifyAdminsOfNewOrder, parseAdminAlertEmails } from '@/lib/orderNotifications';
+import {
+  notifyAdminsOfNewOrder,
+  notifyCustomerOrderStatus,
+  parseAdminAlertEmails,
+  type CustomerStatusNotificationResult,
+} from '@/lib/orderNotifications';
 import { supabase, SUPABASE_URL } from '@/lib/supabase';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -545,6 +551,8 @@ export function AdminPage() {
     ok: boolean;
     msg: string;
   } | null>(null);
+  const [customerNotifyFeedback, setCustomerNotifyFeedback] =
+    useState<CustomerStatusNotificationResult | null>(null);
   const [usersList, setUsersList] = useState<UserAccountRow[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [promoteEmail, setPromoteEmail] = useState('');
@@ -850,17 +858,44 @@ export function AdminPage() {
   };
 
   const handleUpdateOrderStatus = async (orderId: string, status: string) => {
+    const targetOrder = orders.find((o) => o.id === orderId);
     setBusyKey(`order-${orderId}`);
     const { error } = await supabase
       .from('orders')
       .update({ status })
       .eq('id', orderId);
-    setBusyKey(null);
+
     if (error) {
+      setBusyKey(null);
       showToast('err', `Status update failed: ${error.message}`);
-    } else {
-      setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
+      return;
+    }
+
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
+
+    if (status === 'Pending') {
+      setBusyKey(null);
       showToast('ok', `Order status updated to "${status}".`);
+      return;
+    }
+
+    const notifyRes = await notifyCustomerOrderStatus(
+      orderId,
+      targetOrder?.orderNumber || '',
+      status,
+    );
+    setBusyKey(null);
+    setCustomerNotifyFeedback(notifyRes);
+
+    if (notifyRes.email.sent && notifyRes.sms.sent) {
+      showToast(
+        'ok',
+        `Order ${targetOrder?.orderNumber || ''} set to "${status}". Customer updated via Email & SMS.`,
+      );
+    } else if (notifyRes.email.sent || notifyRes.sms.sent) {
+      showToast('ok', notifyRes.summary);
+    } else {
+      showToast('err', notifyRes.summary);
     }
   };
 
@@ -1810,6 +1845,53 @@ export function AdminPage() {
               </div>
             </div>
 
+            <div className="border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-2 text-slate-700">
+                <MessageSquare className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <span>
+                  Updating any status to <strong>Order Confirm</strong>, <strong>Paid</strong>,{' '}
+                  <strong>Out for delivery</strong>, or <strong>Delivered</strong> automatically sends an{' '}
+                  <strong>Email &amp; SMS</strong> update to the customer.
+                </span>
+              </div>
+              <a
+                href={`https://supabase.com/dashboard/project/${new URL(SUPABASE_URL).hostname.split('.')[0]}/functions/secrets`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline whitespace-nowrap"
+              >
+                <span>SMS Secrets (FAST2SMS / Twilio / Webhook)</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+
+            {customerNotifyFeedback && (
+              <div
+                className={`border-b px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 text-xs ${
+                  customerNotifyFeedback.email.sent && customerNotifyFeedback.sms.sent
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                    : 'border-amber-200 bg-amber-50 text-amber-950'
+                }`}
+              >
+                <div className="flex items-start gap-2">
+                  {customerNotifyFeedback.email.sent ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  )}
+                  <span className="font-semibold">{customerNotifyFeedback.summary}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCustomerNotifyFeedback(null)}
+                  className="text-slate-500 hover:text-slate-800 p-1"
+                  aria-label="Dismiss notification status"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
             {loadingOrders ? (
               <div className="p-12 flex justify-center">
                 <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
@@ -1921,19 +2003,38 @@ export function AdminPage() {
                             </td>
 
                             <td className="py-3.5 px-4">
-                              <select
-                                value={o.status}
-                                disabled={busyKey === `order-${o.id}`}
-                                onChange={(e) => void handleUpdateOrderStatus(o.id, e.target.value)}
-                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
-                                aria-label={`Order status for ${o.orderNumber}`}
-                              >
-                                {ORDER_STATUSES.map((st) => (
-                                  <option key={st} value={st}>
-                                    {st}
-                                  </option>
-                                ))}
-                              </select>
+                              <div className="flex flex-col gap-1.5">
+                                <select
+                                  value={o.status}
+                                  disabled={busyKey === `order-${o.id}`}
+                                  onChange={(e) => void handleUpdateOrderStatus(o.id, e.target.value)}
+                                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
+                                  aria-label={`Order status for ${o.orderNumber}`}
+                                >
+                                  {ORDER_STATUSES.map((st) => (
+                                    <option key={st} value={st}>
+                                      {st}
+                                    </option>
+                                  ))}
+                                </select>
+                                {(o.status === 'Pending' || o.status === 'Order Placed') && (
+                                  <button
+                                    type="button"
+                                    disabled={busyKey === `order-${o.id}`}
+                                    onClick={() =>
+                                      void handleUpdateOrderStatus(o.id, 'Order Confirm')
+                                    }
+                                    className="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                  >
+                                    {busyKey === `order-${o.id}` ? (
+                                      <Loader2 className="h-3 w-3 animate-spin" />
+                                    ) : (
+                                      <CheckCircle2 className="h-3 w-3" />
+                                    )}
+                                    <span>Confirm &amp; Notify</span>
+                                  </button>
+                                )}
+                              </div>
                             </td>
 
                             <td className="py-3.5 px-4 text-right whitespace-nowrap">

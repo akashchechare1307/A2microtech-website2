@@ -166,3 +166,84 @@ export async function notifyAdminsOfNewOrder(
       : 'Email provider not configured in Supabase Edge Function Secrets yet (and FormSubmit.co is offline).',
   };
 }
+
+export interface ChannelDeliveryStatus {
+  sent: boolean;
+  via: string;
+  recipient?: string;
+  reason?: string;
+}
+
+export interface CustomerStatusNotificationResult {
+  email: ChannelDeliveryStatus;
+  sms: ChannelDeliveryStatus;
+  summary: string;
+}
+
+/**
+ * Notifies the customer via both Email and SMS when an administrator updates/confirms an order status.
+ */
+export async function notifyCustomerOrderStatus(
+  orderId: string,
+  orderNumber: string,
+  status: string,
+): Promise<CustomerStatusNotificationResult> {
+  try {
+    const { data, error } = await supabase.functions.invoke('notify-customer-order-status', {
+      body: { orderId, orderNumber, status },
+    });
+
+    if (error) {
+      const msg = error.message || 'Customer notification request failed.';
+      return {
+        email: { sent: false, via: 'none', reason: msg },
+        sms: { sent: false, via: 'none', reason: msg },
+        summary: `Status saved, but customer notification failed: ${msg}`,
+      };
+    }
+
+    const parsed = data as {
+      ok?: boolean;
+      error?: string;
+      email?: ChannelDeliveryStatus;
+      sms?: ChannelDeliveryStatus;
+    } | null;
+
+    if (!parsed || parsed.error) {
+      const errText = parsed?.error || 'Unexpected Edge Function response.';
+      return {
+        email: { sent: false, via: 'none', reason: errText },
+        sms: { sent: false, via: 'none', reason: errText },
+        summary: `Status saved, but notification returned: ${errText}`,
+      };
+    }
+
+    const email: ChannelDeliveryStatus = parsed.email ?? { sent: false, via: 'none' };
+    const sms: ChannelDeliveryStatus = parsed.sms ?? { sent: false, via: 'none' };
+
+    const parts: string[] = [];
+    parts.push(
+      email.sent
+        ? `Email sent (${email.recipient || email.via})`
+        : `Email not sent (${email.reason || 'unavailable'})`,
+    );
+    parts.push(
+      sms.sent
+        ? `SMS sent (${sms.recipient || sms.via})`
+        : `SMS not sent (${sms.reason || 'configure FAST2SMS_API_KEY / Twilio / Brevo SMS'})`,
+    );
+
+    return {
+      email,
+      sms,
+      summary: `Order ${orderNumber} → "${status}". ${parts.join(' · ')}.`,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Notification service unreachable';
+    return {
+      email: { sent: false, via: 'none', reason: msg },
+      sms: { sent: false, via: 'none', reason: msg },
+      summary: `Status saved, but customer notification failed: ${msg}`,
+    };
+  }
+}
