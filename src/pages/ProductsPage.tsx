@@ -116,25 +116,25 @@ export function ProductsPage() {
   return (
     <div className="animate-fade-in bg-slate-50 min-h-screen text-slate-900">
       {/* Top Banner */}
-      <div className="bg-emerald-900 text-emerald-100 border-b border-emerald-950 text-xs py-2">
+      <div className="bg-blue-50 text-slate-700 border-b border-blue-200 text-xs py-2">
         <div className="container-app flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-[11px] font-medium">
-            <span className="flex items-center gap-1.5 text-emerald-300 font-bold">
+            <span className="flex items-center gap-1.5 text-blue-700 font-bold">
               <ShieldCheck className="h-3.5 w-3.5" /> 200+ Verified Genuine Electronics
             </span>
-            <span className="hidden sm:inline text-emerald-700">•</span>
-            <span className="hidden sm:flex items-center gap-1.5 text-amber-300">
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="hidden sm:flex items-center gap-1.5 text-emerald-700 font-semibold">
               <Truck className="h-3.5 w-3.5" /> ₹30 Standard / Free Delivery &gt; ₹999
             </span>
-            <span className="hidden md:inline text-emerald-700">•</span>
-            <span className="hidden md:flex items-center gap-1.5 text-white font-bold">
-              <CreditCard className="h-3.5 w-3.5 text-amber-400" /> Cash on Delivery &amp; UPI
+            <span className="hidden md:inline text-slate-300">•</span>
+            <span className="hidden md:flex items-center gap-1.5 text-slate-900 font-bold">
+              <CreditCard className="h-3.5 w-3.5 text-blue-600" /> Cash on Delivery &amp; UPI
             </span>
           </div>
 
           <button
             onClick={() => setBomModalOpen(true)}
-            className="text-[11px] font-bold text-amber-300 hover:text-amber-200 flex items-center gap-1.5 uppercase ml-auto"
+            className="text-[11px] font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1.5 uppercase ml-auto"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Bulk Order / Project Parts BOM →
           </button>
@@ -144,11 +144,11 @@ export function ProductsPage() {
       {/* Breadcrumb */}
       <div className="border-b border-slate-200 bg-white">
         <div className="container-app flex items-center gap-1.5 py-3 text-xs text-slate-500">
-          <Link to="/" className="hover:text-amber-600">
+          <Link to="/" className="hover:text-blue-700">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link to="/products" className="hover:text-amber-600">
+          <Link to="/products" className="hover:text-blue-700">
             Products
           </Link>
           {category && (
@@ -167,7 +167,7 @@ export function ProductsPage() {
             onClick={() => setCategory('')}
             className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
               !category
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -179,7 +179,7 @@ export function ProductsPage() {
               onClick={() => setCategory(cat)}
               className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                 category === cat
-                  ? 'bg-amber-500 text-slate-950 shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -362,16 +362,16 @@ export function ProductsPage() {
               )}
 
               {/* Bulk inquiry banner in sidebar */}
-              <div className="mt-8 rounded-xl bg-[#0b1524] p-4 text-white text-center">
-                <FileSpreadsheet className="h-6 w-6 text-amber-400 mx-auto mb-2" />
-                <p className="text-xs font-bold uppercase">Bulk Project Inquiry</p>
-                <p className="text-[10px] text-slate-400 mt-1">
+              <div className="mt-8 rounded-xl border border-blue-200 bg-blue-50/80 p-4 text-slate-900 text-center">
+                <FileSpreadsheet className="h-6 w-6 text-blue-600 mx-auto mb-2" />
+                <p className="text-xs font-bold uppercase text-slate-900">Bulk Project Inquiry</p>
+                <p className="text-[10px] text-slate-600 mt-1">
                   Need a list of components for your project or college?
                 </p>
                 <button
                   type="button"
                   onClick={() => setBomModalOpen(true)}
-                  className="mt-3 w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] py-1.5 uppercase transition-colors"
+                  className="mt-3 w-full rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] py-2 uppercase transition-colors shadow-xs"
                 >
                   Send List
                 </button>

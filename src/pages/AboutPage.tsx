@@ -52,33 +52,31 @@ export function AboutPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* ── 1. CORPORATE ABOUT HERO ── */}
-      <section className="relative w-full py-16 sm:py-24 bg-gradient-to-b from-[#0a1628] via-[#0f223f] to-[#132b4f] text-white border-b border-slate-800 overflow-hidden">
-        <div className="absolute inset-0 tech-grid-dots-dark opacity-40 pointer-events-none" />
-        
+      <section className="relative w-full py-14 sm:py-20 bg-gradient-to-b from-blue-50/80 via-white to-slate-50 text-slate-900 border-b border-slate-200 overflow-hidden">
         <div className="container-app relative z-10 max-w-4xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300 mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700 mb-4">
             <Building className="h-3.5 w-3.5" /> Corporate Profile · A2 Microtech
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight tracking-tight">
             Engineering Technology. Grounded in Real-World Purpose.
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+          <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
             {CORPORATE.aboutSummary}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#mission-vision"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-md transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-md transition-colors"
             >
               <span>Our Mission & Vision</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               to="/electronics"
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 px-6 py-3 text-xs sm:text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-6 py-3 text-xs sm:text-sm font-bold transition-colors"
             >
-              <ShoppingBag className="h-4 w-4 text-emerald-400" />
+              <ShoppingBag className="h-4 w-4 text-emerald-600" />
               <span>Visit Electronics Store</span>
             </Link>
           </div>
@@ -524,28 +522,28 @@ export function AboutPage() {
           ref={partnershipSection.ref}
           className={`container-app max-w-4xl ${partnershipSection.isVisible ? 'revealed' : 'reveal'}`}
         >
-          <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 sm:p-12 text-center space-y-6">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-xs text-blue-300">
+          <div className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-slate-50 text-slate-900 p-8 sm:p-12 text-center space-y-6 shadow-xs">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
               <Handshake className="h-7 w-7" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-white">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
               Partnership & Collaboration Opportunities
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
               We welcome institutional partnerships with polytechnics, engineering colleges, agricultural distribution networks, and hardware developers seeking verified component supplies or customized motor starter interfacing.
             </p>
 
             <div className="pt-2 flex flex-wrap justify-center items-center gap-4">
               <Link
                 to="/contact?inquiry=partnership"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-md transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-md transition-colors"
               >
                 <span>Inquire About Collaboration</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={`mailto:${CORPORATE.contact.primaryEmail}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white px-6 py-3 text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-6 py-3 text-xs sm:text-sm font-bold shadow-xs transition-colors"
               >
                 <span>Email Official Office</span>
               </a>

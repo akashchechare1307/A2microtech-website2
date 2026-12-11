@@ -76,20 +76,20 @@ export function StoreHeader() {
   return (
     <>
       {/* Top Corporate Heritage & Return Bar */}
-      <div className="border-b border-slate-800 bg-[#020617] text-slate-200 text-xs py-1.5">
+      <div className="border-b border-slate-200 bg-slate-100 text-slate-700 text-xs py-1.5">
         <div className="container-app flex items-center justify-between gap-2 whitespace-nowrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-semibold transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-blue-700 font-semibold transition-colors group shrink-0"
             >
-              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-400" />
+              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-600" />
               <span className="sm:hidden">Corporate</span>
               <span className="hidden sm:inline">Return to A2 Microtech Corporate</span>
             </Link>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400 truncate">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span className="hidden md:inline text-slate-300">|</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-500 truncate">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
               Official E-Commerce Division
             </span>
           </div>
@@ -99,16 +99,16 @@ export function StoreHeader() {
               href={`https://wa.me/${COMPANY.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
+              className="hidden sm:inline-flex items-center gap-1 text-blue-700 hover:text-blue-800 font-semibold"
             >
               <MessageCircle className="h-3 w-3" />
               <span>WhatsApp Support</span>
             </a>
             <a
               href={`tel:${COMPANY.phones[0]}`}
-              className="flex items-center gap-1 text-slate-300 hover:text-white font-medium"
+              className="flex items-center gap-1 text-slate-700 hover:text-blue-700 font-semibold"
             >
-              <Phone className="h-3 w-3 text-emerald-400" />
+              <Phone className="h-3 w-3 text-blue-600" />
               <span>{COMPANY.phones[0]}</span>
             </a>
           </div>
@@ -327,13 +327,13 @@ export function StoreHeader() {
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="mb-3 rounded-xl bg-slate-900 text-white p-2.5 flex items-center justify-between text-xs font-bold hover:bg-slate-800 transition-colors"
+              className="mb-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 p-2.5 flex items-center justify-between text-xs font-bold hover:bg-blue-100 transition-colors"
             >
               <span className="flex items-center gap-2">
-                <ArrowLeft className="h-3.5 w-3.5 text-blue-400" />
+                <ArrowLeft className="h-3.5 w-3.5 text-blue-600" />
                 Return to A2 Microtech Corporate
               </span>
-              <span className="text-[10px] text-blue-300 font-mono">Main</span>
+              <span className="text-[10px] text-blue-700 font-mono">Main</span>
             </Link>
 
             {/* Mobile Account / Admin Card */}
