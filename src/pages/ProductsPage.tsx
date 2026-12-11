@@ -114,27 +114,27 @@ export function ProductsPage() {
   };
 
   return (
-    <div className="animate-fade-in bg-slate-50 min-h-screen text-slate-900">
+    <div className="animate-fade-in bg-slate-50 dark:bg-[#020617] min-h-screen text-slate-900 dark:text-slate-100 transition-colors">
       {/* Top Banner */}
-      <div className="bg-blue-50 text-slate-700 border-b border-blue-200 text-xs py-2">
+      <div className="bg-blue-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-b border-blue-200 dark:border-slate-800 text-xs py-2">
         <div className="container-app flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-[11px] font-medium">
-            <span className="flex items-center gap-1.5 text-blue-700 font-bold">
+            <span className="flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-bold">
               <ShieldCheck className="h-3.5 w-3.5" /> 200+ Verified Genuine Electronics
             </span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <span className="hidden sm:flex items-center gap-1.5 text-emerald-700 font-semibold">
+            <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+            <span className="hidden sm:flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
               <Truck className="h-3.5 w-3.5" /> ₹30 Standard / Free Delivery &gt; ₹999
             </span>
-            <span className="hidden md:inline text-slate-300">•</span>
-            <span className="hidden md:flex items-center gap-1.5 text-slate-900 font-bold">
-              <CreditCard className="h-3.5 w-3.5 text-blue-600" /> Cash on Delivery &amp; UPI
+            <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
+            <span className="hidden md:flex items-center gap-1.5 text-slate-900 dark:text-white font-bold">
+              <CreditCard className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> Cash on Delivery &amp; UPI
             </span>
           </div>
 
           <button
             onClick={() => setBomModalOpen(true)}
-            className="text-[11px] font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1.5 uppercase ml-auto"
+            className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 flex items-center gap-1.5 uppercase ml-auto"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Bulk Order / Project Parts BOM →
           </button>
@@ -142,33 +142,33 @@ export function ProductsPage() {
       </div>
 
       {/* Breadcrumb */}
-      <div className="border-b border-slate-200 bg-white">
-        <div className="container-app flex items-center gap-1.5 py-3 text-xs text-slate-500">
-          <Link to="/" className="hover:text-blue-700">
+      <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <div className="container-app flex items-center gap-1.5 py-3 text-xs text-slate-500 dark:text-slate-400">
+          <Link to="/" className="hover:text-blue-700 dark:hover:text-blue-400">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link to="/products" className="hover:text-blue-700">
+          <Link to="/products" className="hover:text-blue-700 dark:hover:text-blue-400">
             Products
           </Link>
           {category && (
             <>
               <ChevronRight className="h-3.5 w-3.5" />
-              <span className="font-bold text-slate-900">{category}</span>
+              <span className="font-bold text-slate-900 dark:text-white">{category}</span>
             </>
           )}
         </div>
       </div>
 
       {/* Horizontal Category Strip */}
-      <div className="bg-white border-b border-slate-200 py-3 overflow-x-auto no-scrollbar">
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3 overflow-x-auto no-scrollbar">
         <div className="container-app flex items-center gap-2">
           <button
             onClick={() => setCategory('')}
             className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
               !category
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
             All Products ({products.length})
@@ -180,7 +180,7 @@ export function ProductsPage() {
               className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                 category === cat
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               {cat}
@@ -193,10 +193,10 @@ export function ProductsPage() {
         {/* Header Title & Sorting */}
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-900 dark:text-white">
               {category || 'Electronic Components & Hardware'}
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500 font-mono">
+            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono">
               {loading
                 ? 'Loading products...'
                 : `${filtered.length} product${filtered.length !== 1 ? 's' : ''} found`}
@@ -208,7 +208,7 @@ export function ProductsPage() {
             <button
               onClick={() => setShowFilters((v) => !v)}
               aria-expanded={showFilters}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold uppercase text-slate-700 hover:border-amber-500 lg:hidden"
+              className="flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 hover:border-amber-500 lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filters
@@ -217,7 +217,7 @@ export function ProductsPage() {
               aria-label="Sort products"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold uppercase text-slate-700 focus:border-amber-500 focus:outline-none"
+              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -230,9 +230,8 @@ export function ProductsPage() {
         <div className="flex gap-8">
           {/* Sidebar */}
           <aside
-            className={`${
-              showFilters ? 'fixed inset-0 z-50 lg:relative lg:z-auto' : 'hidden lg:block'
-            }`}
+            className={`${showFilters ? 'fixed inset-0 z-50 lg:relative lg:z-auto' : 'hidden lg:block'
+              }`}
           >
             {showFilters && (
               <div
@@ -241,15 +240,15 @@ export function ProductsPage() {
               />
             )}
             <div
-              className={`relative w-64 max-w-[80vw] flex-shrink-0 overflow-y-auto bg-white p-5 lg:sticky lg:top-24 lg:rounded-2xl lg:border lg:border-slate-200 shadow-sm ${
+              className={`relative w-64 max-w-[80vw] flex-shrink-0 overflow-y-auto bg-white dark:bg-slate-900 p-5 lg:sticky lg:top-24 lg:rounded-2xl lg:border lg:border-slate-200 dark:lg:border-slate-800 shadow-sm ${
                 showFilters ? 'absolute right-0 top-0 h-full' : ''
               }`}
             >
               <div className="mb-4 flex items-center justify-between lg:hidden">
-                <h3 className="text-sm font-bold uppercase text-slate-900">Filters</h3>
+                <h3 className="text-sm font-bold uppercase text-slate-900 dark:text-white">Filters</h3>
                 <button
                   onClick={() => setShowFilters(false)}
-                  className="text-slate-500"
+                  className="text-slate-500 dark:text-slate-400"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -266,8 +265,8 @@ export function ProductsPage() {
                       onClick={() => setCategory('')}
                       className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
                         !category
-                          ? 'bg-amber-50 font-bold text-amber-700'
-                          : 'text-slate-600 hover:bg-slate-100'
+                          ? 'bg-blue-50 dark:bg-blue-950 font-bold text-blue-700 dark:text-blue-300'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       All Products
@@ -279,8 +278,8 @@ export function ProductsPage() {
                         onClick={() => setCategory(cat)}
                         className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
                           category === cat
-                            ? 'bg-amber-50 font-bold text-amber-700'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-blue-50 dark:bg-blue-950 font-bold text-blue-700 dark:text-blue-300'
+                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         {cat}
@@ -295,12 +294,12 @@ export function ProductsPage() {
                 <h3 className="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Availability
                 </h3>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={inStockOnly}
                     onChange={(e) => setInStockOnly(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
                   In stock only
                 </label>
@@ -362,10 +361,10 @@ export function ProductsPage() {
               )}
 
               {/* Bulk inquiry banner in sidebar */}
-              <div className="mt-8 rounded-xl border border-blue-200 bg-blue-50/80 p-4 text-slate-900 text-center">
-                <FileSpreadsheet className="h-6 w-6 text-blue-600 mx-auto mb-2" />
-                <p className="text-xs font-bold uppercase text-slate-900">Bulk Project Inquiry</p>
-                <p className="text-[10px] text-slate-600 mt-1">
+              <div className="mt-8 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/80 dark:bg-slate-800/80 p-4 text-slate-900 dark:text-slate-100 text-center">
+                <FileSpreadsheet className="h-6 w-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+                <p className="text-xs font-bold uppercase text-slate-900 dark:text-white">Bulk Project Inquiry</p>
+                <p className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">
                   Need a list of components for your project or college?
                 </p>
                 <button

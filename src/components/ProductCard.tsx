@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:border-blue-500/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden text-left">
+    <div className="group relative flex flex-col rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:border-blue-500/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden text-left">
       {/* Top badges */}
       <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 pointer-events-none">
         {inStock ? (
@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Image Container with subtle zoom */}
-      <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white p-5 flex items-center justify-center border-b border-slate-100">
+      <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white dark:from-slate-800/40 dark:to-slate-900 p-5 flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
         <Link to={productPath(product)} className="w-full h-full flex items-center justify-center">
           <img
             src={product.image || '/categories/ics.jpg'}
@@ -98,19 +98,19 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Product Title */}
         <Link to={productPath(product)} className="block">
-          <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors duration-200 leading-snug">
+          <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors duration-200 leading-snug">
             {product.name}
           </h3>
         </Link>
 
-        <p className="mt-1 line-clamp-2 text-[11px] text-slate-500 leading-relaxed flex-1">
+        <p className="mt-1 line-clamp-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
           {product.description}
         </p>
 
         {/* Price */}
-        <div className="mt-3 pt-3 border-t border-slate-100 flex items-baseline justify-between">
+        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-baseline justify-between">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base sm:text-lg font-black text-slate-950 font-mono">
+            <span className="text-base sm:text-lg font-black text-slate-950 dark:text-white font-mono">
               {formatINR(Number(product.price))}
             </span>
             {product.old_price && (

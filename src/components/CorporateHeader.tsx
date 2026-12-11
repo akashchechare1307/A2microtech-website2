@@ -13,11 +13,14 @@ import { Logo } from './Logo';
 import { CORPORATE } from '@/lib/corporateData';
 import { QuickSearchModal } from './QuickSearchModal';
 import { AccountMenuButton } from './AccountMenuButton';
+import { ThemeToggleButton } from './ThemeToggleButton';
+import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/hooks/useAuth';
 
 export function CorporateHeader() {
   const { pathname } = useLocation();
   const isAdminRoute = pathname.toLowerCase().startsWith('/admin');
+  const { theme } = useTheme();
   const { user, profile, isAdmin, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -52,18 +55,18 @@ export function CorporateHeader() {
 
   return (
     <>
-      {/* Top Corporate Strip (light theme matching StoreHeader) */}
+      {/* Top Corporate Strip (switches cleanly between light & dark themes) */}
       {!isAdminRoute && (
-        <div className="border-b border-slate-200 bg-slate-100 text-slate-700 text-[11px] py-1.5 hidden lg:block">
+        <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#020617] text-slate-700 dark:text-slate-300 text-[11px] py-1.5 hidden lg:block transition-colors">
           <div className="container-app flex items-center justify-between gap-4 whitespace-nowrap">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex items-center gap-1.5 text-slate-700 shrink-0">
-                <span className="inline-block h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-                <strong className="text-slate-900 font-semibold">A2 Microtech</strong> · Pune, India
+              <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 shrink-0">
+                <span className="inline-block h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
+                <strong className="text-slate-900 dark:text-white font-semibold">A2 Microtech</strong> · Pune, India
               </span>
-              <span className="hidden xl:inline text-slate-300">|</span>
-              <span className="hidden xl:inline text-slate-500 truncate">
-                Commercial Division: <span className="text-blue-700 font-semibold">A2 Microtech Electronics</span>
+              <span className="hidden xl:inline text-slate-300 dark:text-slate-700">|</span>
+              <span className="hidden xl:inline text-slate-500 dark:text-slate-400 truncate">
+                Commercial Division: <span className="text-blue-700 dark:text-blue-400 font-semibold">A2 Microtech Electronics</span>
               </span>
             </div>
 
@@ -94,17 +97,17 @@ export function CorporateHeader() {
         </div>
       )}
 
-      {/* Main Corporate Header — Light & Crisp */}
+      {/* Main Corporate Header — Adapts cleanly to Light & Dark theme */}
       <header
         className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200 bg-white/95 shadow-sm backdrop-blur-md'
-            : 'border-slate-200 bg-white'
+            ? 'border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 shadow-sm backdrop-blur-md'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'
         }`}
       >
         <div className="container-app flex h-16 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
           {/* Corporate Brand Logo */}
-          <Logo variant="light" mode="corporate" to="/" />
+          <Logo variant={theme} mode="corporate" to="/" />
 
           {/* Desktop Corporate Navigation — crisp single-line labels across lg/xl/2xl */}
           <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 whitespace-nowrap">
@@ -158,8 +161,11 @@ export function CorporateHeader() {
               <span className="hidden xl:inline">Electronics Store</span>
             </Link>
 
+            {/* Dark / Light Theme Switch */}
+            <ThemeToggleButton className="h-9" />
+
             {/* Customer / Admin Account Menu */}
-            <AccountMenuButton variant="light" />
+            <AccountMenuButton variant={theme} />
 
             {/* Mobile Menu Toggle */}
             <button
@@ -184,17 +190,20 @@ export function CorporateHeader() {
             className="absolute inset-0 bg-slate-900/40 backdrop-blur-xs animate-fade-in"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white border-l border-slate-200 p-6 text-slate-900 shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
+          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-6 text-slate-900 dark:text-slate-100 shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
             {/* Drawer Top */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
-              <Logo variant="light" mode="corporate" to="/" />
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                aria-label="Close menu"
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+              <Logo variant={theme} mode="corporate" to="/" />
+              <div className="flex items-center gap-1.5">
+                <ThemeToggleButton />
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                  aria-label="Close menu"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
             {/* Mobile Search Button */}

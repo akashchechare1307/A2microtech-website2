@@ -28,7 +28,7 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
     max-width: 100%;
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 transition-colors duration-200;
   }
 
   ::selection {

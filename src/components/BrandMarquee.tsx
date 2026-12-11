@@ -185,16 +185,16 @@ function BrandTrack() {
         <Link
           key={brand.name}
           to={`/products?q=${encodeURIComponent(brand.query)}`}
-          className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-2xs transition-all duration-300 hover:border-blue-500 hover:shadow-md hover:-translate-y-0.5 shrink-0"
+          className="group flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 shadow-2xs transition-all duration-300 hover:border-blue-500 hover:shadow-md hover:-translate-y-0.5 shrink-0"
         >
           <div className="flex h-9 w-12 items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
             {brand.logo}
           </div>
           <div className="text-left">
-            <p className="text-xs font-extrabold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors">
+            <p className="text-xs font-extrabold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
               {brand.name}
             </p>
-            <p className="text-[10px] font-medium text-slate-500">{brand.subtitle}</p>
+            <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">{brand.subtitle}</p>
           </div>
         </Link>
       ))}

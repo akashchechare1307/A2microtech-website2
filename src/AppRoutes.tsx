@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { AuthProvider } from '@/context/AuthContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { StoreConfigProvider } from '@/context/StoreConfigContext';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
@@ -58,12 +59,13 @@ function ConditionalAnnouncementBar() {
 
 export function AppRoutes() {
   return (
-    <AuthProvider>
-      <StoreConfigProvider>
-        <CartProvider>
-          <WishlistProvider>
-            <ScrollToTop />
-            <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-slate-50 text-slate-900">
+    <ThemeProvider>
+      <AuthProvider>
+        <StoreConfigProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <ScrollToTop />
+              <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 transition-colors duration-200">
               <a
                 href="#main"
                 className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold text-slate-900 shadow-md"
@@ -137,5 +139,6 @@ export function AppRoutes() {
         </CartProvider>
       </StoreConfigProvider>
     </AuthProvider>
+    </ThemeProvider>
   );
 }

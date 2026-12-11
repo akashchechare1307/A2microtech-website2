@@ -23,9 +23,12 @@ import { COMPANY, CATEGORIES } from '@/lib/company';
 import { BomModal } from './BomModal';
 import { QuickSearchModal } from './QuickSearchModal';
 import { AccountMenuButton } from './AccountMenuButton';
+import { ThemeToggleButton } from './ThemeToggleButton';
+import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/hooks/useAuth';
 
 export function StoreHeader() {
+  const { theme } = useTheme();
   const { user, profile, isAdmin, signOut } = useAuth();
   const { cartCount, openCart } = useCart();
   const { ids: wishIds } = useWishlist();
@@ -76,20 +79,20 @@ export function StoreHeader() {
   return (
     <>
       {/* Top Corporate Heritage & Return Bar */}
-      <div className="border-b border-slate-200 bg-slate-100 text-slate-700 text-xs py-1.5">
+      <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#020617] text-slate-700 dark:text-slate-300 text-xs py-1.5 transition-colors">
         <div className="container-app flex items-center justify-between gap-2 whitespace-nowrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-blue-700 font-semibold transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-white font-semibold transition-colors group shrink-0"
             >
-              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-600" />
+              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-600 dark:text-blue-400" />
               <span className="sm:hidden">Corporate</span>
               <span className="hidden sm:inline">Return to A2 Microtech Corporate</span>
             </Link>
-            <span className="hidden md:inline text-slate-300">|</span>
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-500 truncate">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
+            <span className="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0" />
               Official E-Commerce Division
             </span>
           </div>
@@ -99,16 +102,16 @@ export function StoreHeader() {
               href={`https://wa.me/${COMPANY.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-blue-700 hover:text-blue-800 font-semibold"
+              className="hidden sm:inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold"
             >
               <MessageCircle className="h-3 w-3" />
               <span>WhatsApp Support</span>
             </a>
             <a
               href={`tel:${COMPANY.phones[0]}`}
-              className="flex items-center gap-1 text-slate-700 hover:text-blue-700 font-semibold"
+              className="flex items-center gap-1 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-white font-semibold"
             >
-              <Phone className="h-3 w-3 text-blue-600" />
+              <Phone className="h-3 w-3 text-blue-600 dark:text-blue-400" />
               <span>{COMPANY.phones[0]}</span>
             </a>
           </div>
@@ -119,24 +122,24 @@ export function StoreHeader() {
       <header
         className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200 bg-white/95 shadow-sm backdrop-blur-md'
-            : 'border-slate-200 bg-white'
+            ? 'border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 shadow-sm backdrop-blur-md'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'
         }`}
       >
         <div className="container-app flex h-16 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
           {/* Logo with Division Badge */}
-          <Logo variant="light" mode="electronics" to="/electronics" />
+          <Logo variant={theme} mode="electronics" to="/electronics" />
 
           {/* Interactive Live Search Trigger Bar */}
           <div className="hidden md:flex flex-1 min-w-0 max-w-md lg:max-w-lg items-center mx-1 sm:mx-2">
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-blue-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
+              className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
             >
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-blue-600 transition-colors" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
               <span className="truncate">Search 200+ components, GSM Controller, Arduino, sensors...</span>
-              <kbd className="ml-2 hidden xl:inline-flex items-center rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500 shrink-0">
+              <kbd className="ml-2 hidden xl:inline-flex items-center rounded bg-slate-200/70 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 shrink-0">
                 ⌘K
               </kbd>
             </button>
@@ -187,8 +190,11 @@ export function StoreHeader() {
               )}
             </Link>
 
+            {/* Dark / Light Theme Switch */}
+            <ThemeToggleButton className="h-9 sm:h-10" />
+
             {/* Amazon/Flipkart-Style Account & Sign In Menu */}
-            <AccountMenuButton variant="light" />
+            <AccountMenuButton variant={theme} />
 
             {/* Cart Button */}
             <button
@@ -215,7 +221,7 @@ export function StoreHeader() {
         </div>
 
         {/* Secondary Navigation Strip */}
-        <div className="hidden lg:block border-t border-slate-100 bg-slate-50/90">
+        <div className="hidden lg:block border-t border-slate-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 transition-colors">
           <div className="container-app flex h-11 items-center justify-between gap-4 whitespace-nowrap">
             {/* Nav Links */}
             <nav className="flex items-center gap-4 xl:gap-6 whitespace-nowrap">
@@ -226,9 +232,9 @@ export function StoreHeader() {
               {/* GSM Motor Controller Highlight Link */}
               <NavLink
                 to={GSM_PATH}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-900 border border-blue-200 hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/70 px-2.5 py-1 text-xs font-bold text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
               >
-                <Radio className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                <Radio className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>GSM Motor Controller</span>
               </NavLink>
 
@@ -240,30 +246,30 @@ export function StoreHeader() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 hover:text-blue-700 transition-colors"
+                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
                 >
-                  <Cpu className="h-3.5 w-3.5 text-blue-600" />
+                  <Cpu className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                   Categories
                   <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                 </button>
 
                 {catDropdownOpen && (
-                  <div className="absolute left-0 top-full w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 grid grid-cols-2 gap-2 animate-fadeIn whitespace-normal">
+                  <div className="absolute left-0 top-full w-96 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xl z-50 grid grid-cols-2 gap-2 animate-fadeIn whitespace-normal">
                     {CATEGORIES.map((cat) => (
                       <Link
                         key={cat}
                         to={`/products?category=${encodeURIComponent(cat)}`}
                         onClick={() => setCatDropdownOpen(false)}
-                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800 transition-colors"
+                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
                       >
                         {cat}
                       </Link>
                     ))}
-                    <div className="col-span-2 mt-2 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
+                    <div className="col-span-2 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
                       <Link
                         to="/products"
                         onClick={() => setCatDropdownOpen(false)}
-                        className="text-blue-700 font-bold hover:underline"
+                        className="text-blue-700 dark:text-blue-400 font-bold hover:underline"
                       >
                         View All Products →
                       </Link>
@@ -311,23 +317,27 @@ export function StoreHeader() {
             className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white border-l border-slate-200 p-5 text-slate-900 shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
+          <div className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-5 text-slate-900 dark:text-slate-100 shadow-2xl flex flex-col overflow-y-auto animate-slide-in-right">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-3">
-              <Logo variant="light" mode="electronics" to="/electronics" />
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-3">
+              <Logo variant={theme} mode="electronics" to="/electronics" />
+              <div className="flex items-center gap-1.5">
+                <ThemeToggleButton />
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className="rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
             {/* Return to Corporate Banner */}
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="mb-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 p-2.5 flex items-center justify-between text-xs font-bold hover:bg-blue-100 transition-colors"
+              className="mb-3 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 p-2.5 flex items-center justify-between text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
             >
               <span className="flex items-center gap-2">
                 <ArrowLeft className="h-3.5 w-3.5 text-blue-600" />

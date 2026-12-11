@@ -14,58 +14,61 @@ import {
 import { Logo } from './Logo';
 import { CORPORATE } from '@/lib/corporateData';
 import { GSM_PATH } from '@/lib/routes';
+import { useTheme } from '@/hooks/useTheme';
 
 export function Footer() {
+  const { theme } = useTheme();
+
   return (
-    <footer className="border-t border-slate-200 bg-slate-100 text-slate-700">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070e1b] text-slate-700 dark:text-slate-300 transition-colors">
       {/* Top Value Assurance Ribbon */}
-      <div className="border-b border-slate-200 bg-white">
+      <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="container-app grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
               <Cpu className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                 Practical Engineering
               </p>
-              <p className="text-[11px] text-slate-500">Grounded Pune hardware design</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Grounded Pune hardware design</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                 Tested Components
               </p>
-              <p className="text-[11px] text-slate-500">Verified electronics division</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Verified electronics division</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
               <Truck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                 Pan-India Delivery
               </p>
-              <p className="text-[11px] text-slate-500">COD available across India</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">COD available across India</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800">
               <Headphones className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">
                 Direct Technical Support
               </p>
-              <p className="text-[11px] text-slate-500">Direct call &amp; WhatsApp help</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Direct call &amp; WhatsApp help</p>
             </div>
           </div>
         </div>
@@ -75,18 +78,18 @@ export function Footer() {
       <div className="container-app grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="mb-4">
-            <Logo variant="light" mode="corporate" to="/" />
+            <Logo variant={theme} mode="corporate" to="/" />
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed text-slate-600 max-w-sm">
+          <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
             {CORPORATE.aboutSummary}
           </p>
 
-          <div className="mt-5 rounded-xl border border-slate-200 bg-white p-3.5 max-w-sm shadow-2xs">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1">
-              <Building className="h-3.5 w-3.5 text-blue-600" />
+          <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 max-w-sm shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white mb-1">
+              <Building className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               <span>{CORPORATE.legalName}</span>
             </div>
-            <p className="text-[11px] text-slate-500 leading-normal">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
               {CORPORATE.headquarters.addressLine1}, {CORPORATE.headquarters.city} -{' '}
               {CORPORATE.headquarters.postalCode}, {CORPORATE.headquarters.state}, India.
             </p>
@@ -250,26 +253,26 @@ export function Footer() {
       </div>
 
       {/* Sub-Brand Distinction & Copyright Bar */}
-      <div className="border-t border-slate-200 bg-white">
-        <div className="container-app flex flex-col items-center justify-between gap-4 py-5 text-xs text-slate-500 sm:flex-row">
+      <div className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#040811]">
+        <div className="container-app flex flex-col items-center justify-between gap-4 py-5 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p className="font-semibold text-slate-700">
+            <p className="font-semibold text-slate-700 dark:text-slate-300">
               © 2026 {CORPORATE.legalName}. All rights reserved.
             </p>
-            <span className="hidden sm:inline text-slate-300">|</span>
-            <p className="text-[11px] text-slate-500">
+            <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               A2 Microtech Electronics operates as an e-commerce business division of {CORPORATE.legalName}.
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-4 text-[11px] text-slate-500">
-            <Link to="/about" className="hover:text-blue-700">About</Link>
+          <div className="flex flex-wrap justify-center items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400">
+            <Link to="/about" className="hover:text-blue-700 dark:hover:text-white">About</Link>
             <span>·</span>
-            <Link to="/businesses" className="hover:text-blue-700">Divisions</Link>
+            <Link to="/businesses" className="hover:text-blue-700 dark:hover:text-white">Divisions</Link>
             <span>·</span>
-            <Link to="/contact" className="hover:text-blue-700">Contact</Link>
+            <Link to="/contact" className="hover:text-blue-700 dark:hover:text-white">Contact</Link>
             <span>·</span>
-            <span className="text-slate-600 font-medium">Pune, India</span>
+            <span className="text-slate-600 dark:text-slate-500 font-medium">Pune, India</span>
           </div>
         </div>
       </div>
