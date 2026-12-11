@@ -375,23 +375,45 @@ export function CheckoutPage() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <Link
             to="/products"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-emerald-700"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-blue-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Continue Shopping
           </Link>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/70 px-3 py-1 text-xs font-bold text-emerald-800">
-            <ShieldCheck className="h-4 w-4 text-emerald-700" />
-            <span>256-Bit SSL Encrypted &amp; Razorpay Verified Checkout</span>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-blue-800">
+            <ShieldCheck className="h-4 w-4 text-blue-700" />
+            <span>256-Bit SSL Encrypted &amp; Verified Checkout</span>
           </div>
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Complete Your Order / ऑर्डर पूर्ण करा
+          Complete Your Order
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-slate-500">
-          Enter your delivery details and choose online payment via Razorpay or Cash on Delivery.
+          Fast checkout in 3 simple steps — instant UPI / Cards via Razorpay or Cash on Delivery across India.
         </p>
+
+        {/* Clean 3-Step Checkout Progress Bar */}
+        <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs shadow-2xs">
+          <div className="flex items-center gap-2 font-bold text-slate-900">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-black text-white">
+              1
+            </span>
+            <span className="truncate">Contact &amp; Delivery</span>
+          </div>
+          <div className="flex items-center gap-2 font-bold text-slate-900">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-black text-white">
+              2
+            </span>
+            <span className="truncate">Payment Method</span>
+          </div>
+          <div className="flex items-center gap-2 font-semibold text-slate-500">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-black text-slate-700">
+              3
+            </span>
+            <span className="truncate">Confirm &amp; Dispatch</span>
+          </div>
+        </div>
 
         {!user ? (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs">
@@ -406,11 +428,11 @@ export function CheckoutPage() {
             </Link>
           </div>
         ) : (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-900">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs text-slate-800">
             <span>
               Signed in as <strong>{profile?.full_name || user.email}</strong> ({user.email})
             </span>
-            <Link to="/account" className="font-bold text-emerald-700 hover:underline">
+            <Link to="/account" className="font-bold text-blue-700 hover:underline">
               Manage Saved Address
             </Link>
           </div>
@@ -491,7 +513,7 @@ export function CheckoutPage() {
             <div className="card p-6">
               <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
                 <span>2. Delivery / Shipping Address</span>
-                <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                <span className="text-xs text-blue-700 font-semibold flex items-center gap-1">
                   <Truck className="h-3.5 w-3.5" /> All India Pincodes Covered
                 </span>
               </h2>
@@ -558,21 +580,21 @@ export function CheckoutPage() {
             <div className="card p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-bold text-slate-900">
-                  3. Select Payment Gateway &amp; Method
+                  3. Payment Method
                 </h2>
-                <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                  <Lock className="h-3 w-3 text-emerald-600" />
-                  Razorpay Secured
+                <div className="flex items-center gap-1 text-[11px] font-bold text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
+                  <Lock className="h-3 w-3 text-blue-600" />
+                  Razorpay Verified
                 </div>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 {/* 1. RAZORPAY GATEWAY (RECOMMENDED) */}
                 {commerce.razorpayEnabled && (
                 <label
-                  className={`relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4.5 transition-all ${
+                  className={`relative flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                     form.paymentMethod === 'Razorpay'
-                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20'
                       : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
                   }`}
                 >
@@ -582,58 +604,48 @@ export function CheckoutPage() {
                     value="Razorpay"
                     checked={form.paymentMethod === 'Razorpay'}
                     onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
-                    className="accent-emerald-600 mt-1 h-4 w-4"
+                    className="accent-blue-600 mt-1 h-4 w-4"
                   />
                   <div className="w-full">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                        <span>Online Payment Gateway (Razorpay)</span>
-                        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
-                          RECOMMENDED
+                        <span>Pay Online (UPI, Cards &amp; NetBanking)</span>
+                        <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                          FASTEST
                         </span>
                       </p>
-                      <span className="text-[11px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">
-                        ⚡ Instant Confirmation
+                      <span className="text-[11px] font-bold text-blue-700 bg-white px-2 py-0.5 rounded border border-blue-200">
+                        Instant Confirmation
                       </span>
                     </div>
 
                     <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                      Pay instantly with <strong>Google Pay, PhonePe, Paytm, BHIM UPI</strong>, Debit / Credit Cards (RuPay, Visa, MasterCard), NetBanking (All 50+ Banks), or EMI.
+                      Scan QR or pay smoothly with <strong>GPay, PhonePe, Paytm</strong>, RuPay / Visa / Mastercard, or 50+ Indian NetBanking options.
                     </p>
 
-                    {/* Supported Methods Badges */}
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
-                        <Smartphone className="h-3 w-3 text-indigo-600" /> UPI (GPay / PhonePe / Paytm)
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-2xs">
+                        <Smartphone className="h-3 w-3 text-blue-600" /> UPI Apps &amp; QR
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
-                        <CreditCard className="h-3 w-3 text-emerald-600" /> RuPay / Visa / Master
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-2xs">
+                        <CreditCard className="h-3 w-3 text-slate-700" /> Cards
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-xs">
-                        <Building2 className="h-3 w-3 text-amber-600" /> NetBanking &amp; Wallets
+                      <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] font-bold text-slate-700 border border-slate-200 shadow-2xs">
+                        <Building2 className="h-3 w-3 text-amber-600" /> NetBanking
                       </span>
                     </div>
 
                     {form.paymentMethod === 'Razorpay' && (
-                      <div className="mt-3.5 rounded-lg border border-emerald-200 bg-white p-3 text-xs text-slate-700 space-y-1.5 shadow-xs">
-                        <div className="flex items-center justify-between text-emerald-800 font-bold">
-                          <span className="flex items-center gap-1.5">
-                            <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                            {RAZORPAY_KEY_ID
-                              ? `Razorpay Gateway Ready (${RAZORPAY_KEY_ID.slice(0, 12)}...)`
-                              : 'Razorpay Gateway (Configure VITE_RAZORPAY_KEY_ID)'}
-                          </span>
-                          <span className="text-[10px] uppercase tracking-wider bg-emerald-100 px-2 py-0.5 rounded text-emerald-800 font-extrabold">
-                            {RAZORPAY_KEY_ID.startsWith('rzp_live_')
-                              ? 'Live Mode'
-                              : RAZORPAY_KEY_ID
-                                ? 'Test Key Active'
-                                : 'Key Missing'}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500">
-                          Clicking &ldquo;Pay with Razorpay&rdquo; opens the official Razorpay Checkout popup where you can choose UPI, Card, or NetBanking to complete the transaction safely.
-                        </p>
+                      <div className="mt-3 rounded-lg border border-blue-200 bg-white px-3 py-2 text-[11px] text-slate-600 flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 font-semibold text-slate-800">
+                          <Sparkles className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                          {RAZORPAY_KEY_ID
+                            ? 'One-click secure payment popup opens when you press Pay.'
+                            : 'Online gateway awaiting server key configuration.'}
+                        </span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded shrink-0">
+                          100% Protected
+                        </span>
                       </div>
                     )}
                   </div>
@@ -645,7 +657,7 @@ export function CheckoutPage() {
                 <label
                   className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                     form.paymentMethod === 'Cash on Delivery'
-                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20'
                       : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
                   }`}
                 >
@@ -655,19 +667,19 @@ export function CheckoutPage() {
                     value="Cash on Delivery"
                     checked={form.paymentMethod === 'Cash on Delivery'}
                     onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
-                    className="accent-emerald-600 mt-1 h-4 w-4"
+                    className="accent-blue-600 mt-1 h-4 w-4"
                   />
                   <div className="w-full">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-bold text-slate-900">
-                        Cash on Delivery (COD / डिलिव्हरी झाल्यावर रोख पैसे)
+                        Cash on Delivery (COD)
                       </p>
                       <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                         Pay at Doorstep
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      100% Safe. Pay cash when the courier parcel reaches your village, farm, home, or hostel.
+                      Pay cash or UPI directly to the courier when your parcel reaches your doorstep.
                     </p>
                   </div>
                 </label>
@@ -678,7 +690,7 @@ export function CheckoutPage() {
                 <label
                   className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 transition-all ${
                     form.paymentMethod === 'UPI / QR Code'
-                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-2 ring-emerald-500/20'
+                      ? 'border-blue-600 bg-blue-50/50 shadow-sm ring-2 ring-blue-500/20'
                       : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
                   }`}
                 >
@@ -688,7 +700,7 @@ export function CheckoutPage() {
                     value="UPI / QR Code"
                     checked={form.paymentMethod === 'UPI / QR Code'}
                     onChange={(e) => update('paymentMethod', e.target.value as FormData['paymentMethod'])}
-                    className="accent-emerald-600 mt-1 h-4 w-4"
+                    className="accent-blue-600 mt-1 h-4 w-4"
                   />
                   <div className="w-full">
                     <p className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -698,11 +710,11 @@ export function CheckoutPage() {
                       </span>
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      Scan shop QR code directly using your camera and enter the 12-digit UTR reference number.
+                      Scan store QR code with any UPI app and enter the 12-digit UTR reference number.
                     </p>
 
                     {form.paymentMethod === 'UPI / QR Code' && (
-                      <div className="mt-4 rounded-xl border border-emerald-300 bg-white p-4 shadow-sm">
+                      <div className="mt-4 rounded-xl border border-blue-200 bg-white p-4 shadow-sm">
                         <div className="flex flex-col sm:flex-row items-center gap-4">
                           <img
                             src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
@@ -713,7 +725,7 @@ export function CheckoutPage() {
                           />
                           <div className="space-y-2 text-xs">
                             <p className="font-bold text-slate-900">
-                              Amount to Pay: <span className="text-emerald-700 text-sm font-extrabold">{formatINR(grandTotal)}</span>
+                              Amount to Pay: <span className="text-blue-700 text-sm font-extrabold">{formatINR(grandTotal)}</span>
                             </p>
                             <div className="flex items-center gap-2">
                               <span className="font-mono bg-slate-100 px-2.5 py-1 rounded text-slate-800 font-bold">
@@ -726,7 +738,7 @@ export function CheckoutPage() {
                                   setUpiCopied(true);
                                   setTimeout(() => setUpiCopied(false), 2000);
                                 }}
-                                className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
+                                className="text-blue-700 font-bold hover:underline flex items-center gap-1"
                               >
                                 <Copy className="h-3.5 w-3.5" />
                                 {upiCopied ? 'Copied!' : 'Copy'}
@@ -765,8 +777,8 @@ export function CheckoutPage() {
           <div className="lg:col-span-1">
             <div className="card sticky top-24 p-6 shadow-sm">
               <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
-                <span>Order Summary (किंमत तपशील)</span>
-                <span className="rounded bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                <span>Order Summary</span>
+                <span className="rounded bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] font-bold text-blue-800">
                   {items.reduce((s, i) => s + i.quantity, 0)} items
                 </span>
               </h2>
@@ -824,15 +836,29 @@ export function CheckoutPage() {
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
                 <span className="text-base font-bold text-slate-900">Total Payable</span>
-                <span className="text-2xl font-extrabold text-emerald-800">
+                <span className="text-2xl font-extrabold text-slate-950 font-mono">
                   {formatINR(grandTotal)}
                 </span>
               </div>
 
               {error && (
-                <div className="mt-3.5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-xs font-medium text-red-700 border border-red-200">
-                  <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-600 mt-0.5" />
-                  <span>{error}</span>
+                <div className="mt-3.5 rounded-xl bg-red-50 p-3 text-xs font-medium text-red-700 border border-red-200 space-y-2">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-600 mt-0.5" />
+                    <span>{error}</span>
+                  </div>
+                  {form.paymentMethod === 'Razorpay' && commerce.codEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError('');
+                        update('paymentMethod', 'Cash on Delivery');
+                      }}
+                      className="text-[11px] font-bold text-blue-700 hover:underline pl-6"
+                    >
+                      Switch to Cash on Delivery (COD) →
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -842,8 +868,8 @@ export function CheckoutPage() {
                 disabled={submitting}
                 className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-base font-bold text-white shadow-md transition-all active:scale-[0.98] disabled:opacity-60 ${
                   form.paymentMethod === 'Razorpay'
-                    ? '!bg-emerald-600 hover:!bg-emerald-700'
-                    : '!bg-slate-900 hover:!bg-black'
+                    ? '!bg-blue-600 hover:!bg-blue-700 shadow-blue-600/20'
+                    : '!bg-slate-900 hover:!bg-slate-800'
                 }`}
               >
                 {submitting ? (
@@ -854,24 +880,24 @@ export function CheckoutPage() {
                 ) : form.paymentMethod === 'Razorpay' ? (
                   <>
                     <Lock className="h-4 w-4" />
-                    <span>Pay {formatINR(grandTotal)} with Razorpay</span>
+                    <span>Pay {formatINR(grandTotal)} Securely</span>
                   </>
                 ) : form.paymentMethod === 'Cash on Delivery' ? (
                   <>
                     <Check className="h-5 w-5" />
-                    <span>Confirm Order (Cash on Delivery)</span>
+                    <span>Place Order (Cash on Delivery)</span>
                   </>
                 ) : (
                   <>
                     <CheckCircle2 className="h-5 w-5" />
-                    <span>Verify UTR &amp; Confirm Order</span>
+                    <span>Verify UTR &amp; Place Order</span>
                   </>
                 )}
               </button>
 
               <div className="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-500 border border-slate-100">
                 <div className="flex items-center gap-2 text-slate-700 font-semibold">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <ShieldCheck className="h-4 w-4 text-blue-600" />
                   <span>100% Genuine Tested Components</span>
                 </div>
                 <div className="flex items-center gap-2 text-slate-700 font-semibold">
@@ -883,10 +909,10 @@ export function CheckoutPage() {
                   <p className="mt-0.5">
                     Call / WhatsApp:{' '}
                     <a
-                      href={`https://wa.me/${COMPANY.whatsapp}?text=Namaste%20A2%20Microtech,%20I%20need%20help%20with%20my%20order`}
+                      href={`https://wa.me/${COMPANY.whatsapp}?text=Hello%20A2%20Microtech,%20I%20need%20help%20with%20my%20order`}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-bold text-emerald-800 hover:underline"
+                      className="font-bold text-blue-700 hover:underline"
                     >
                       +91 9175702325
                     </a>

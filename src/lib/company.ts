@@ -101,7 +101,7 @@ export const COMPANY = {
 
 export const HERO_SLIDES = [
   {
-    badge: "FOR INDIAN FARMERS · शेतकरी बांधवांसाठी",
+    badge: "FOR INDIAN FARMERS · SMART PUMP CONTROL",
     title: "Remote GSM Motor Controller for Farm Pumps",
     subtitle: "Operate your agricultural water pump from your mobile phone anywhere via call or SMS. No internet or Wi-Fi required. Saves trips to the farm at night.",
     bgImage: "/products/gsm-motor-controller.jpg",

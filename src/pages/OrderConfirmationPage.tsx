@@ -68,7 +68,7 @@ export function OrderConfirmationPage() {
           </div>
 
           <h1 className="mt-5 text-2xl font-bold text-slate-900">
-            Order Confirmed! / ऑर्डर स्वीकारली!
+            Order Confirmed!
           </h1>
           <p className="mt-2 text-sm text-slate-500">
             Your order has been placed successfully. A2 Microtech team will contact you on WhatsApp / phone with tracking and delivery details.

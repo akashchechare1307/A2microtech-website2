@@ -176,8 +176,8 @@ export async function openRazorpayCheckout(
         billedBy: 'A2 Microtech Pvt Ltd',
       },
       theme: {
-        color: '#047857', // Emerald-700 matching A2 Microtech branding
-        backdrop_color: 'rgba(15, 23, 42, 0.6)',
+        color: '#1d4ed8', // Unified Royal Blue matching A2 Microtech theme
+        backdrop_color: 'rgba(15, 23, 42, 0.65)',
       },
       modal: {
         backdropclose: false,

@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:border-emerald-500/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden text-left">
+    <div className="group relative flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:border-blue-500/80 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden text-left">
       {/* Top badges */}
       <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 pointer-events-none">
         {inStock ? (
@@ -74,7 +74,7 @@ export function ProductCard({ product }: { product: Product }) {
           <WishlistButton productId={product.id} name={product.name} />
           <Link
             to={productPath(product)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white shadow-md text-slate-700 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white shadow-md text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             aria-label="View specifications"
           >
             <Eye className="h-3.5 w-3.5" />
@@ -86,7 +86,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col p-4">
         {/* Category & Brand info */}
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200/70">
             {product.category}
           </span>
           {product.brand && (
@@ -98,7 +98,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Product Title */}
         <Link to={productPath(product)} className="block">
-          <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors duration-200 leading-snug">
+          <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors duration-200 leading-snug">
             {product.name}
           </h3>
         </Link>
@@ -132,7 +132,7 @@ export function ProductCard({ product }: { product: Product }) {
           className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all duration-200 ${
             justAdded
               ? 'bg-emerald-600 text-white'
-              : 'bg-slate-900 hover:bg-emerald-600 active:scale-[0.98]'
+              : 'bg-slate-900 hover:bg-blue-600 active:scale-[0.98]'
           } disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400`}
         >
           {justAdded ? (

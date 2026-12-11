@@ -123,7 +123,7 @@ Please let me know about component availability, pricing, and project guidance. 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Your Name / नाव *
+                      Your Name *
                     </label>
                     <input
                       type="text"
@@ -170,7 +170,7 @@ Please let me know about component availability, pricing, and project guidance. 
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Project Title / विषय *
+                      Project Title *
                     </label>
                     <input
                       type="text"
@@ -186,7 +186,7 @@ Please let me know about component availability, pricing, and project guidance. 
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Describe Your Project Requirements / कल्पना व तपशील *
+                    Describe Your Project Requirements *
                   </label>
                   <textarea
                     name="description"

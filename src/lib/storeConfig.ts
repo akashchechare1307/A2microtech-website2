@@ -45,7 +45,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     enabled: true,
     badge: 'NEW',
     promoText: 'Free shipping on orders above ₹999',
-    supportNote: 'Marathi / Hindi / English Support',
+    supportNote: 'Pan-India Technical Support · 24–48h Dispatch',
   },
   corporateHero: {
     badgeText: 'A2 MICROTECH (A2MICROTECH) · TALWADE, PUNE, INDIA',

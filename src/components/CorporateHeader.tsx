@@ -84,7 +84,7 @@ export function CorporateHeader() {
               </a>
               <Link
                 to="/electronics"
-                className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+                className="inline-flex items-center gap-1 rounded-md bg-blue-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-blue-300 border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
               >
                 <span>Electronics Store</span>
                 <ArrowRight className="h-2.5 w-2.5" />
@@ -210,10 +210,10 @@ export function CorporateHeader() {
             </button>
 
             {/* Division Banner in Drawer */}
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/50 p-3.5 mb-4">
+            <div className="rounded-xl border border-blue-500/30 bg-blue-950/50 p-3.5 mb-4">
               <div className="flex items-center gap-2 mb-1">
-                <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
-                <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
+                <span className="inline-block h-2 w-2 rounded-full bg-blue-400" />
+                <span className="text-[11px] font-bold text-blue-300 uppercase tracking-wider">
                   Commercial Division
                 </span>
               </div>
@@ -222,7 +222,7 @@ export function CorporateHeader() {
               <Link
                 to="/electronics"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 shadow-xs transition-colors"
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2 shadow-xs transition-colors"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>Visit Electronics Store</span>

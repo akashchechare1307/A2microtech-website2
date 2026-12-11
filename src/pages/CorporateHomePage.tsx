@@ -15,6 +15,7 @@ import { COMPANY } from '@/lib/company';
 import { GSM_PATH } from '@/lib/routes';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
 import { useStoreConfig } from '@/hooks/useStoreConfig';
+import { BrandMarquee } from '@/components/BrandMarquee';
 
 export function CorporateHomePage() {
   const { siteConfig } = useStoreConfig();
@@ -41,7 +42,7 @@ export function CorporateHomePage() {
       <section className="relative bg-black text-white pt-16 pb-16 sm:pt-24 sm:pb-24 text-center border-b border-slate-800 tech-grid-dots-dark">
         <div className="container-app relative z-10 max-w-4xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-950/70 px-4 py-1.5 text-xs font-mono font-semibold text-blue-300 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
             <span>{corporateHero.badgeText}</span>
           </div>
 
@@ -59,17 +60,17 @@ export function CorporateHomePage() {
               to="/electronics"
               className="btn-tech-primary py-3.5 px-6 font-black text-xs sm:text-sm flex items-center gap-2"
             >
-              <ShoppingBag className="h-4 w-4 text-emerald-300" />
+              <ShoppingBag className="h-4 w-4 text-blue-200" />
               <span>Explore Electronics Store</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 
             <Link
               to={GSM_PATH}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-200 px-5 py-3.5 text-xs sm:text-sm font-bold transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl border border-blue-500/40 bg-slate-900/90 hover:bg-slate-800 text-blue-200 px-5 py-3.5 text-xs sm:text-sm font-bold transition-all hover:-translate-y-0.5"
             >
-              <Radio className="h-4 w-4 text-emerald-400" />
-              <span>GSM Controller (शेतकरी)</span>
+              <Radio className="h-4 w-4 text-blue-400" />
+              <span>GSM Motor Controller</span>
             </Link>
 
             <Link
@@ -81,6 +82,8 @@ export function CorporateHomePage() {
           </div>
         </div>
       </section>
+
+      <BrandMarquee dark />
 
       {/* ── 2. METRICS STRIP: CONCISE PROOF POINTS ── */}
       <section className="border-b border-slate-800 bg-[#070d18] py-8">

@@ -60,7 +60,7 @@ export function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-emerald-700" />
+            <ShoppingBag className="h-5 w-5 text-blue-700" />
             <h2 className="text-base font-bold text-slate-900">
               Cart ({cartCount})
             </h2>
@@ -82,35 +82,32 @@ export function CartDrawer() {
             <p className="text-center text-sm text-slate-500">
               Your cart is empty. Start exploring our components!
             </p>
-            <Link
-              to="/products"
-              onClick={closeCart}
-              className="btn-primary"
-            >
+            <Link to="/products" onClick={closeCart} className="btn-primary">
               Browse Products
             </Link>
           </div>
         ) : (
           <>
             {/* Free Shipping Progress Indicator */}
-            <div className="border-b border-slate-100 bg-emerald-50/60 px-5 py-3">
+            <div className="border-b border-slate-100 bg-blue-50/70 px-5 py-3">
               <div className="flex items-center justify-between text-xs">
                 {cartTotal >= 999 ? (
-                  <span className="font-bold text-emerald-800 flex items-center gap-1.5">
+                  <span className="font-bold text-blue-800 flex items-center gap-1.5">
                     🎉 Free Delivery Unlocked Across India!
                   </span>
                 ) : (
                   <span className="font-medium text-slate-700">
-                    Add <strong className="font-bold text-emerald-700">{formatINR(999 - cartTotal)}</strong> more for <span className="font-semibold text-emerald-800">FREE Delivery</span>
+                    Add <strong className="font-bold text-blue-700">{formatINR(999 - cartTotal)}</strong> more for{' '}
+                    <span className="font-semibold text-blue-800">FREE Delivery</span>
                   </span>
                 )}
-                <span className="font-mono text-[11px] font-bold text-emerald-900">
+                <span className="font-mono text-[11px] font-bold text-blue-900">
                   {Math.min(100, Math.round((cartTotal / 999) * 100))}%
                 </span>
               </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-emerald-100">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-blue-100">
                 <div
-                  className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
                   style={{ width: `${Math.min(100, Math.round((cartTotal / 999) * 100))}%` }}
                 />
               </div>
@@ -139,7 +136,7 @@ export function CartDrawer() {
                       <Link
                         to={`/products/${item.product.slug}`}
                         onClick={closeCart}
-                        className="line-clamp-2 text-sm font-medium text-slate-900 hover:text-emerald-700"
+                        className="line-clamp-2 text-sm font-medium text-slate-900 hover:text-blue-700"
                       >
                         {item.product.name}
                       </Link>
@@ -149,13 +146,8 @@ export function CartDrawer() {
                       <div className="mt-auto flex items-center justify-between pt-2">
                         <div className="flex items-center rounded-lg border border-slate-200">
                           <button
-                            onClick={() =>
-                              updateQuantity(
-                                item.product.id,
-                                item.quantity - 1,
-                              )
-                            }
-                            className="flex h-7 w-7 items-center justify-center text-slate-500 hover:text-emerald-700"
+                            onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                            className="flex h-7 w-7 items-center justify-center text-slate-500 hover:text-blue-700"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -163,21 +155,14 @@ export function CartDrawer() {
                             {item.quantity}
                           </span>
                           <button
-                            onClick={() =>
-                              updateQuantity(
-                                item.product.id,
-                                item.quantity + 1,
-                              )
-                            }
-                            className="flex h-7 w-7 items-center justify-center text-slate-500 hover:text-emerald-700"
+                            onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                            className="flex h-7 w-7 items-center justify-center text-slate-500 hover:text-blue-700"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
                         <span className="text-sm font-bold text-slate-900">
-                          {formatINR(
-                            Number(item.product.price) * item.quantity,
-                          )}
+                          {formatINR(Number(item.product.price) * item.quantity)}
                         </span>
                       </div>
                     </div>
@@ -196,7 +181,7 @@ export function CartDrawer() {
             <div className="border-t border-slate-200 bg-slate-50/50 px-5 py-4">
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-sm font-medium text-slate-600">
-                  Subtotal (कर समाविष्ट / Inc. Taxes)
+                  Subtotal (Incl. All Taxes)
                 </span>
                 <span className="font-heading text-xl font-extrabold text-slate-900">
                   {formatINR(cartTotal)}
@@ -206,11 +191,11 @@ export function CartDrawer() {
               {/* Trust Indicators */}
               <div className="mb-3.5 grid grid-cols-2 gap-2 border-y border-slate-200/60 py-2.5 text-[11px] text-slate-600">
                 <div className="flex items-center gap-1.5 font-medium">
-                  <Truck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <Truck className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                   <span>Pan-India Delivery</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-medium">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                   <span>Cash on Delivery (COD)</span>
                 </div>
               </div>
@@ -227,7 +212,7 @@ export function CartDrawer() {
                 href={waLink}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-5 py-2.5 text-xs font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
+                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700"
               >
                 Instant Order Enquiry on WhatsApp
               </a>

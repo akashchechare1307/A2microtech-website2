@@ -69,14 +69,14 @@ export function StoreHeader() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `text-xs lg:text-[13px] font-bold tracking-tight transition-colors py-1 ${
       isActive
-        ? 'text-emerald-700 border-b-2 border-emerald-600'
-        : 'text-slate-700 hover:text-emerald-700'
+        ? 'text-blue-700 border-b-2 border-blue-600'
+        : 'text-slate-700 hover:text-blue-700'
     }`;
 
   return (
     <>
       {/* Top Corporate Heritage & Return Bar */}
-      <div className="border-b border-emerald-950/20 bg-slate-900 text-slate-200 text-xs py-1.5">
+      <div className="border-b border-slate-800 bg-[#020617] text-slate-200 text-xs py-1.5">
         <div className="container-app flex items-center justify-between gap-2 whitespace-nowrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
@@ -132,9 +132,9 @@ export function StoreHeader() {
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-emerald-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
+              className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 hover:bg-white hover:border-blue-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
             >
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-blue-600 transition-colors" />
               <span className="truncate">Search 200+ components, GSM Controller, Arduino, sensors...</span>
               <kbd className="ml-2 hidden xl:inline-flex items-center rounded bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500 shrink-0">
                 ⌘K
@@ -167,7 +167,7 @@ export function StoreHeader() {
             {/* Mobile Search Button */}
             <button
               onClick={() => setSearchModalOpen(true)}
-              className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-emerald-600 shrink-0"
+              className="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-blue-600 shrink-0"
               aria-label="Open search"
             >
               <Search className="h-4 w-4" />
@@ -176,7 +176,7 @@ export function StoreHeader() {
             {/* Wishlist */}
             <Link
               to="/wishlist"
-              className="hidden sm:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shrink-0"
+              className="hidden sm:flex relative h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-700 transition-colors shrink-0"
               aria-label={`Wishlist (${wishIds.length} items)`}
             >
               <Heart className="h-4 w-4" />
@@ -193,12 +193,12 @@ export function StoreHeader() {
             {/* Cart Button */}
             <button
               onClick={openCart}
-              className="relative flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-2.5 sm:px-3.5 text-white transition-colors shadow-sm shrink-0"
+              className="relative flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-2.5 sm:px-3.5 text-white transition-colors shadow-sm shrink-0"
               aria-label={`Shopping cart (${cartCount} items)`}
             >
               <ShoppingCart className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline text-xs font-bold">Cart</span>
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-emerald-800">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-blue-800">
                 {cartCount}
               </span>
             </button>
@@ -226,10 +226,10 @@ export function StoreHeader() {
               {/* GSM Motor Controller Highlight Link */}
               <NavLink
                 to={GSM_PATH}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-100/80 px-2.5 py-1 text-xs font-bold text-emerald-900 border border-emerald-300/80 hover:bg-emerald-200/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-900 border border-blue-200 hover:bg-blue-100 transition-colors"
               >
-                <Radio className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-                <span>GSM Controller (शेतकरी)</span>
+                <Radio className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                <span>GSM Motor Controller</span>
               </NavLink>
 
               {/* Categories Dropdown */}
@@ -240,9 +240,9 @@ export function StoreHeader() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 hover:text-emerald-700 transition-colors"
+                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 hover:text-blue-700 transition-colors"
                 >
-                  <Cpu className="h-3.5 w-3.5 text-emerald-600" />
+                  <Cpu className="h-3.5 w-3.5 text-blue-600" />
                   Categories
                   <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                 </button>
@@ -254,7 +254,7 @@ export function StoreHeader() {
                         key={cat}
                         to={`/products?category=${encodeURIComponent(cat)}`}
                         onClick={() => setCatDropdownOpen(false)}
-                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
+                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800 transition-colors"
                       >
                         {cat}
                       </Link>
@@ -263,7 +263,7 @@ export function StoreHeader() {
                       <Link
                         to="/products"
                         onClick={() => setCatDropdownOpen(false)}
-                        className="text-emerald-700 font-bold hover:underline"
+                        className="text-blue-700 font-bold hover:underline"
                       >
                         View All Products →
                       </Link>
@@ -294,9 +294,9 @@ export function StoreHeader() {
               </Link>
               <a
                 href={`tel:${COMPANY.phones[0]}`}
-                className="flex items-center gap-1.5 font-bold text-slate-700 hover:text-emerald-700 transition-colors"
+                className="flex items-center gap-1.5 font-bold text-slate-700 hover:text-blue-700 transition-colors"
               >
-                <Phone className="h-3.5 w-3.5 text-emerald-600" />
+                <Phone className="h-3.5 w-3.5 text-blue-600" />
                 <span>{COMPANY.phones[0]}</span>
               </a>
             </div>
@@ -404,12 +404,12 @@ export function StoreHeader() {
             <Link
               to={GSM_PATH}
               onClick={() => setMobileOpen(false)}
-              className="mb-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center gap-3 text-emerald-900"
+              className="mb-3 rounded-xl bg-blue-50 border border-blue-200 p-3 flex items-center gap-3 text-blue-950"
             >
-              <Radio className="h-5 w-5 text-emerald-700 shrink-0" />
+              <Radio className="h-5 w-5 text-blue-600 shrink-0" />
               <div>
                 <p className="text-xs font-bold">GSM Motor Controller</p>
-                <p className="text-[10px] text-emerald-700">Mobile वरून शेतीचा पंप सुरू करा</p>
+                <p className="text-[10px] text-blue-700">Remote water pump control via mobile</p>
               </div>
             </Link>
 

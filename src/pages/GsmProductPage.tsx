@@ -39,14 +39,14 @@ import { SavingsCalculator } from '@/components/SavingsCalculator';
 const BENEFIT_ICONS = { radio: Radio, 'wifi-off': WifiOff, sim: CreditCard } as const;
 const SECTIONS = [
   ['overview', 'Overview'],
-  ['simulator', 'Live Phone Demo (सिम्युलेटर)'],
+  ['simulator', 'Live Phone Demo'],
   ['starter-compatibility', 'Starter Compatibility'],
   ['features', 'Features & Protection'],
-  ['savings', 'Savings Calculator (बचत)'],
+  ['savings', 'Savings Calculator'],
   ['specifications', 'Technical Specifications'],
-  ['how-it-works', 'How It Works (कसे चालवायचे)'],
-  ['reviews', 'Farmer Reviews (अनुभव)'],
-  ['faq', 'Farmer FAQ (प्रश्न व उत्तरे)'],
+  ['how-it-works', 'How It Works'],
+  ['reviews', 'Customer Reviews'],
+  ['faq', 'FAQ'],
   ['policies', 'Warranty & COD Delivery'],
 ] as const;
 
@@ -58,7 +58,7 @@ const FARMER_REVIEWS = [
     rating: 5,
     date: 'Verified Farmer Purchase',
     comment:
-      'रात्री 2 वाजता वीज आल्यावर पूर्वी शेतात चालत जावे लागायचे. आता घरूनच मोबाईलवर 1 दाबून मोटर चालू होते. खूप सुरक्षित आणि फायदेशीर डिव्हाइस आहे. वायरिंग पण खूप सोपी आहे.',
+      'Earlier we had to walk to the farm at 2 AM whenever 3-phase power returned. Now pressing 1 from home turns the borewell pump on safely. Wiring was super easy.',
   },
   {
     name: 'Dnyaneshwar Shinde',
@@ -67,7 +67,7 @@ const FARMER_REVIEWS = [
     rating: 5,
     date: 'Verified Farmer Purchase',
     comment:
-      'आम्ही ऊसासाठी हे युनिट बसवले. सर्वात चांगली गोष्ट म्हणजे वीज गेली किंवा एका फेजवर गडबड झाली तर मोबाईलवर लगेच फोन किंवा मेसेज येतो. मोटर जळण्याची भीती संपली.',
+      'We installed this unit for our sugarcane irrigation system. Whenever power cuts out or a phase drops, I get an immediate phone alert. Total peace of mind against motor burnout.',
   },
   {
     name: 'Vitthal Jadhav',
@@ -76,7 +76,7 @@ const FARMER_REVIEWS = [
     rating: 5,
     date: 'Verified Farmer Purchase',
     comment:
-      'कॅश ऑन डिलिव्हरीने पार्सल 2 दिवसात पंढरपुरात आले. पॅकिंग उत्तम होते आणि पुण्याच्या इंजिनिअरने फोनवर वायरमनला कनेक्शन कसे करायचे ते समजावून सांगितले.',
+      'Delivered via Cash on Delivery in Pandharpur within 2 days. Well-packed and A2 Microtech engineers explained the starter wiring clearly over the phone.',
   },
 ];
 
@@ -213,7 +213,7 @@ export function GsmProductPage() {
               🚜
             </span>
             <span>
-              <strong className="text-amber-300">शेतकरी बांधवांसाठी:</strong> {GSM.taglineMarathi}
+              <strong className="text-blue-300">Agricultural Automation:</strong> {GSM.tagline}
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold text-emerald-100">
@@ -421,7 +421,7 @@ export function GsmProductPage() {
                 className="btn-kisan-gold w-full text-center py-3.5"
               >
                 <PhoneCall className="h-4 w-4" />
-                <span>Call Directly to Order / माहितीसाठी फोन करा: {COMPANY.phones[0]}</span>
+                <span>Call Directly to Order: {COMPANY.phones[0]}</span>
               </a>
             </div>
 
@@ -471,7 +471,7 @@ export function GsmProductPage() {
               Field Compatibility &amp; Electrician Guidance
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
-              Select Your Motor Starter Type (तुमचा स्टार्टर प्रकार निवडा)
+              Select Your Motor Starter Type
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               The A2 Microtech GSM Controller works seamlessly with all Indian agricultural pump starters without replacing your existing panel.
@@ -584,7 +584,7 @@ export function GsmProductPage() {
           {GSM.applications.length > 0 && (
             <div className="mt-10">
               <h3 className="text-lg font-bold text-slate-900 font-heading">
-                Where Can Farmers Use This? (उपयोग क्षेत्रे)
+                Where Can You Use This Controller?
               </h3>
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {GSM.applications.map((a) => (
@@ -646,7 +646,7 @@ export function GsmProductPage() {
               15-Minute Setup
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
-              How To Install &amp; Operate (कसे चालवायचे)
+              How To Install &amp; Operate
             </h2>
           </div>
 
@@ -661,8 +661,8 @@ export function GsmProductPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950">
-            <strong>टीप (Wiring Note):</strong> {GSM.howItWorksNote}
+          <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs text-slate-800">
+            <strong>Wiring Note:</strong> {GSM.howItWorksNote}
           </div>
         </section>
 
@@ -703,8 +703,8 @@ export function GsmProductPage() {
         {/* ── 6. FARMER TESTIMONIALS & FIELD EXPERIENCES ── */}
         <section id="reviews" className="scroll-mt-32">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1">
-              शेतकऱ्यांचे प्रत्यक्ष अनुभव (Verified Farmer Reviews)
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-1">
+              Verified Field Reviews
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
               Trusted by 1,200+ Farmers Across Maharashtra &amp; India
@@ -747,7 +747,7 @@ export function GsmProductPage() {
         {/* ── 7. FARMER FAQ (ACCORDION) ── */}
         <section id="faq" className="scroll-mt-32">
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-heading">
-            Frequently Asked Questions (शेतकऱ्यांचे सामान्य प्रश्न)
+            Frequently Asked Questions
           </h2>
           <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
             {GSM.faq.map((f, i) => (
@@ -826,7 +826,7 @@ export function GsmProductPage() {
             <form onSubmit={sendEnquiry} className="space-y-3.5 bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs" noValidate>
               <div>
                 <label htmlFor="enq-name" className="mb-1 block text-xs font-bold text-slate-800">
-                  Full Name / नाव *
+                  Full Name *
                 </label>
                 <input
                   id="enq-name"
@@ -839,7 +839,7 @@ export function GsmProductPage() {
               </div>
               <div>
                 <label htmlFor="enq-phone" className="mb-1 block text-xs font-bold text-slate-800">
-                  Mobile Phone / मोबाईल नंबर *
+                  Mobile Phone *
                 </label>
                 <input
                   id="enq-phone"
@@ -853,7 +853,7 @@ export function GsmProductPage() {
               </div>
               <div>
                 <label htmlFor="enq-msg" className="mb-1 block text-xs font-bold text-slate-800">
-                  Message / प्रश्न (optional)
+                  Message / Question (optional)
                 </label>
                 <textarea
                   id="enq-msg"

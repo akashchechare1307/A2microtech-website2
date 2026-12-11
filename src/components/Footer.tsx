@@ -34,7 +34,7 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -65,7 +65,7 @@ export function Footer() {
               <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-white">
                 Direct Technical Support
               </p>
-              <p className="text-[11px] text-slate-400">Marathi, Hindi & English help</p>
+              <p className="text-[11px] text-slate-400">Direct call &amp; WhatsApp help</p>
             </div>
           </div>
         </div>
@@ -95,7 +95,7 @@ export function Footer() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
               to="/electronics"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600/20 border border-blue-500/30 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-600/30 transition-colors"
             >
               <span>Visit Electronics Store</span>
               <ArrowRight className="h-3 w-3" />
@@ -156,39 +156,39 @@ export function Footer() {
         {/* E-Commerce Division Links */}
         <div>
           <div className="flex items-center gap-1.5 mb-4">
-            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="inline-block h-2 w-2 rounded-full bg-blue-500" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Electronics Store
             </h3>
           </div>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link to="/electronics" className="text-emerald-400 font-bold hover:underline">
+              <Link to="/electronics" className="text-blue-400 font-bold hover:underline">
                 Electronics Division Home →
               </Link>
             </li>
             <li>
-              <Link to="/products" className="text-slate-400 hover:text-emerald-400">
+              <Link to="/products" className="text-slate-400 hover:text-blue-400">
                 All Products (200+ Components)
               </Link>
             </li>
             <li>
-              <Link to={GSM_PATH} className="text-slate-400 hover:text-emerald-400">
-                GSM Motor Controller (शेतकरी)
+              <Link to={GSM_PATH} className="text-slate-400 hover:text-blue-400">
+                GSM Motor Controller
               </Link>
             </li>
             <li>
-              <Link to="/request/project/idea" className="text-slate-400 hover:text-emerald-400">
+              <Link to="/request/project/idea" className="text-slate-400 hover:text-blue-400">
                 Submit Project Requirement
               </Link>
             </li>
             <li>
-              <Link to="/myorders" className="text-slate-400 hover:text-emerald-400">
+              <Link to="/myorders" className="text-slate-400 hover:text-blue-400">
                 Track Order / Order History
               </Link>
             </li>
             <li>
-              <Link to="/wishlist" className="text-slate-400 hover:text-emerald-400">
+              <Link to="/wishlist" className="text-slate-400 hover:text-blue-400">
                 Saved Wishlist
               </Link>
             </li>
@@ -197,9 +197,9 @@ export function Footer() {
                 href={`https://wa.me/${CORPORATE.contact.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-slate-400 hover:text-emerald-400 flex items-center gap-1"
+                className="text-slate-400 hover:text-blue-400 flex items-center gap-1"
               >
-                <MessageCircle className="h-3 w-3 text-emerald-400" />
+                <MessageCircle className="h-3 w-3 text-blue-400" />
                 <span>WhatsApp Store Support</span>
               </a>
             </li>

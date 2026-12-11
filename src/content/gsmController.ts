@@ -12,7 +12,8 @@ export const GSM = {
   brand: 'A2 Microtech',
   model: 'AM-GSM-3P',
   headline: 'Control Your Farm Motor Remotely with GSM Mobile Technology',
-  taglineMarathi: 'शेतकरी बांधवांसाठी खास तंत्रज्ञान — शेतातील पाण्याची मोटर घरबसल्या मोबाईलवरून चालू/बंद करा',
+  tagline:
+    'Built for Indian agriculture — start or stop irrigation water pumps remotely from your phone via call or SMS.',
   intro:
     'A heavy-duty GSM mobile controller designed for Indian agricultural water pumps and industrial motors. Start and stop your 3-phase or single-phase motor from anywhere using a simple phone call or SMS, without needing internet or Wi-Fi on the farm.',
   imageCandidates: ['/products/gsm-motor-controller.jpg', '/products/gsm-motor-controller.png', '/products/gsm-motor-controller.webp'],
@@ -34,21 +35,21 @@ export const GSM = {
   ],
 
   features: [
-    { title: 'Missed Call Start & Stop', text: 'Registered farmer gives a missed call to turn motor ON. Give another missed call to turn it OFF. Zero call charges.', confirmed: true },
+    { title: 'Missed Call Start & Stop', text: 'Registered user gives a missed call to turn motor ON. Give another missed call to turn it OFF. Zero call charges.', confirmed: true },
     { title: 'Electricity Availability Alert', text: 'Sends an instant SMS alert when 3-phase power arrives and when electricity fails or trips.', confirmed: true },
     { title: 'Motor Protection & Phase Fault Sensing', text: 'Detects single-phasing, phase reversal, and voltage imbalance to safeguard motor from burning.', confirmed: true },
-    { title: 'Multi-User Farmer Access', text: 'Supports up to 5 registered family or farm helper phone numbers who can control the pump.', confirmed: true },
+    { title: 'Multi-User Access Control', text: 'Supports up to 5 registered family or operator phone numbers who can control the pump.', confirmed: true },
     { title: 'Manual Bypass Switch', text: 'Switch between GSM Auto mode and Manual override on the panel whenever needed.', confirmed: true },
     { title: 'Durable Weatherproof Casing', text: 'Dust and moisture-resistant IP65 industrial box with wall mounting brackets for pump sheds.', confirmed: true },
   ],
 
   howItWorks: [
     { title: '1. Wire with Starter', text: 'Connect the 3-phase terminals and starter ON/OFF push-button wires to the controller as shown in diagram.' },
-    { title: '2. Insert Active SIM', text: 'Place any standard SIM card (Airtel, Vi, BSNL, etc.) into the built-in SIM slot with adequate recharge.' },
-    { title: '3. Register Phone Number', text: 'Send a one-time SMS from your mobile phone to save your number as the primary farmer administrator.' },
+    { title: '2. Insert Active SIM', text: 'Place any standard SIM card (Airtel, Vi, BSNL, etc.) into the built-in SIM slot with active validity.' },
+    { title: '3. Register Phone Number', text: 'Send a one-time SMS from your mobile phone to save your number as the primary controller administrator.' },
     { title: '4. Start Pump Anytime', text: 'Give a missed call or send command from home. Controller switches starter and sends confirmation status.' },
   ],
-  howItWorksNote: 'Simple 15-minute wiring for local electricians and farmers. Full Marathi and Hindi wiring diagrams included with every unit.',
+  howItWorksNote: 'Simple 15-minute wiring for local electricians. Detailed English and regional installation wiring diagrams included with every unit.',
 
   specs: [
     { group: 'Electrical & Power', rows: [
@@ -77,24 +78,38 @@ export const GSM = {
   ],
 
   documents: [
-    { title: 'Marathi / English User Manual (PDF)', url: '/docs/gsm-controller-manual-marathi.pdf' },
+    { title: 'User Manual & Operating Guide (PDF)', url: '/docs/gsm-controller-manual-marathi.pdf' },
     { title: 'Starter Wiring Connection Diagram (PDF)', url: '/docs/gsm-wiring-diagram.pdf' },
   ],
 
   faq: [
-    { q: 'इंटरनेट किंवा स्मार्टफोन असणे आवश्यक आहे का? (Is internet or smartphone required?)', a: 'नाही, अजिबात नाही! हा कंट्रोलर साध्या बेसिक कीपॅड मोबाईलवरून (जसे Nokia 105) देखील फक्त मिस्ड कॉल देऊन चालू किंवा बंद करता येतो. इंटरनेटची गरज नाही.' },
-    { q: 'कोणत्या कंपनीचे सिम कार्ड चालेल? (Which SIM card is supported?)', a: 'कोणत्याही भारतीय टेलिकॉम कंपनीचे (Airtel, Vi, Jio, BSNL) सिम कार्ड चालते ज्याचे कव्हरेज तुमच्या शेतात उपलब्ध आहे.' },
-    { q: 'लाईट आल्यावर किंवा गेल्यावर मेसेज येतो का? (Do I get SMS on power arrival?)', a: 'होय, शेतात थ्री-फेज वीज उपलब्ध झाल्यावर आणि वीज गेल्यावर कंट्रोलर थेट तुमच्या मोबाईलवर एसएमएस द्वारे अलर्ट देतो.' },
-    { q: 'कॅश ऑन डिलिव्हरी (Cash on Delivery) उपलब्ध आहे का?', a: 'होय! संपूर्ण भारतात कॅश ऑन डिलिव्हरी उपलब्ध आहे. पार्सल मिळाल्यावर तुम्ही कुरिअर बॉयला रोख रक्कम देऊ शकता.' },
-    { q: 'इन्स्टॉलेशन कसे करायचे? (How to install?)', a: 'तुमच्या गावातील कोणताही स्थानिक वायरमन किंवा इलेक्ट्रिशियन 15 मिनिटांत बॉक्ससोबत दिलेल्या वायरिंग डायग्रामनुसार कनेक्शन करू शकतो. काही शंका असल्यास आमची टीम फोनवर मदत करते.' },
+    {
+      q: 'Is internet or a smartphone required to operate this controller?',
+      a: 'No, not at all! This controller works over regular cellular voice and SMS networks, so even a basic keypad phone (like a Nokia feature phone) can start or stop your pump from anywhere.',
+    },
+    {
+      q: 'Which SIM card networks are supported?',
+      a: 'Any active Indian telecom SIM card with GSM coverage at your farm location (Airtel, Vi, BSNL, or compatible 2G/GSM SIM plans) works reliably.',
+    },
+    {
+      q: 'Do I receive alerts when 3-phase power arrives or trips?',
+      a: 'Yes! Whenever 3-phase power turns on, fails, or experiences a single-phase fault, the controller immediately alerts your registered phone via call or SMS.',
+    },
+    {
+      q: 'Is Cash on Delivery (COD) available across India?',
+      a: 'Yes! Cash on Delivery is available across India. You pay only when the parcel reaches your doorstep.',
+    },
+    {
+      q: 'How is installation done on my existing starter panel?',
+      a: 'Any local electrician can wire it in 15 minutes using the clear color-coded diagram inside the box, and our Pune engineering support team is available by phone/WhatsApp at +91 9175702325.',
+    },
   ],
 
   policies: [
-    { title: 'ऑल इंडिया डिलिव्हरी (Delivery)', text: 'संपूर्ण महाराष्ट्र आणि भारतात 3 ते 5 दिवसांत सुरक्षित डिलिव्हरी. Cash on Delivery (COD) उपलब्ध.' },
-    { title: '1 वर्ष वॉरंटी (Warranty)', text: 'A2 Microtech तर्फे 1 वर्षाची थेट मॅन्युफॅक्चरर वॉरंटी आणि पुणे सर्व्हिस सेंटरकडून टेक्निकल सपोर्ट.' },
-    { title: 'सपोर्ट हेल्पलाइन (Helpline)', text: 'सोमवार ते शनिवार सकाळी 9 ते संध्याकाळी 7 पर्यंत थेट फोन व WhatsApp सपोर्ट: +91 9175702325' },
+    { title: 'Pan-India Delivery', text: 'Fast 3 to 5 day delivery across Maharashtra and all Indian states with Cash on Delivery (COD).' },
+    { title: '1-Year Manufacturer Warranty', text: 'Full 1-year replacement warranty by A2 Microtech with direct Pune service center support.' },
+    { title: 'Technical Support Helpline', text: 'Monday to Saturday, 9:00 AM to 7:00 PM direct phone & WhatsApp assistance: +91 9175702325' },
   ],
 };
 
 export const TBC = 'To be confirmed';
-
