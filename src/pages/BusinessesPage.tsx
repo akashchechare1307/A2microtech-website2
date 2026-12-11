@@ -30,15 +30,15 @@ export function BusinessesPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Hero */}
-      <section className="relative w-full py-14 sm:py-18 bg-gradient-to-b from-blue-50/80 via-white to-slate-50 text-slate-900 border-b border-slate-200">
+      <section className="relative w-full py-14 sm:py-18 bg-gradient-to-b from-orange-50/80 via-white to-slate-50 dark:from-black dark:via-[#120903] dark:to-slate-950 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
         <div className="container-app relative z-10 max-w-4xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700 mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/70 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300 mb-4">
             <Building className="h-3.5 w-3.5" /> Corporate Architecture
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight tracking-tight">
             Our Business Divisions
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
             A2 Microtech operates as the central corporate entity and engineering hub. Our business divisions are organized to deliver focused, high-standard solutions across commerce, applied engineering, and specialized automation.
           </p>
         </div>

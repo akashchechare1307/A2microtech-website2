@@ -185,13 +185,13 @@ function BrandTrack() {
         <Link
           key={brand.name}
           to={`/products?q=${encodeURIComponent(brand.query)}`}
-          className="group flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 shadow-2xs transition-all duration-300 hover:border-blue-500 hover:shadow-md hover:-translate-y-0.5 shrink-0"
+          className="group flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 shadow-2xs transition-all duration-300 hover:border-orange-500 hover:shadow-md hover:-translate-y-0.5 shrink-0"
         >
           <div className="flex h-9 w-12 items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
             {brand.logo}
           </div>
           <div className="text-left">
-            <p className="text-xs font-extrabold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+            <p className="text-xs font-extrabold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
               {brand.name}
             </p>
             <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">{brand.subtitle}</p>
@@ -214,7 +214,7 @@ export function BrandMarquee({ dark = false }: { dark?: boolean }) {
       <div className="container-app mb-4 flex items-center justify-between gap-4">
         <p
           className={`text-[11px] font-bold uppercase tracking-widest ${
-            dark ? 'text-blue-400' : 'text-slate-500'
+            dark ? 'text-orange-400' : 'text-slate-500'
           }`}
         >
           Global Silicon &amp; Robotics Brands We Stock
@@ -222,7 +222,7 @@ export function BrandMarquee({ dark = false }: { dark?: boolean }) {
         <Link
           to="/products"
           className={`text-[11px] font-bold hover:underline ${
-            dark ? 'text-slate-300 hover:text-white' : 'text-blue-700'
+            dark ? 'text-slate-300 hover:text-white' : 'text-orange-600'
           }`}
         >
           Explore All Brands →

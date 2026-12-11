@@ -41,10 +41,10 @@ export function CorporateHomePage() {
   return (
     <div className="min-h-screen bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors">
       {/* ── 1. HERO HEADER SECTION ── */}
-      <section className="relative bg-gradient-to-b from-blue-50/80 via-white to-slate-50 dark:from-black dark:via-[#020617] dark:to-slate-950 text-slate-900 dark:text-white pt-14 pb-14 sm:pt-20 sm:pb-20 text-center border-b border-slate-200 dark:border-slate-800">
+      <section className="relative bg-gradient-to-b from-orange-50/80 via-white to-slate-50 dark:from-black dark:via-[#120903] dark:to-slate-950 text-slate-900 dark:text-white pt-14 pb-14 sm:pt-20 sm:pb-20 text-center border-b border-slate-200 dark:border-slate-800">
         <div className="container-app relative z-10 max-w-4xl mx-auto space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-950/70 px-4 py-1.5 text-xs font-mono font-semibold text-blue-700 dark:text-blue-300">
-            <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/70 px-4 py-1.5 text-xs font-mono font-semibold text-orange-700 dark:text-orange-300">
+            <span className="h-2 w-2 rounded-full bg-orange-600 dark:bg-orange-400 animate-pulse" />
             <span>{corporateHero.badgeText}</span>
           </div>
 
@@ -62,16 +62,16 @@ export function CorporateHomePage() {
               to="/electronics"
               className="btn-tech-primary py-3.5 px-6 font-black text-xs sm:text-sm flex items-center gap-2"
             >
-              <ShoppingBag className="h-4 w-4 text-blue-100" />
+              <ShoppingBag className="h-4 w-4 text-orange-100" />
               <span>Explore Electronics Store</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 
             <Link
               to={GSM_PATH}
-              className="inline-flex items-center gap-2 rounded-xl border border-blue-200 dark:border-blue-500/40 bg-white dark:bg-slate-900/90 hover:bg-blue-50 dark:hover:bg-slate-800 text-blue-700 dark:text-blue-200 px-5 py-3.5 text-xs sm:text-sm font-bold shadow-xs transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl border border-orange-200 dark:border-orange-500/40 bg-white dark:bg-slate-900/90 hover:bg-orange-50 dark:hover:bg-slate-800 text-orange-700 dark:text-orange-200 px-5 py-3.5 text-xs sm:text-sm font-bold shadow-xs transition-all hover:-translate-y-0.5"
             >
-              <Radio className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Radio className="h-4 w-4 text-orange-600 dark:text-orange-400" />
               <span>GSM Motor Controller</span>
             </Link>
 
@@ -262,10 +262,10 @@ export function CorporateHomePage() {
       </section>
 
       {/* ── 5. CLEAN BOTTOM CTA ── */}
-      <section className="py-12 sm:py-16 bg-gradient-to-br from-blue-50 via-white to-slate-50 dark:from-slate-950 dark:via-[#0a162b] dark:to-slate-950 text-slate-900 dark:text-white text-center">
+      <section className="py-12 sm:py-16 bg-gradient-to-br from-orange-50 via-white to-slate-50 dark:from-slate-950 dark:via-[#1a0d04] dark:to-slate-950 text-slate-900 dark:text-white text-center">
         <div className="container-app max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-500/20 px-3.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/40">
-            <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-orange-500/20 px-3.5 py-1 text-xs font-semibold text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-500/40">
+            <Sparkles className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
             <span>Ready to Build or Automate?</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white font-heading">

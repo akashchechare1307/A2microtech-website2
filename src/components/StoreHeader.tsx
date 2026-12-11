@@ -72,8 +72,8 @@ export function StoreHeader() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `text-xs lg:text-[13px] font-bold tracking-tight transition-colors py-1 ${
       isActive
-        ? 'text-blue-700 border-b-2 border-blue-600'
-        : 'text-slate-700 hover:text-blue-700'
+        ? 'text-orange-600 dark:text-orange-400 border-b-2 border-orange-600 dark:border-orange-400'
+        : 'text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400'
     }`;
 
   return (
@@ -84,15 +84,15 @@ export function StoreHeader() {
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-white font-semibold transition-colors group shrink-0"
+              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-white font-semibold transition-colors group shrink-0"
             >
-              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-600 dark:text-blue-400" />
+              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform text-orange-600 dark:text-orange-400" />
               <span className="sm:hidden">Corporate</span>
               <span className="hidden sm:inline">Return to A2 Microtech Corporate</span>
             </Link>
             <span className="hidden md:inline text-slate-300 dark:text-slate-700">|</span>
             <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0" />
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-orange-600 dark:bg-orange-400 shrink-0" />
               Official E-Commerce Division
             </span>
           </div>
@@ -102,16 +102,16 @@ export function StoreHeader() {
               href={`https://wa.me/${COMPANY.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold"
+              className="hidden sm:inline-flex items-center gap-1 text-orange-700 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-300 font-semibold"
             >
               <MessageCircle className="h-3 w-3" />
               <span>WhatsApp Support</span>
             </a>
             <a
               href={`tel:${COMPANY.phones[0]}`}
-              className="flex items-center gap-1 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-white font-semibold"
+              className="flex items-center gap-1 text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-white font-semibold"
             >
-              <Phone className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+              <Phone className="h-3 w-3 text-orange-600 dark:text-orange-400" />
               <span>{COMPANY.phones[0]}</span>
             </a>
           </div>
@@ -199,12 +199,12 @@ export function StoreHeader() {
             {/* Cart Button */}
             <button
               onClick={openCart}
-              className="relative flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-2.5 sm:px-3.5 text-white transition-colors shadow-sm shrink-0"
+              className="relative flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-xl bg-orange-600 hover:bg-orange-700 px-2.5 sm:px-3.5 text-white transition-colors shadow-sm shrink-0"
               aria-label={`Shopping cart (${cartCount} items)`}
             >
               <ShoppingCart className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline text-xs font-bold">Cart</span>
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-blue-800">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-black text-orange-700">
                 {cartCount}
               </span>
             </button>
@@ -232,9 +232,9 @@ export function StoreHeader() {
               {/* GSM Motor Controller Highlight Link */}
               <NavLink
                 to={GSM_PATH}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/70 px-2.5 py-1 text-xs font-bold text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/70 px-2.5 py-1 text-xs font-bold text-orange-900 dark:text-orange-200 border border-orange-200 dark:border-orange-800 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors"
               >
-                <Radio className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <Radio className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
                 <span>GSM Motor Controller</span>
               </NavLink>
 
@@ -246,9 +246,9 @@ export function StoreHeader() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                  className="flex items-center gap-1 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
                 >
-                  <Cpu className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                  <Cpu className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                   Categories
                   <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                 </button>
@@ -260,7 +260,7 @@ export function StoreHeader() {
                         key={cat}
                         to={`/products?category=${encodeURIComponent(cat)}`}
                         onClick={() => setCatDropdownOpen(false)}
-                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+                        className="rounded-xl p-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-800 hover:text-orange-700 dark:hover:text-orange-300 transition-colors"
                       >
                         {cat}
                       </Link>
@@ -269,7 +269,7 @@ export function StoreHeader() {
                       <Link
                         to="/products"
                         onClick={() => setCatDropdownOpen(false)}
-                        className="text-blue-700 dark:text-blue-400 font-bold hover:underline"
+                        className="text-orange-600 dark:text-orange-400 font-bold hover:underline"
                       >
                         View All Products →
                       </Link>

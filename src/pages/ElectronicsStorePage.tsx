@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BatteryCharging,
   Cable,
-  ChevronDown,
   ChevronRight,
   Cog,
   Cpu,
@@ -16,6 +15,7 @@ import {
   Layers,
   LayoutGrid,
   Lightbulb,
+  Menu,
   MessageCircle,
   Monitor,
   Phone,
@@ -26,6 +26,7 @@ import {
   Truck,
   Wifi,
   Wrench,
+  X,
   Zap,
 } from 'lucide-react';
 import { BrandMarquee } from '@/components/BrandMarquee';
@@ -76,7 +77,7 @@ export function ElectronicsStorePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [bomModalOpen, setBomModalOpen] = useState(false);
-  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(true);
+  const [leftDrawerOpen, setLeftDrawerOpen] = useState(false);
 
   useEffect(() => {
     if (isPaused) return;
@@ -102,6 +103,76 @@ export function ElectronicsStorePage() {
 
   const slide = HERO_SLIDES[activeSlide];
 
+  const renderCategoryLinks = (onSelect?: () => void) => (
+    <nav aria-label="Electronics Store Categories" className="p-2.5 space-y-0.5">
+      {/* Flagship GSM Product Link */}
+      <Link
+        to={GSM_PATH}
+        onClick={onSelect}
+        className="group flex items-center justify-between gap-2 rounded-xl bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800/70 px-3 py-2.5 text-xs font-bold text-orange-800 dark:text-orange-200 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors mb-1.5"
+      >
+        <span className="flex items-center gap-2 min-w-0">
+          <Radio className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
+          <span className="truncate">GSM Motor Controller</span>
+        </span>
+        <span className="rounded-md bg-orange-600 px-1.5 py-0.5 text-[9px] font-black uppercase text-white shrink-0">
+          Flagship
+        </span>
+      </Link>
+
+      {/* All 13 Categories */}
+      {CATEGORIES.map((cat) => {
+        const Icon = CATEGORY_ICONS[cat] || Cpu;
+        const count = categoryCounts[cat];
+
+        return (
+          <Link
+            key={cat}
+            to={`/products?category=${encodeURIComponent(cat)}`}
+            onClick={onSelect}
+            className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-slate-800/90 hover:text-orange-700 dark:hover:text-orange-300 transition-colors"
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Icon className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 group-hover:text-orange-600 dark:group-hover:text-orange-400 shrink-0 transition-colors" />
+              <span className="truncate">{cat}</span>
+            </span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              {typeof count === 'number' && count > 0 && (
+                <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 group-hover:bg-orange-100 dark:group-hover:bg-orange-950 group-hover:text-orange-700 dark:group-hover:text-orange-300">
+                  {count}
+                </span>
+              )}
+              <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 group-hover:text-orange-600 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all" />
+            </span>
+          </Link>
+        );
+      })}
+
+      {/* Sidebar Footer Actions */}
+      <div className="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 px-0.5 pb-0.5">
+        <Link
+          to="/products"
+          onClick={onSelect}
+          className="flex w-full items-center justify-between rounded-xl bg-orange-600 hover:bg-orange-700 px-3 py-2 text-xs font-bold text-white shadow-2xs transition-colors"
+        >
+          <span>Browse All Components</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            onSelect?.();
+            setBomModalOpen(true);
+          }}
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-orange-50 dark:hover:bg-slate-800 hover:border-orange-300 px-3 py-2 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          <FileSpreadsheet className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
+          <span>Upload Parts / BOM List</span>
+        </button>
+      </div>
+    </nav>
+  );
+
   return (
     <div className="bg-slate-50 dark:bg-[#020617] text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {siteConfig.storeBanner.enabled && (
@@ -120,113 +191,47 @@ export function ElectronicsStorePage() {
         </div>
       )}
 
-      {/* ── MAIN STORE WORKSPACE: SIDE MENU CATEGORY PANEL + STORE CANVAS ── */}
-      <div className="container-app py-6 sm:py-8">
-        <div className="flex flex-col lg:flex-row items-start gap-6">
-          {/* ── LEFT SIDE MENU CATEGORY PANEL ── */}
-          <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
-            {/* Panel Header */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-4 py-3.5">
-              <button
-                type="button"
-                onClick={() => setMobileCategoriesOpen((v) => !v)}
-                className="flex items-center gap-2 text-left lg:cursor-default"
-                aria-expanded={mobileCategoriesOpen}
-              >
-                <LayoutGrid className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <div>
-                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
-                    Category Menu
+      {/* ── MAIN STORE WORKSPACE: PERMANENT LEFT SIDEBAR + STORE CANVAS ── */}
+      <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <div className="grid grid-cols-1 sm:grid-cols-[224px_minmax(0,1fr)] md:grid-cols-[252px_minmax(0,1fr)] lg:grid-cols-[276px_minmax(0,1fr)] gap-5 lg:gap-6 items-start">
+          {/* ── PERMANENT LEFT SIDE MENU CATEGORY PANEL (sm+ / Laptop / Desktop) ── */}
+          <aside className="hidden sm:block sm:sticky sm:top-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-orange-50/70 dark:bg-slate-950/80 px-4 py-3.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-600 text-white shrink-0 shadow-2xs">
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white truncate">
+                    Categories
                   </h2>
-                  <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                    {CATEGORIES.length} Departments · {totalCatalogCount || '200+'} Items
+                  <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                    {CATEGORIES.length} Groups · {totalCatalogCount || '200+'} Items
                   </p>
                 </div>
-                <ChevronDown
-                  className={`h-4 w-4 text-slate-400 lg:hidden transition-transform ${
-                    mobileCategoriesOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              <ThemeToggleButton className="lg:hidden" />
+              </div>
             </div>
 
-            {/* Category List */}
-            <nav
-              aria-label="Electronics Store Categories"
-              className={`${
-                mobileCategoriesOpen ? 'block' : 'hidden'
-              } lg:block p-2 space-y-0.5 max-h-[70vh] overflow-y-auto custom-scrollbar`}
-            >
-              {/* Flagship GSM Product Link */}
-              <Link
-                to={GSM_PATH}
-                className="group flex items-center justify-between gap-2 rounded-xl bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 px-3 py-2.5 text-xs font-bold text-blue-800 dark:text-blue-200 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors mb-1.5"
-              >
-                <span className="flex items-center gap-2.5 min-w-0">
-                  <Radio className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                  <span className="truncate">GSM Motor Controller</span>
-                </span>
-                <span className="rounded-md bg-blue-600 px-1.5 py-0.5 text-[9px] font-black uppercase text-white shrink-0">
-                  Flagship
-                </span>
-              </Link>
-
-              {/* All 13 Categories */}
-              {CATEGORIES.map((cat) => {
-                const Icon = CATEGORY_ICONS[cat] || Cpu;
-                const count = categoryCounts[cat];
-
-                return (
-                  <Link
-                    key={cat}
-                    to={`/products?category=${encodeURIComponent(cat)}`}
-                    className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800/90 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 shrink-0 transition-colors" />
-                      <span className="truncate">{cat}</span>
-                    </span>
-                    <span className="flex items-center gap-1.5 shrink-0">
-                      {typeof count === 'number' && count > 0 && (
-                        <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 group-hover:bg-blue-100 dark:group-hover:bg-blue-950 group-hover:text-blue-700 dark:group-hover:text-blue-300">
-                          {count}
-                        </span>
-                      )}
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />
-                    </span>
-                  </Link>
-                );
-              })}
-
-              {/* Sidebar Footer Links */}
-              <div className="pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 px-1 pb-1">
-                <Link
-                  to="/products"
-                  className="flex w-full items-center justify-between rounded-xl bg-blue-600 hover:bg-blue-700 px-3 py-2 text-xs font-bold text-white shadow-2xs transition-colors"
-                >
-                  <span>Browse All Components</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setBomModalOpen(true)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition-colors"
-                >
-                  <FileSpreadsheet className="h-3.5 w-3.5 text-amber-500" />
-                  <span>Upload Parts / BOM List</span>
-                </button>
-              </div>
-            </nav>
+            <div className="max-h-[calc(100vh-11rem)] overflow-y-auto custom-scrollbar">
+              {renderCategoryLinks()}
+            </div>
           </aside>
 
-          {/* ── RIGHT STORE SHOWCASE AREA (NO INLINE COMPONENT CARDS) ── */}
-          <div className="flex-1 min-w-0 w-full space-y-6">
-            {/* Compact Store Toolbar with Dark/Light Theme Switcher */}
+          {/* ── RIGHT MAIN CANVAS (NO INLINE COMPONENT CARDS) ── */}
+          <div className="min-w-0 w-full space-y-5 sm:space-y-6">
+            {/* Compact Store Toolbar with Left Drawer Trigger (mobile) & Dark/Light Theme Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 shadow-2xs">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+                <button
+                  type="button"
+                  onClick={() => setLeftDrawerOpen(true)}
+                  className="sm:hidden inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 px-3 py-1.5 text-xs font-bold text-white shadow-2xs shrink-0"
+                  aria-label="Open category sidebar"
+                >
+                  <Menu className="h-4 w-4" />
+                  <span>Categories</span>
+                </button>
+                <span className="hidden sm:inline-flex h-2.5 w-2.5 rounded-full bg-orange-500 shrink-0 animate-pulse" />
                 <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                   A2 Microtech Electronics · Official Component Store
                 </p>
@@ -236,9 +241,9 @@ export function ElectronicsStorePage() {
                 <ThemeToggleButton showLabel />
                 <Link
                   to="/products"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition-colors"
                 >
-                  <span>Open Full Catalog</span>
+                  <span>Full Catalog</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -246,15 +251,15 @@ export function ElectronicsStorePage() {
 
             {/* 1. Store Hero Carousel */}
             <section
-              className="relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-blue-50/90 via-white to-slate-50 dark:from-[#071122] dark:via-slate-900 dark:to-[#040915] text-slate-900 dark:text-white overflow-hidden shadow-xs"
+              className="relative rounded-3xl border border-orange-200/70 dark:border-slate-800 bg-gradient-to-br from-orange-50/90 via-white to-amber-50/40 dark:from-[#170c04] dark:via-slate-900 dark:to-[#040915] text-slate-900 dark:text-white overflow-hidden shadow-xs"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
               <div className="p-6 sm:p-8 lg:p-9">
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-center">
                   <div className="xl:col-span-7" key={activeSlide}>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-950/70 px-3 py-1 text-[11px] font-mono font-bold text-blue-700 dark:text-blue-300 mb-3">
-                      <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/70 px-3 py-1 text-[11px] font-mono font-bold text-orange-700 dark:text-orange-300 mb-3">
+                      <Sparkles className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                       <span>{slide.badge}</span>
                     </div>
 
@@ -277,15 +282,15 @@ export function ElectronicsStorePage() {
 
                       <Link
                         to="/products"
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
+                        className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
                       >
                         <span>Explore All Categories</span>
                       </Link>
                     </div>
 
-                    <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs">
+                    <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-orange-200/60 dark:border-slate-800 text-xs">
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
-                        <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                        <ShieldCheck className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
                         <span>200+ Tested Parts</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
@@ -293,11 +298,11 @@ export function ElectronicsStorePage() {
                         <span>Cash on Delivery</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
-                        <Truck className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                        <Truck className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
                         <span>Pan-India Dispatch</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
-                        <Phone className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                        <Phone className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
                         <span>{COMPANY.phones[0]}</span>
                       </div>
                     </div>
@@ -323,7 +328,7 @@ export function ElectronicsStorePage() {
                               aria-label={`Slide ${idx + 1}`}
                               className={`h-2 rounded-full transition-all duration-300 ${
                                 activeSlide === idx
-                                  ? 'w-6 bg-blue-600 dark:bg-blue-400'
+                                  ? 'w-6 bg-orange-600 dark:bg-orange-400'
                                   : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-500'
                               }`}
                             />
@@ -362,9 +367,9 @@ export function ElectronicsStorePage() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-br from-blue-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/40 text-slate-900 dark:text-white p-6 shadow-xs flex flex-col justify-between">
+              <div className="rounded-3xl border border-orange-200 dark:border-orange-900/60 bg-gradient-to-br from-orange-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-orange-950/30 text-slate-900 dark:text-white p-6 shadow-xs flex flex-col justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-700/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-700/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300">
                     <GraduationCap className="h-3.5 w-3.5" /> Engineering &amp; College Projects
                   </span>
                   <h2 className="mt-2.5 text-lg font-black text-slate-900 dark:text-white">
@@ -385,7 +390,7 @@ export function ElectronicsStorePage() {
                   </button>
                   <Link
                     to="/request/project/idea"
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-slate-700 px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
                   >
                     Project Inquiry
                   </Link>
@@ -393,7 +398,7 @@ export function ElectronicsStorePage() {
                     href={`https://wa.me/${COMPANY.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 dark:text-blue-400 hover:underline ml-auto"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-orange-700 dark:text-orange-400 hover:underline ml-auto"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>WhatsApp</span>
@@ -404,6 +409,39 @@ export function ElectronicsStorePage() {
           </div>
         </div>
       </div>
+
+      {/* ── MOBILE LEFT SLIDE-IN CATEGORY DRAWER (< sm screens) ── */}
+      {leftDrawerOpen && (
+        <div className="fixed inset-0 z-50 sm:hidden">
+          <div
+            className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
+            onClick={() => setLeftDrawerOpen(false)}
+          />
+          <aside className="absolute left-0 top-0 h-full w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-orange-50/70 dark:bg-slate-950/80 px-4 py-3.5">
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-600 text-white">
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                </div>
+                <span className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                  Categories
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLeftDrawerOpen(false)}
+                aria-label="Close categories"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-white dark:hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar">
+              {renderCategoryLinks(() => setLeftDrawerOpen(false))}
+            </div>
+          </aside>
+        </div>
+      )}
 
       <BomModal isOpen={bomModalOpen} onClose={() => setBomModalOpen(false)} />
     </div>

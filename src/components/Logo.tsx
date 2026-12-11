@@ -53,7 +53,7 @@ export function Logo({
             A<sup className="text-[11px] font-bold -top-1 ml-0.5">2</sup> <span className="font-extrabold tracking-tight">MICROTECH</span>
           </span>
           {mode === 'electronics' && (
-            <span className="hidden sm:inline-block rounded-md bg-blue-50 dark:bg-blue-950/80 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 ml-1 border border-blue-200 dark:border-blue-700/50">
+            <span className="hidden sm:inline-block rounded-md bg-orange-50 dark:bg-orange-950/80 px-1.5 py-0.5 text-[10px] font-bold text-orange-700 dark:text-orange-300 ml-1 border border-orange-200 dark:border-orange-700/50">
               Electronics
             </span>
           )}
@@ -62,7 +62,7 @@ export function Logo({
         {showSubtitle && (
           <div className="flex items-center gap-1.5 mt-0.5">
             {mode === 'electronics' ? (
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-blue-600 dark:text-blue-400">
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-orange-600 dark:text-orange-400">
                 An A2 Microtech business
               </span>
             ) : (

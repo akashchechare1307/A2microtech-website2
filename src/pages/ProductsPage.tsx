@@ -116,10 +116,10 @@ export function ProductsPage() {
   return (
     <div className="animate-fade-in bg-slate-50 dark:bg-[#020617] min-h-screen text-slate-900 dark:text-slate-100 transition-colors">
       {/* Top Banner */}
-      <div className="bg-blue-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-b border-blue-200 dark:border-slate-800 text-xs py-2">
+      <div className="bg-orange-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-b border-orange-200 dark:border-slate-800 text-xs py-2">
         <div className="container-app flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-[11px] font-medium">
-            <span className="flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-bold">
+            <span className="flex items-center gap-1.5 text-orange-700 dark:text-orange-400 font-bold">
               <ShieldCheck className="h-3.5 w-3.5" /> 200+ Verified Genuine Electronics
             </span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
@@ -128,13 +128,13 @@ export function ProductsPage() {
             </span>
             <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
             <span className="hidden md:flex items-center gap-1.5 text-slate-900 dark:text-white font-bold">
-              <CreditCard className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> Cash on Delivery &amp; UPI
+              <CreditCard className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" /> Cash on Delivery &amp; UPI
             </span>
           </div>
 
           <button
             onClick={() => setBomModalOpen(true)}
-            className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 flex items-center gap-1.5 uppercase ml-auto"
+            className="text-[11px] font-bold text-orange-700 dark:text-orange-400 hover:text-orange-900 dark:hover:text-orange-300 flex items-center gap-1.5 uppercase ml-auto"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" /> Bulk Order / Project Parts BOM →
           </button>
@@ -144,11 +144,11 @@ export function ProductsPage() {
       {/* Breadcrumb */}
       <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div className="container-app flex items-center gap-1.5 py-3 text-xs text-slate-500 dark:text-slate-400">
-          <Link to="/" className="hover:text-blue-700 dark:hover:text-blue-400">
+          <Link to="/" className="hover:text-orange-600 dark:hover:text-orange-400">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
-          <Link to="/products" className="hover:text-blue-700 dark:hover:text-blue-400">
+          <Link to="/products" className="hover:text-orange-600 dark:hover:text-orange-400">
             Products
           </Link>
           {category && (
@@ -167,7 +167,7 @@ export function ProductsPage() {
             onClick={() => setCategory('')}
             className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
               !category
-                ? 'bg-blue-600 text-white shadow-sm'
+                ? 'bg-orange-600 text-white shadow-sm'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -179,7 +179,7 @@ export function ProductsPage() {
               onClick={() => setCategory(cat)}
               className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                 category === cat
-                  ? 'bg-blue-600 text-white shadow-sm'
+                  ? 'bg-orange-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -240,9 +240,8 @@ export function ProductsPage() {
               />
             )}
             <div
-              className={`relative w-64 max-w-[80vw] flex-shrink-0 overflow-y-auto bg-white dark:bg-slate-900 p-5 lg:sticky lg:top-24 lg:rounded-2xl lg:border lg:border-slate-200 dark:lg:border-slate-800 shadow-sm ${
-                showFilters ? 'absolute right-0 top-0 h-full' : ''
-              }`}
+              className={`relative w-64 max-w-[80vw] flex-shrink-0 overflow-y-auto bg-white dark:bg-slate-900 p-5 lg:sticky lg:top-24 lg:rounded-2xl lg:border lg:border-slate-200 dark:lg:border-slate-800 shadow-sm ${showFilters ? 'absolute right-0 top-0 h-full' : ''
+                }`}
             >
               <div className="mb-4 flex items-center justify-between lg:hidden">
                 <h3 className="text-sm font-bold uppercase text-slate-900 dark:text-white">Filters</h3>
@@ -265,7 +264,7 @@ export function ProductsPage() {
                       onClick={() => setCategory('')}
                       className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
                         !category
-                          ? 'bg-blue-50 dark:bg-blue-950 font-bold text-blue-700 dark:text-blue-300'
+                          ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
                           : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -278,7 +277,7 @@ export function ProductsPage() {
                         onClick={() => setCategory(cat)}
                         className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
                           category === cat
-                            ? 'bg-blue-50 dark:bg-blue-950 font-bold text-blue-700 dark:text-blue-300'
+                            ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
                             : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
@@ -361,8 +360,8 @@ export function ProductsPage() {
               )}
 
               {/* Bulk inquiry banner in sidebar */}
-              <div className="mt-8 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/80 dark:bg-slate-800/80 p-4 text-slate-900 dark:text-slate-100 text-center">
-                <FileSpreadsheet className="h-6 w-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+              <div className="mt-8 rounded-xl border border-orange-200 dark:border-orange-900/60 bg-orange-50/80 dark:bg-slate-800/80 p-4 text-slate-900 dark:text-slate-100 text-center">
+                <FileSpreadsheet className="h-6 w-6 text-orange-600 dark:text-orange-400 mx-auto mb-2" />
                 <p className="text-xs font-bold uppercase text-slate-900 dark:text-white">Bulk Project Inquiry</p>
                 <p className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">
                   Need a list of components for your project or college?
@@ -370,7 +369,7 @@ export function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setBomModalOpen(true)}
-                  className="mt-3 w-full rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] py-2 uppercase transition-colors shadow-xs"
+                  className="mt-3 w-full rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-[10px] py-2 uppercase transition-colors shadow-xs"
                 >
                   Send List
                 </button>

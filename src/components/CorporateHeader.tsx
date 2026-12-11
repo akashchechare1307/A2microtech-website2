@@ -49,8 +49,8 @@ export function CorporateHeader() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative whitespace-nowrap text-xs xl:text-[13px] font-semibold tracking-normal transition-colors py-1.5 ${
       isActive
-        ? 'text-blue-700 font-bold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-blue-600 after:rounded-full'
-        : 'text-slate-600 hover:text-slate-950'
+        ? 'text-orange-600 dark:text-orange-400 font-bold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-orange-600 dark:after:bg-orange-400 after:rounded-full'
+        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
     }`;
 
   return (
@@ -61,33 +61,33 @@ export function CorporateHeader() {
           <div className="container-app flex items-center justify-between gap-4 whitespace-nowrap">
             <div className="flex items-center gap-3 min-w-0">
               <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 shrink-0">
-                <span className="inline-block h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
+                <span className="inline-block h-2 w-2 rounded-full bg-orange-600 dark:bg-orange-400 animate-pulse" />
                 <strong className="text-slate-900 dark:text-white font-semibold">A2 Microtech</strong> · Pune, India
               </span>
               <span className="hidden xl:inline text-slate-300 dark:text-slate-700">|</span>
               <span className="hidden xl:inline text-slate-500 dark:text-slate-400 truncate">
-                Commercial Division: <span className="text-blue-700 dark:text-blue-400 font-semibold">A2 Microtech Electronics</span>
+                Commercial Division: <span className="text-orange-600 dark:text-orange-400 font-semibold">A2 Microtech Electronics</span>
               </span>
             </div>
 
             <div className="flex items-center gap-4 text-xs shrink-0">
               <a
                 href={`tel:${CORPORATE.contact.phones[0].replace(/\s/g, '')}`}
-                className="flex items-center gap-1.5 text-slate-700 hover:text-blue-700 transition-colors font-medium"
+                className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors font-medium"
               >
-                <Phone className="h-3 w-3 text-blue-600" />
+                <Phone className="h-3 w-3 text-orange-600 dark:text-orange-400" />
                 <span>{CORPORATE.contact.phones[0]}</span>
               </a>
               <a
                 href={`mailto:${CORPORATE.contact.primaryEmail}`}
-                className="hidden xl:flex items-center gap-1.5 text-slate-600 hover:text-blue-700 transition-colors"
+                className="hidden xl:flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
               >
-                <Mail className="h-3 w-3 text-blue-600" />
+                <Mail className="h-3 w-3 text-orange-600 dark:text-orange-400" />
                 <span>{CORPORATE.contact.primaryEmail}</span>
               </a>
               <Link
                 to="/electronics"
-                className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center gap-1 rounded-md bg-orange-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-orange-700 transition-colors"
               >
                 <span>Electronics Store</span>
                 <ArrowRight className="h-2.5 w-2.5" />
@@ -153,7 +153,7 @@ export function CorporateHeader() {
             {/* Prominent Store CTA */}
             <Link
               to="/electronics"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-3 xl:px-4 py-2 text-xs font-bold whitespace-nowrap shadow-sm transition-all shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white px-3 xl:px-4 py-2 text-xs font-bold whitespace-nowrap shadow-sm transition-all shrink-0"
               aria-label="Explore A2 Microtech Electronics Store"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-white shrink-0" />

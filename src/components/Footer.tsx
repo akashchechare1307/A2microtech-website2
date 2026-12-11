@@ -25,7 +25,7 @@ export function Footer() {
       <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="container-app grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-800">
               <Cpu className="h-5 w-5" />
             </div>
             <div>
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-800">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
@@ -49,7 +49,7 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-800">
               <Truck className="h-5 w-5" />
             </div>
             <div>
@@ -98,14 +98,14 @@ export function Footer() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
               to="/electronics"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-700 transition-colors shadow-2xs"
             >
               <span>Visit Electronics Store</span>
               <ArrowRight className="h-3 w-3" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-600 hover:text-blue-700 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-orange-600 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
             >
               <span>Corporate Inquiries</span>
             </Link>
@@ -114,42 +114,42 @@ export function Footer() {
 
         {/* Corporate Navigation */}
         <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-900">
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
             Corporate
           </h3>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link to="/" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 Corporate Home
               </Link>
             </li>
             <li>
-              <Link to="/about" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/about" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 About A2 Microtech
               </Link>
             </li>
             <li>
-              <Link to="/businesses" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/businesses" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 Our Businesses
               </Link>
             </li>
             <li>
-              <Link to="/solutions" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/solutions" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 Products &amp; Solutions
               </Link>
             </li>
             <li>
-              <Link to="/portfolio" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/portfolio" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 Projects &amp; Portfolio
               </Link>
             </li>
             <li>
-              <Link to="/news" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/news" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 News &amp; Updates
               </Link>
             </li>
             <li>
-              <Link to="/contact" className="text-slate-600 transition-colors hover:text-blue-700">
+              <Link to="/contact" className="text-slate-600 dark:text-slate-400 transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                 Corporate Contact
               </Link>
             </li>
@@ -159,39 +159,39 @@ export function Footer() {
         {/* E-Commerce Division Links */}
         <div>
           <div className="flex items-center gap-1.5 mb-4">
-            <span className="inline-block h-2 w-2 rounded-full bg-blue-600" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <span className="inline-block h-2 w-2 rounded-full bg-orange-600" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
               Electronics Store
             </h3>
           </div>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link to="/electronics" className="text-blue-700 font-bold hover:underline">
+              <Link to="/electronics" className="text-orange-600 dark:text-orange-400 font-bold hover:underline">
                 Electronics Division Home →
               </Link>
             </li>
             <li>
-              <Link to="/products" className="text-slate-600 hover:text-blue-700">
+              <Link to="/products" className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                 All Products (200+ Components)
               </Link>
             </li>
             <li>
-              <Link to={GSM_PATH} className="text-slate-600 hover:text-blue-700">
+              <Link to={GSM_PATH} className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                 GSM Motor Controller
               </Link>
             </li>
             <li>
-              <Link to="/request/project/idea" className="text-slate-600 hover:text-blue-700">
+              <Link to="/request/project/idea" className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                 Submit Project Requirement
               </Link>
             </li>
             <li>
-              <Link to="/myorders" className="text-slate-600 hover:text-blue-700">
+              <Link to="/myorders" className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                 Track Order / Order History
               </Link>
             </li>
             <li>
-              <Link to="/wishlist" className="text-slate-600 hover:text-blue-700">
+              <Link to="/wishlist" className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
                 Saved Wishlist
               </Link>
             </li>
@@ -200,9 +200,9 @@ export function Footer() {
                 href={`https://wa.me/${CORPORATE.contact.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-slate-600 hover:text-blue-700 flex items-center gap-1"
+                className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 flex items-center gap-1"
               >
-                <MessageCircle className="h-3 w-3 text-blue-600" />
+                <MessageCircle className="h-3 w-3 text-orange-600 dark:text-orange-400" />
                 <span>WhatsApp Store Support</span>
               </a>
             </li>
