@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BatteryCharging,
   Cable,
+  ChevronLeft,
   ChevronRight,
   Cog,
   Cpu,
@@ -309,12 +310,34 @@ export function ElectronicsStorePage() {
                   </div>
 
                   <div className="xl:col-span-5" key={`img-${activeSlide}`}>
-                    <div className="mx-auto max-w-md xl:max-w-none rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-2.5 shadow-lg">
-                      <img
-                        src={slide.bgImage}
-                        alt={slide.title}
-                        className="aspect-[16/10] w-full object-cover rounded-xl bg-slate-100 dark:bg-slate-950"
-                      />
+                    <div className="relative mx-auto max-w-md xl:max-w-none rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-2.5 shadow-lg">
+                      <div className="relative">
+                        <img
+                          src={slide.bgImage}
+                          alt={slide.title}
+                          className="aspect-[16/10] w-full object-cover rounded-xl bg-slate-100 dark:bg-slate-950"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveSlide(
+                              (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+                            )
+                          }
+                          aria-label="Previous slide"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md hover:bg-orange-600 hover:text-white transition-colors"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                          aria-label="Next slide"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md hover:bg-orange-600 hover:text-white transition-colors"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
                       <div className="mt-2.5 flex items-center justify-between px-1 text-[11px]">
                         <span className="font-bold text-slate-700 dark:text-slate-200">
                           A2 Microtech Electronics · Pune
