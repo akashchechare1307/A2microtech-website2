@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Image Container with subtle zoom */}
-      <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white dark:from-slate-800/40 dark:to-slate-900 p-5 flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
+      <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white dark:from-slate-800/40 dark:to-slate-900 p-3 sm:p-5 flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
         <Link to={productPath(product)} className="w-full h-full flex items-center justify-center">
           <img
             src={product.image || '/categories/ics.jpg'}
@@ -83,14 +83,14 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         {/* Category & Brand info */}
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200/70">
+        <div className="flex items-center justify-between gap-1.5 mb-1">
+          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/60 px-1.5 sm:px-2 py-0.5 rounded border border-orange-200/70 dark:border-orange-800/60 truncate max-w-full">
             {product.category}
           </span>
           {product.brand && (
-            <span className="text-[10px] font-mono text-slate-400 truncate max-w-[120px]">
+            <span className="hidden sm:inline text-[10px] font-mono text-slate-400 truncate max-w-[100px]">
               {product.brand}
             </span>
           )}
@@ -103,24 +103,24 @@ export function ProductCard({ product }: { product: Product }) {
           </h3>
         </Link>
 
-        <p className="mt-1 line-clamp-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
+        <p className="mt-1 hidden sm:line-clamp-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
           {product.description}
         </p>
 
         {/* Price */}
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-baseline justify-between">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-base sm:text-lg font-black text-slate-950 dark:text-white font-mono">
+        <div className="mt-auto pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-slate-800 flex items-baseline justify-between gap-1">
+          <div className="flex items-baseline gap-1 flex-wrap">
+            <span className="text-sm sm:text-lg font-black text-slate-950 dark:text-white font-mono">
               {formatINR(Number(product.price))}
             </span>
             {product.old_price && (
-              <span className="text-xs text-slate-400 line-through font-mono">
+              <span className="text-[10px] sm:text-xs text-slate-400 line-through font-mono">
                 {formatINR(Number(product.old_price))}
               </span>
             )}
           </div>
 
-          <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70">
+          <span className="hidden sm:inline-block text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/70 dark:border-emerald-800/60">
             {inStock ? 'Ready to Ship' : 'Unavailable'}
           </span>
         </div>
@@ -129,11 +129,11 @@ export function ProductCard({ product }: { product: Product }) {
         <button
           onClick={handleAdd}
           disabled={!inStock}
-          className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all duration-200 ${
+          className={`mt-2.5 sm:mt-3 flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all duration-200 ${
             justAdded
               ? 'bg-emerald-600 text-white'
-              : 'bg-slate-900 hover:bg-orange-600 active:scale-[0.98]'
-          } disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400`}
+              : 'bg-slate-900 dark:bg-orange-600 hover:bg-orange-600 dark:hover:bg-orange-500 active:scale-[0.98]'
+          } disabled:cursor-not-allowed disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400`}
         >
           {justAdded ? (
             <>

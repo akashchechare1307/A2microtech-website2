@@ -165,11 +165,10 @@ export function ProductsPage() {
         <div className="container-app flex items-center gap-2">
           <button
             onClick={() => setCategory('')}
-            className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-              !category
-                ? 'bg-orange-600 text-white shadow-sm'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-            }`}
+            className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${!category
+              ? 'bg-orange-600 text-white shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }`}
           >
             All Products ({products.length})
           </button>
@@ -177,11 +176,10 @@ export function ProductsPage() {
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
-                category === cat
-                  ? 'bg-orange-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-              }`}
+              className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${category === cat
+                ? 'bg-orange-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
             >
               {cat}
             </button>
@@ -204,11 +202,11 @@ export function ProductsPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setShowFilters((v) => !v)}
               aria-expanded={showFilters}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 hover:border-amber-500 lg:hidden"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 hover:border-orange-500 lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filters
@@ -217,7 +215,7 @@ export function ProductsPage() {
               aria-label="Sort products"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
-              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 focus:border-blue-500 focus:outline-none"
+              className="col-span-1 w-full sm:w-auto rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold uppercase text-slate-700 dark:text-slate-200 focus:border-orange-500 focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -262,11 +260,10 @@ export function ProductsPage() {
                   <li>
                     <button
                       onClick={() => setCategory('')}
-                      className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
-                        !category
-                          ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
-                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
+                      className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${!category
+                        ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }`}
                     >
                       All Products
                     </button>
@@ -275,11 +272,10 @@ export function ProductsPage() {
                     <li key={cat}>
                       <button
                         onClick={() => setCategory(cat)}
-                        className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${
-                          category === cat
-                            ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                        }`}
+                        className={`w-full rounded-lg px-2.5 py-1.5 text-left transition-colors ${category === cat
+                          ? 'bg-orange-50 dark:bg-orange-950 font-bold text-orange-700 dark:text-orange-300'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
                       >
                         {cat}
                       </button>
@@ -387,24 +383,24 @@ export function ProductsPage() {
                 Could not load products. Please check your connection and refresh.
               </p>
             ) : loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
                 {Array.from({ length: 8 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-80 animate-pulse rounded-2xl bg-slate-200"
+                    className="h-64 sm:h-80 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800"
                   />
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white py-20 text-center">
-                <Search className="h-12 w-12 text-slate-300" />
-                <h3 className="mt-4 text-lg font-bold uppercase text-slate-900">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-16 px-4 text-center">
+                <Search className="h-12 w-12 text-slate-300 dark:text-slate-600" />
+                <h3 className="mt-4 text-lg font-bold uppercase text-slate-900 dark:text-white">
                   No products found
                 </h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Try adjusting your filters or search query
                 </p>
-                <div className="mt-5 flex gap-3">
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <button onClick={clearFilters} className="btn-density-dark !py-2.5 !text-xs">
                     Clear Filters
                   </button>
@@ -417,7 +413,7 @@ export function ProductsPage() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
                 {filtered.map((p, index) => (
                   <div
                     key={p.id}

@@ -105,7 +105,7 @@ export function CorporateHeader() {
             : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'
         }`}
       >
-        <div className="container-app flex h-16 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
+        <div className="container-app flex h-14 sm:h-[4.25rem] items-center justify-between gap-2 sm:gap-3">
           {/* Corporate Brand Logo */}
           <Logo variant={theme} mode="corporate" to="/" />
 
@@ -135,17 +135,17 @@ export function CorporateHeader() {
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Quick Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-500 px-2.5 text-xs text-slate-600 transition-colors shrink-0"
+              className="flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 hover:border-orange-500 sm:px-2.5 text-xs text-slate-600 dark:text-slate-300 transition-colors shrink-0"
               title="Search components (Ctrl+K)"
               aria-label="Search components and products"
             >
-              <Search className="h-3.5 w-3.5 text-slate-500" />
-              <span className="hidden 2xl:inline text-slate-600">Search parts...</span>
-              <kbd className="hidden xl:inline-flex items-center rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-600">
+              <Search className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+              <span className="hidden 2xl:inline text-slate-600 dark:text-slate-300">Search parts...</span>
+              <kbd className="hidden xl:inline-flex items-center rounded bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-600 dark:text-slate-400">
                 ⌘K
               </kbd>
             </button>
@@ -162,7 +162,7 @@ export function CorporateHeader() {
             </Link>
 
             {/* Dark / Light Theme Switch */}
-            <ThemeToggleButton className="h-9" />
+            <ThemeToggleButton className="h-8 sm:h-9 !px-2 sm:!px-2.5" />
 
             {/* Customer / Admin Account Menu */}
             <AccountMenuButton variant={theme} />
@@ -170,11 +170,11 @@ export function CorporateHeader() {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden shrink-0"
+              className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 lg:hidden shrink-0"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4 text-slate-700" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
@@ -212,26 +212,26 @@ export function CorporateHeader() {
                 setMobileOpen(false);
                 setSearchOpen(true);
               }}
-              className="mb-4 flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 hover:bg-slate-100"
+              className="mb-4 flex w-full items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              <Search className="h-4 w-4 text-slate-500" />
+              <Search className="h-4 w-4 text-slate-500 dark:text-slate-400" />
               <span>Search 200+ components...</span>
             </button>
 
             {/* Division Banner in Drawer */}
-            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 mb-4">
+            <div className="rounded-xl border border-orange-200 dark:border-orange-800 bg-orange-50/70 dark:bg-orange-950/60 p-3.5 mb-4">
               <div className="flex items-center gap-2 mb-1">
-                <span className="inline-block h-2 w-2 rounded-full bg-blue-600" />
-                <span className="text-[11px] font-bold text-blue-800 uppercase tracking-wider">
+                <span className="inline-block h-2 w-2 rounded-full bg-orange-600" />
+                <span className="text-[11px] font-bold text-orange-800 dark:text-orange-300 uppercase tracking-wider">
                   Commercial Division
                 </span>
               </div>
-              <p className="text-xs font-bold text-slate-900">A2 Microtech Electronics</p>
-              <p className="text-[11px] text-slate-600 mt-0.5">200+ components, GSM controllers &amp; Cash on Delivery across India.</p>
+              <p className="text-xs font-bold text-slate-900 dark:text-white">A2 Microtech Electronics</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">200+ components, GSM controllers &amp; Cash on Delivery across India.</p>
               <Link
                 to="/electronics"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 shadow-xs transition-colors"
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2 shadow-xs transition-colors"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span>Visit Electronics Store</span>
@@ -257,8 +257,8 @@ export function CorporateHeader() {
                   className={({ isActive }) =>
                     `rounded-xl px-3.5 py-2.5 transition-colors ${
                       isActive
-                        ? 'bg-blue-50 text-blue-700 border border-blue-200 font-bold'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 font-bold'
+                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-slate-900 dark:hover:text-white'
                     }`
                   }
                 >
@@ -268,12 +268,12 @@ export function CorporateHeader() {
             </nav>
 
             {/* Mobile Account / Admin Controls */}
-            <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
+            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
               {user ? (
                 <>
                   <div className="px-2 py-1 text-xs">
-                    <p className="font-bold text-slate-900 truncate">{profile?.full_name || user.email}</p>
-                    <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
+                    <p className="font-bold text-slate-900 dark:text-white truncate">{profile?.full_name || user.email}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
                   </div>
                   {isAdmin && (
                     <Link
@@ -287,7 +287,7 @@ export function CorporateHeader() {
                   <Link
                     to="/account"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="block rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
                   >
                     My Account &amp; Orders
                   </Link>
@@ -297,7 +297,7 @@ export function CorporateHeader() {
                       setMobileOpen(false);
                       await signOut();
                     }}
-                    className="block w-full text-left rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50"
+                    className="block w-full text-left rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                   >
                     Sign Out
                   </button>
@@ -306,7 +306,7 @@ export function CorporateHeader() {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center rounded-xl bg-blue-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
+                  className="flex items-center justify-center rounded-xl bg-orange-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-orange-700"
                 >
                   Sign In / Create Account
                 </Link>
@@ -314,16 +314,16 @@ export function CorporateHeader() {
             </div>
 
             {/* Footer in Drawer */}
-            <div className="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-600">
-              <p className="font-bold text-slate-900">Corporate Technical Center</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+            <div className="mt-auto border-t border-slate-100 dark:border-slate-800 pt-4 text-xs text-slate-600 dark:text-slate-300">
+              <p className="font-bold text-slate-900 dark:text-white">Corporate Technical Center</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 Talwade, Pimpri-Chinchwad, Pune - 411062, Maharashtra
               </p>
               <a
                 href={`tel:${CORPORATE.contact.phones[0].replace(/\s/g, '')}`}
-                className="mt-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 font-bold text-slate-900 hover:bg-slate-100"
+                className="mt-3 flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-2.5 font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <Phone className="h-4 w-4 text-blue-600" />
+                <Phone className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                 <span>{CORPORATE.contact.phones[0]}</span>
               </a>
             </div>

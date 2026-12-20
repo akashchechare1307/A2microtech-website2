@@ -96,24 +96,24 @@ export function CorporateHomePage() {
         </div>
 
         {/* Clean Centered Editorial Content */}
-        <div className="container-app relative z-10 py-20 sm:py-28 lg:py-32 max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/35 bg-slate-950/60 backdrop-blur-md px-4 py-1.5 text-[11px] font-mono font-semibold text-orange-300">
-            <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
-            <span>{corporateHero.badgeText}</span>
+        <div className="container-app relative z-10 py-14 sm:py-24 lg:py-32 max-w-4xl mx-auto text-center space-y-5 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/35 bg-slate-950/60 backdrop-blur-md px-3.5 py-1 text-[10px] sm:text-[11px] font-mono font-semibold text-orange-300 max-w-full">
+            <span className="h-2 w-2 rounded-full bg-orange-500 animate-pulse shrink-0" />
+            <span className="truncate">{corporateHero.badgeText}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-white font-heading leading-[1.08] drop-shadow-sm">
+          <h1 className="text-[1.7rem] sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-white font-heading leading-[1.12] drop-shadow-sm">
             {corporateHero.headline}
           </h1>
 
-          <p className="text-sm sm:text-lg text-slate-200/95 leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="text-xs sm:text-lg text-slate-200/95 leading-relaxed max-w-2xl mx-auto font-normal px-1">
             {corporateHero.subheadline}
           </p>
 
-          <div className="pt-2 flex flex-wrap justify-center items-center gap-3.5">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap justify-center items-stretch sm:items-center gap-3 px-2 sm:px-0">
             <Link
               to="/electronics"
-              className="btn-tech-primary !py-3.5 !px-6 font-black text-xs sm:text-sm"
+              className="btn-tech-primary !py-3.5 !px-6 font-black text-xs sm:text-sm justify-center"
             >
               <ShoppingBag className="h-4 w-4 text-orange-100" />
               <span>Explore Electronics Store</span>
@@ -122,7 +122,7 @@ export function CorporateHomePage() {
 
             <Link
               to={GSM_PATH}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-5 py-3.5 text-xs sm:text-sm font-bold transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-5 py-3.5 text-xs sm:text-sm font-bold transition-all hover:-translate-y-0.5"
             >
               <Radio className="h-4 w-4 text-orange-400" />
               <span>GSM Motor Controller</span>

@@ -46,21 +46,21 @@ export function AccountMenuButton({ variant = 'light' }: AccountMenuButtonProps)
     return (
       <Link
         to="/login"
-        className={`inline-flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
+        className={`inline-flex h-8 sm:h-auto items-center justify-center gap-1.5 sm:gap-2 rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-bold whitespace-nowrap transition-colors shrink-0 ${
           isDark
             ? 'border border-slate-800 bg-slate-900/90 text-slate-200 hover:bg-slate-800 hover:text-white'
-            : 'border border-slate-200 bg-white text-slate-800 hover:border-emerald-500 hover:text-emerald-700 shadow-2xs'
+            : 'border border-slate-200 bg-white text-slate-800 hover:border-orange-500 hover:text-orange-600 shadow-2xs'
         }`}
         aria-label="Sign in or create account"
       >
-        <LogIn className={`h-4 w-4 shrink-0 ${isDark ? 'text-blue-400' : 'text-emerald-600'}`} />
+        <LogIn className={`h-4 w-4 shrink-0 ${isDark ? 'text-orange-400' : 'text-orange-600'}`} />
         <div className="hidden sm:flex flex-col text-left leading-tight">
           <span className={`text-[10px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Hello, Sign in
           </span>
           <span className="text-xs font-bold">Account</span>
         </div>
-        <span className="sm:hidden">Sign In</span>
+        <span className="hidden min-[440px]:inline sm:hidden text-[11px]">Sign In</span>
       </Link>
     );
   }
@@ -83,19 +83,17 @@ export function AccountMenuButton({ variant = 'light' }: AccountMenuButtonProps)
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-2 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs whitespace-nowrap transition-colors ${
+        className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs whitespace-nowrap transition-colors ${
           isDark
             ? 'border border-slate-700 bg-slate-900 text-white hover:bg-slate-800'
-            : 'border border-emerald-200 bg-emerald-50/70 text-slate-900 hover:bg-emerald-100/70 shadow-2xs'
+            : 'border border-orange-200 bg-orange-50/70 text-slate-900 hover:bg-orange-100/70 shadow-2xs'
         }`}
       >
         <div
           className={`flex h-6 w-6 items-center justify-center rounded-lg text-[11px] font-black ${
             isAdmin
               ? 'bg-amber-500 text-slate-950'
-              : isDark
-              ? 'bg-blue-600 text-white'
-              : 'bg-emerald-600 text-white'
+              : 'bg-orange-600 text-white'
           }`}
         >
           {displayName.charAt(0).toUpperCase()}

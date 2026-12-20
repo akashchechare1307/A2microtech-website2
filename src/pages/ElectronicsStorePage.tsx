@@ -221,8 +221,8 @@ export function ElectronicsStorePage() {
           {/* ── RIGHT MAIN CANVAS (NO INLINE COMPONENT CARDS) ── */}
           <div className="min-w-0 w-full space-y-5 sm:space-y-6">
             {/* Compact Store Toolbar with Left Drawer Trigger (mobile) & Dark/Light Theme Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 shadow-2xs">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2.5 sm:px-4 sm:py-3 shadow-2xs">
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
                   onClick={() => setLeftDrawerOpen(true)}
@@ -233,16 +233,16 @@ export function ElectronicsStorePage() {
                   <span>Categories</span>
                 </button>
                 <span className="hidden sm:inline-flex h-2.5 w-2.5 rounded-full bg-orange-500 shrink-0 animate-pulse" />
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                <p className="hidden sm:block text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                   A2 Microtech Electronics · Official Component Store
                 </p>
               </div>
 
-              <div className="flex items-center gap-2.5 ml-auto">
-                <ThemeToggleButton showLabel />
+              <div className="flex items-center gap-2 ml-auto shrink-0">
+                <ThemeToggleButton className="!px-2.5 sm:!px-3" />
                 <Link
                   to="/products"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 px-3 sm:px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition-colors whitespace-nowrap"
                 >
                   <span>Full Catalog</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -252,30 +252,30 @@ export function ElectronicsStorePage() {
 
             {/* 1. Store Hero Carousel */}
             <section
-              className="relative rounded-3xl border border-orange-200/70 dark:border-slate-800 bg-gradient-to-br from-orange-50/90 via-white to-amber-50/40 dark:from-[#170c04] dark:via-slate-900 dark:to-[#040915] text-slate-900 dark:text-white overflow-hidden shadow-xs"
+              className="relative rounded-2xl sm:rounded-3xl border border-orange-200/70 dark:border-slate-800 bg-gradient-to-br from-orange-50/90 via-white to-amber-50/40 dark:from-[#170c04] dark:via-slate-900 dark:to-[#040915] text-slate-900 dark:text-white overflow-hidden shadow-xs"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="p-6 sm:p-8 lg:p-9">
-                <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-center">
+              <div className="p-4 sm:p-8 lg:p-9">
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-7 items-center">
                   <div className="xl:col-span-7" key={activeSlide}>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/70 px-3 py-1 text-[11px] font-mono font-bold text-orange-700 dark:text-orange-300 mb-3">
-                      <Sparkles className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
-                      <span>{slide.badge}</span>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 dark:border-orange-500/30 bg-orange-50 dark:bg-orange-950/70 px-3 py-1 text-[10px] sm:text-[11px] font-mono font-bold text-orange-700 dark:text-orange-300 mb-3">
+                      <Sparkles className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
+                      <span className="truncate">{slide.badge}</span>
                     </div>
 
-                    <h1 className="font-heading text-2xl sm:text-3xl lg:text-[2.25rem] font-black text-slate-900 dark:text-white leading-[1.14] tracking-tight">
+                    <h1 className="font-heading text-xl sm:text-3xl lg:text-[2.25rem] font-black text-slate-900 dark:text-white leading-[1.15] tracking-tight">
                       {slide.title}
                     </h1>
 
-                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                    <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                       {slide.subtitle}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                       <Link
                         to={slide.ctaPrimary.href}
-                        className="btn-tech-primary !px-5 !py-2.5 !text-xs sm:!text-sm"
+                        className="btn-tech-primary !px-5 !py-2.5 !text-xs sm:!text-sm justify-center"
                       >
                         {slide.ctaPrimary.label}
                         <ArrowRight className="h-4 w-4" />
@@ -283,7 +283,7 @@ export function ElectronicsStorePage() {
 
                       <Link
                         to="/products"
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-orange-400 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 shadow-xs transition-colors"
                       >
                         <span>Explore All Categories</span>
                       </Link>

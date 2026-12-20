@@ -445,8 +445,8 @@ export function CheckoutPage() {
           {/* Form */}
           <div className="lg:col-span-2 space-y-6">
             {/* Contact */}
-            <div className="card p-6">
-              <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
+            <div className="card p-4 sm:p-6">
+              <h2 className="mb-4 text-base font-bold text-slate-900 dark:text-white flex flex-wrap items-center justify-between gap-2">
                 <span>1. Contact Information</span>
                 <span className="text-xs font-normal text-slate-500">* Required</span>
               </h2>
@@ -510,10 +510,10 @@ export function CheckoutPage() {
             </div>
 
             {/* Shipping */}
-            <div className="card p-6">
-              <h2 className="mb-4 text-base font-bold text-slate-900 flex items-center justify-between">
+            <div className="card p-4 sm:p-6">
+              <h2 className="mb-4 text-base font-bold text-slate-900 dark:text-white flex flex-wrap items-center justify-between gap-2">
                 <span>2. Delivery / Shipping Address</span>
-                <span className="text-xs text-blue-700 font-semibold flex items-center gap-1">
+                <span className="text-xs text-orange-600 dark:text-orange-400 font-semibold flex items-center gap-1">
                   <Truck className="h-3.5 w-3.5" /> All India Pincodes Covered
                 </span>
               </h2>
