@@ -120,7 +120,7 @@ export function ProductsPage() {
         <div className="container-app flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-[11px] font-medium">
             <span className="flex items-center gap-1.5 text-orange-700 dark:text-orange-400 font-bold">
-              <ShieldCheck className="h-3.5 w-3.5" /> 200+ Verified Genuine Electronics
+              <ShieldCheck className="h-3.5 w-3.5" /> {allProducts.length} Verified Genuine Electronics
             </span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
             <span className="hidden sm:flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">

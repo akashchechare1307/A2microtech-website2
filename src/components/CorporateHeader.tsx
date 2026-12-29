@@ -110,7 +110,7 @@ export function CorporateHeader() {
           <Logo variant={theme} mode="corporate" to="/" />
 
           {/* Desktop Corporate Navigation — crisp single-line labels across lg/xl/2xl */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 2xl:gap-6 whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6 whitespace-nowrap">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -119,6 +119,9 @@ export function CorporateHeader() {
             </NavLink>
             <NavLink to="/businesses" className={navLinkClass}>
               Businesses
+            </NavLink>
+            <NavLink to="/products" className={navLinkClass}>
+              Components
             </NavLink>
             <NavLink to="/solutions" className={navLinkClass}>
               Solutions
@@ -136,10 +139,10 @@ export function CorporateHeader() {
 
           {/* Action CTAs */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Quick Search Button */}
+            {/* Desktop Quick Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 hover:border-orange-500 sm:px-2.5 text-xs text-slate-600 dark:text-slate-300 transition-colors shrink-0"
+              className="hidden md:flex h-9 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 hover:border-orange-500 px-2.5 text-xs text-slate-600 dark:text-slate-300 transition-colors shrink-0"
               title="Search components (Ctrl+K)"
               aria-label="Search components and products"
             >
@@ -150,15 +153,15 @@ export function CorporateHeader() {
               </kbd>
             </button>
 
-            {/* Prominent Store CTA */}
+            {/* Prominent Component Store CTA (Visible on both Mobile & Desktop) */}
             <Link
               to="/electronics"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white px-3 xl:px-4 py-2 text-xs font-bold whitespace-nowrap shadow-sm transition-all shrink-0"
-              aria-label="Explore A2 Microtech Electronics Store"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white px-2.5 sm:px-3 xl:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold whitespace-nowrap shadow-sm transition-all shrink-0"
+              aria-label="Open A2 Microtech Component Store"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-white shrink-0" />
               <span className="xl:hidden">Store</span>
-              <span className="hidden xl:inline">Electronics Store</span>
+              <span className="hidden xl:inline">Component Store</span>
             </Link>
 
             {/* Dark / Light Theme Switch */}
@@ -177,6 +180,24 @@ export function CorporateHeader() {
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
+        </div>
+
+        {/* Mobile Quick Component Store Search & Shortcut Strip (< md) */}
+        <div className="container-app pb-2.5 md:hidden flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex flex-1 min-w-0 items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-500 dark:text-slate-400 shadow-2xs"
+          >
+            <Search className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400 shrink-0" />
+            <span className="truncate">Search 335+ electronic components...</span>
+          </button>
+          <Link
+            to="/products"
+            className="shrink-0 rounded-xl border border-orange-200 dark:border-orange-800/70 bg-orange-50 dark:bg-orange-950/60 px-3 py-2 text-[11px] font-bold text-orange-700 dark:text-orange-300 whitespace-nowrap"
+          >
+            All Parts →
+          </Link>
         </div>
       </header>
 

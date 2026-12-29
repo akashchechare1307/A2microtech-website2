@@ -138,7 +138,7 @@ export function StoreHeader() {
               className="group relative flex w-full min-w-0 items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 hover:border-orange-500/80 py-2.5 pl-10 pr-3 text-xs lg:text-sm text-slate-400 transition-all shadow-2xs hover:shadow-xs"
             >
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors" />
-              <span className="truncate">Search 200+ components, GSM Controller, Arduino, sensors...</span>
+              <span className="truncate">Search 335+ components, GSM Controller, Arduino, sensors...</span>
               <kbd className="ml-2 hidden xl:inline-flex items-center rounded bg-slate-200/70 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 shrink-0">
                 ⌘K
               </kbd>
@@ -220,7 +220,7 @@ export function StoreHeader() {
           >
             <Search className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
             <span className="truncate text-left flex-1">
-              Search 200+ components, GSM, Arduino...
+              Search 335+ components, GSM, Arduino...
             </span>
           </button>
         </div>
@@ -455,7 +455,7 @@ export function StoreHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-900"
               >
-                All Products (200+)
+                All Products (335+)
               </NavLink>
               <NavLink
                 to="/request/project/idea"

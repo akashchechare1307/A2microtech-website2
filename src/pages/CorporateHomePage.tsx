@@ -116,8 +116,16 @@ export function CorporateHomePage() {
               className="btn-tech-primary !py-3.5 !px-6 font-black text-xs sm:text-sm justify-center"
             >
               <ShoppingBag className="h-4 w-4 text-orange-100" />
-              <span>Explore Electronics Store</span>
+              <span>Open Component Store</span>
               <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-400/40 bg-orange-600/20 hover:bg-orange-600/30 backdrop-blur-md text-white px-5 py-3.5 text-xs sm:text-sm font-bold transition-all hover:-translate-y-0.5"
+            >
+              <Cpu className="h-4 w-4 text-orange-300" />
+              <span>Browse 335+ Parts</span>
             </Link>
 
             <Link
@@ -153,6 +161,42 @@ export function CorporateHomePage() {
         </div>
       </section>
 
+      {/* ── CLEAN QUICK COMPONENT STORE GATEWAY BAR ── */}
+      <section className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-3">
+        <div className="container-app flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 shrink-0 mr-1">
+              Store Departments:
+            </span>
+            {[
+              { label: 'Dev Boards', to: '/products?category=Development%20Boards' },
+              { label: 'Sensors', to: '/products?category=Sensors%20%26%20Modules' },
+              { label: 'Motors & Drivers', to: '/products?category=Motors' },
+              { label: 'Battery & BMS', to: '/products?category=Battery%20%26%20Power' },
+              { label: 'IoT & Relays', to: '/products?category=IOT%20%26%20Wireless' },
+              { label: 'Displays', to: '/products?category=Displays' },
+              { label: 'Tools & Kits', to: '/products?category=Tools%20%26%20Accessories' },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="shrink-0 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-700 dark:hover:text-orange-400 transition-colors whitespace-nowrap"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            to="/products"
+            className="hidden md:inline-flex shrink-0 items-center gap-1 text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline whitespace-nowrap"
+          >
+            <span>All 335+ Components</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </section>
+
       <BrandMarquee dark={theme === 'dark'} />
 
       {/* ── 2. METRICS STRIP: CONCISE PROOF POINTS ── */}
@@ -160,7 +204,7 @@ export function CorporateHomePage() {
         <div className="container-app">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div className="space-y-1">
-              <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-mono">200+</p>
+              <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-mono">335+</p>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider">
                 Tested Components
               </p>
@@ -241,7 +285,7 @@ export function CorporateHomePage() {
                   Commercial Division
                 </span>
                 <h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">
-                  Electronics Store (200+ Parts)
+                  Electronics Store (335+ Parts)
                 </h3>
                 <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Genuine microcontrollers (Arduino, ESP32), sensor modules, relay drivers, displays, passives, and robotics kits with same-day dispatch and Cash on Delivery across India.
@@ -353,7 +397,7 @@ export function CorporateHomePage() {
               className="btn-tech-primary py-3 px-6 font-bold text-xs sm:text-sm"
             >
               <ShoppingBag className="h-4 w-4" />
-              <span>Shop All 200+ Components</span>
+              <span>Shop All 335+ Components</span>
             </Link>
 
             <a

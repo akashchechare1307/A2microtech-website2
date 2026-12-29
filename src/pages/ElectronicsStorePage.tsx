@@ -209,7 +209,7 @@ export function ElectronicsStorePage() {
                     Categories
                   </h2>
                   <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                    {CATEGORIES.length} Groups · {totalCatalogCount || '200+'} Items
+                    {CATEGORIES.length} Groups · {totalCatalogCount || '335+'} Items
                   </p>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export function ElectronicsStorePage() {
                     <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-orange-200/60 dark:border-slate-800 text-xs">
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
                         <ShieldCheck className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
-                        <span>200+ Tested Parts</span>
+                        <span>{totalCatalogCount || 335}+ Tested Parts</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-semibold">
                         <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />

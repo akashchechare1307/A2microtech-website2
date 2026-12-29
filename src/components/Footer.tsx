@@ -172,7 +172,7 @@ export function Footer() {
             </li>
             <li>
               <Link to="/products" className="text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400">
-                All Products (200+ Components)
+                All Products (335+ Components)
               </Link>
             </li>
             <li>
