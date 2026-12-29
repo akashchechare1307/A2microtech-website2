@@ -832,14 +832,19 @@ export function AdminPage() {
     }
   };
 
-  const handleSyncCatalog = async () => {
-    setBusyKey('sync-catalog');
-    const res = await syncCatalogToSupabase();
+  const handleSyncCatalog = async (overwritePrices = false) => {
+    setBusyKey(overwritePrices ? 'sync-robu-prices' : 'sync-catalog');
+    const res = await syncCatalogToSupabase(overwritePrices);
     setBusyKey(null);
     if (res.error) {
       showToast('err', `Catalog sync failed: ${res.error}`);
     } else {
-      showToast('ok', `Synced ${res.count} catalog products with Supabase database.`);
+      showToast(
+        'ok',
+        overwritePrices
+          ? `Updated ${res.count} catalog products in Supabase to match Robu reference pricing.`
+          : `Synced ${res.count} missing catalog products with Supabase database.`,
+      );
     }
   };
 
@@ -1199,15 +1204,30 @@ export function AdminPage() {
                 <button
                   type="button"
                   disabled={busyKey === 'sync-catalog'}
-                  onClick={() => void handleSyncCatalog()}
+                  onClick={() => void handleSyncCatalog(false)}
                   className="btn-secondary !py-2 text-xs"
-                  title="Push all catalog products into Supabase so all items live in the DB"
+                  title="Insert any new catalog products into Supabase without overwriting existing prices"
                 >
                   <Database className="h-3.5 w-3.5 text-blue-600" />
                   <span>
                     {busyKey === 'sync-catalog'
                       ? 'Syncing...'
-                      : `Sync Catalog to DB (${dbSyncedCount}/${products.length})`}
+                      : `Sync Missing (${dbSyncedCount}/${products.length})`}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={busyKey === 'sync-robu-prices'}
+                  onClick={() => void handleSyncCatalog(true)}
+                  className="btn-secondary !py-2 text-xs border-orange-300 text-orange-700 hover:bg-orange-50"
+                  title="Update all component prices in Supabase to match the latest Robu-aligned catalog prices"
+                >
+                  <RefreshCw className="h-3.5 w-3.5 text-orange-600" />
+                  <span>
+                    {busyKey === 'sync-robu-prices'
+                      ? 'Updating DB...'
+                      : 'Apply Robu Prices to Live DB'}
                   </span>
                 </button>
 

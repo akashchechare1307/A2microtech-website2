@@ -98,7 +98,7 @@ export interface StoreConfigContextValue {
   findProduct: (slugOrId: string | number) => Product | undefined;
   upsertProduct: (input: ProductUpsertInput) => Promise<{ error: string | null }>;
   deleteProductBySlug: (slug: string) => Promise<{ error: string | null }>;
-  syncCatalogToSupabase: () => Promise<{ error: string | null; count: number }>;
+  syncCatalogToSupabase: (overwriteComponentPrices?: boolean) => Promise<{ error: string | null; count: number }>;
   saveSiteSetting: <K extends keyof SiteConfig>(
     key: K,
     value: SiteConfig[K],

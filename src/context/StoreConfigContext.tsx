@@ -125,8 +125,10 @@ export function StoreConfigProvider({ children }: { children: ReactNode }) {
     return { error: null };
   };
 
-  const syncCatalogToSupabase = async (): Promise<{ error: string | null; count: number }> => {
-    const rows = ALL_PRODUCTS.map((p) => ({
+  const syncCatalogToSupabase = async (
+    overwriteComponentPrices = false,
+  ): Promise<{ error: string | null; count: number }> => {
+    const toRow = (p: Product) => ({
       name: p.name,
       slug: p.slug,
       category: p.category,
@@ -141,19 +143,45 @@ export function StoreConfigProvider({ children }: { children: ReactNode }) {
       specifications: p.specifications || {},
       featured: Boolean(p.featured),
       updated_at: new Date().toISOString(),
-    }));
+    });
 
     const batchSize = 50;
     let synced = 0;
-    for (let i = 0; i < rows.length; i += batchSize) {
-      const chunk = rows.slice(i, i + batchSize);
-      const { error } = await supabase
-        .from('products')
-        .upsert(chunk, { onConflict: 'slug', ignoreDuplicates: true });
-      if (error) {
-        return { error: error.message, count: synced };
+
+    if (overwriteComponentPrices) {
+      // Preserve existing flagship GSM controller pricing; update all component SKUs to latest catalog prices
+      const gsmRows = ALL_PRODUCTS.filter((p) => isGsmProduct(p)).map(toRow);
+      if (gsmRows.length > 0) {
+        const { error } = await supabase
+          .from('products')
+          .upsert(gsmRows, { onConflict: 'slug', ignoreDuplicates: true });
+        if (error) return { error: error.message, count: synced };
+        synced += gsmRows.length;
       }
-      synced += chunk.length;
+
+      const componentRows = ALL_PRODUCTS.filter((p) => !isGsmProduct(p)).map(toRow);
+      for (let i = 0; i < componentRows.length; i += batchSize) {
+        const chunk = componentRows.slice(i, i + batchSize);
+        const { error } = await supabase
+          .from('products')
+          .upsert(chunk, { onConflict: 'slug' });
+        if (error) {
+          return { error: error.message, count: synced };
+        }
+        synced += chunk.length;
+      }
+    } else {
+      const rows = ALL_PRODUCTS.map(toRow);
+      for (let i = 0; i < rows.length; i += batchSize) {
+        const chunk = rows.slice(i, i + batchSize);
+        const { error } = await supabase
+          .from('products')
+          .upsert(chunk, { onConflict: 'slug', ignoreDuplicates: true });
+        if (error) {
+          return { error: error.message, count: synced };
+        }
+        synced += chunk.length;
+      }
     }
 
     await refreshStore();
