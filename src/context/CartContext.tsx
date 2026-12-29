@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { CartItem, Product } from '@/types';
+import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 interface CartContextValue {
   items: CartItem[];
@@ -26,6 +27,7 @@ const CartContext = createContext<CartContextValue | undefined>(undefined);
 const STORAGE_KEY = 'a2microtech-cart';
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { products } = useStoreConfig();
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const loadedRef = useRef(false);
@@ -41,6 +43,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     loadedRef.current = true;
   }, []);
+
+  // Keep cached cart item prices aligned with live catalog updates
+  useEffect(() => {
+    if (!loadedRef.current || products.length === 0) return;
+    setItems((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next = prev.map((entry) => {
+        const fresh =
+          products.find((p) => p.slug === entry.product.slug) ||
+          products.find((p) => p.id === entry.product.id);
+        if (
+          fresh &&
+          (Number(fresh.price) !== Number(entry.product.price) ||
+            fresh.old_price !== entry.product.old_price)
+        ) {
+          changed = true;
+          return { ...entry, product: fresh };
+        }
+        return entry;
+      });
+      return changed ? next : prev;
+    });
+  }, [products]);
 
   useEffect(() => {
     if (!loadedRef.current) return;

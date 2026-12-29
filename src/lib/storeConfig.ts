@@ -1,5 +1,10 @@
 import { createContext } from 'react';
 import type { Product } from '@/types';
+import { isGsmProduct } from '@/lib/routes';
+
+// Supabase rows synced prior to this Robu pricing rollout should not override bundled Robu prices
+// until updated afterwards via /admin or "Apply Robu Prices to Live DB".
+const ROBU_PRICE_CUTOFF_MS = Date.parse('2026-12-29T11:16:00.000Z');
 
 export interface AnnouncementConfig {
   enabled: boolean;
@@ -125,6 +130,10 @@ export function mergeCatalogProducts(staticList: Product[], dbRows: Product[]): 
     if (!override) return item;
 
     dbBySlug.delete(key);
+    const dbUpdatedMs = override.updated_at ? Date.parse(override.updated_at) : 0;
+    const preserveCatalogPrice =
+      !isGsmProduct(item) && (!Number.isFinite(dbUpdatedMs) || dbUpdatedMs < ROBU_PRICE_CUTOFF_MS);
+
     return {
       ...item,
       dbId: override.id,
@@ -133,8 +142,12 @@ export function mergeCatalogProducts(staticList: Product[], dbRows: Product[]): 
       subcategory: override.subcategory ?? item.subcategory,
       brand: override.brand ?? item.brand,
       sku: override.sku ?? item.sku,
-      price: Number(override.price),
-      old_price: override.old_price !== null && override.old_price !== undefined ? Number(override.old_price) : null,
+      price: preserveCatalogPrice ? item.price : Number(override.price),
+      old_price: preserveCatalogPrice
+        ? item.old_price ?? null
+        : override.old_price !== null && override.old_price !== undefined
+          ? Number(override.old_price)
+          : null,
       stock: Number(override.stock),
       image: override.image ?? item.image,
       description: override.description ?? item.description,
