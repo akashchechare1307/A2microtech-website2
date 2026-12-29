@@ -37,6 +37,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useStoreConfig } from '@/hooks/useStoreConfig';
 import { CATEGORIES, COMPANY, HERO_SLIDES } from '@/lib/company';
+import { matchesCategoryFilter } from '@/lib/products';
 import { GSM_PATH, isGsmProduct } from '@/lib/routes';
 import { buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo';
 
@@ -90,9 +91,10 @@ export function ElectronicsStorePage() {
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const product of products) {
-      if (isGsmProduct(product)) continue;
-      counts[product.category] = (counts[product.category] || 0) + 1;
+    for (const cat of CATEGORIES) {
+      counts[cat] = products.filter(
+        (product) => !isGsmProduct(product) && matchesCategoryFilter(product.category, cat),
+      ).length;
     }
     return counts;
   }, [products]);

@@ -11,7 +11,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';
-import { CATEGORIES } from '@/lib/products';
+import { CATEGORIES, matchesCategoryFilter } from '@/lib/products';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
 import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
@@ -27,7 +27,7 @@ export function ProductsPage() {
   const { products: allProducts } = useStoreConfig();
   const products = useMemo(() => {
     if (category && category !== 'All') {
-      return allProducts.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+      return allProducts.filter((p) => matchesCategoryFilter(p.category, category));
     }
     return allProducts;
   }, [allProducts, category]);

@@ -1,12 +1,33 @@
 import type { Product } from '@/types';
 import { TECHNEST_PRODUCTS } from '@/data/technestProducts';
+import { EXPANDED_PRODUCTS } from '@/data/expandedCatalog';
 import { DEFAULT_GSM_PRODUCT } from '@/hooks/useGsmProduct';
 
-// Combined master catalog: Flagship GSM Motor Controller + 209 TechNest components
+// Combined master catalog: Flagship GSM Motor Controller + 209 TechNest + 129 Expanded Store components
 export const ALL_PRODUCTS: Product[] = [
   DEFAULT_GSM_PRODUCT,
   ...TECHNEST_PRODUCTS,
+  ...EXPANDED_PRODUCTS,
 ];
+
+const CATEGORY_ALIASES: Record<string, string[]> = {
+  'development boards': ['development boards', 'arduino boards', 'raspberry pi boards'],
+  'sensors & modules': ['sensors & modules', 'sensors'],
+  displays: ['displays', 'display'],
+  ics: ['ics', "ic's"],
+  'wires & cables': ['wires & cables', 'wires'],
+  'battery & power': ['battery & power', 'battery', 'transformers'],
+  'tools & accessories': ['tools & accessories', 'programmers', 'pcb boards', 'switches'],
+};
+
+export function matchesCategoryFilter(productCategory: string, selectedCategory: string): boolean {
+  const target = selectedCategory.toLowerCase().trim();
+  if (!target || target === 'all') return true;
+  const prod = productCategory.toLowerCase().trim();
+  const aliases = CATEGORY_ALIASES[target];
+  if (aliases) return aliases.includes(prod);
+  return prod === target;
+}
 
 export const CATEGORIES = [
   'All',
@@ -25,12 +46,14 @@ export const CATEGORIES = [
   'Capacitors',
   'LEDs',
   'Switches',
+  'Battery & Power',
   'Battery',
   'Wires',
   'IOT & Wireless',
   'Programmers',
   'PCB Boards',
   'Transformers',
+  'Tools & Accessories',
   'Projects',
 ];
 
@@ -52,7 +75,7 @@ export function getProductBySlugOrId(idOrSlug: string | number): Product | undef
 export function searchProducts(query: string, category: string = 'All'): Product[] {
   let list = ALL_PRODUCTS;
   if (category && category !== 'All') {
-    list = list.filter((p) => p.category.toLowerCase() === category.toLowerCase());
+    list = list.filter((p) => matchesCategoryFilter(p.category, category));
   }
   if (!query || !query.trim()) return list;
 
