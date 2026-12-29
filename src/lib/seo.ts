@@ -13,6 +13,13 @@ export interface PageMetaOptions {
   ogType?: 'website' | 'product' | 'article';
   ogImage?: string;
   noindex?: boolean;
+  productMeta?: {
+    price: number;
+    currency?: string;
+    availability?: string;
+    brand?: string;
+    sku?: string;
+  };
   jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
@@ -62,7 +69,7 @@ export function renderSeoHeadTags(meta: PageMetaOptions, fallbackPath = '/'): st
   const title = meta.title;
   const description =
     meta.description ||
-    'A2 Microtech (A2 Microtech Pvt Ltd) — Hardware engineering, smart GSM agricultural motor controllers, and 200+ tested electronic components in Pune with pan-India Cash on Delivery.';
+    'A2 Microtech (A2 Microtech Pvt Ltd) — Hardware engineering, smart GSM agricultural motor controllers, and 345+ tested electronic components in Pune with pan-India Cash on Delivery.';
   const ogImage = toAbsoluteUrl(meta.ogImage || DEFAULT_OG_IMAGE);
   const ogType = meta.ogType || 'website';
   const robots = meta.noindex
@@ -88,6 +95,20 @@ export function renderSeoHeadTags(meta: PageMetaOptions, fallbackPath = '/'): st
     `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`,
     `<meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />`,
+    ...(meta.productMeta
+      ? [
+          `<meta property="product:price:amount" content="${escapeHtmlAttr(String(meta.productMeta.price))}" />`,
+          `<meta property="product:price:currency" content="${escapeHtmlAttr(meta.productMeta.currency || 'INR')}" />`,
+          `<meta property="product:availability" content="${escapeHtmlAttr(meta.productMeta.availability || 'in stock')}" />`,
+          `<meta property="product:condition" content="new" />`,
+          ...(meta.productMeta.brand
+            ? [`<meta property="product:brand" content="${escapeHtmlAttr(meta.productMeta.brand)}" />`]
+            : []),
+          ...(meta.productMeta.sku
+            ? [`<meta property="product:retailer_item_id" content="${escapeHtmlAttr(meta.productMeta.sku)}" />`]
+            : []),
+        ]
+      : []),
   ];
 
   const schemas = normalizeJsonLd(meta.jsonLd);
@@ -136,6 +157,73 @@ export function buildProductSchema(
 ): JsonLdNode {
   const canonical = buildCanonicalUrl(urlPath);
   const price = Number(product.price);
+  const safePrice = Number.isFinite(price) ? price : 0;
+  const oldPrice = product.old_price ? Number(product.old_price) : 0;
+  const sku = product.sku || `A2-${product.id}`;
+
+  const shippingDetails: JsonLdNode = {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: safePrice >= 999 ? 0 : 30,
+      currency: 'INR',
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: 'IN',
+    },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 0,
+        maxValue: 1,
+        unitCode: 'DAY',
+      },
+      transitTime: {
+        '@type': 'QuantitativeValue',
+        minValue: 2,
+        maxValue: 5,
+        unitCode: 'DAY',
+      },
+    },
+  };
+
+  const merchantReturnPolicy: JsonLdNode = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'IN',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 7,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+  };
+
+  const offer: JsonLdNode = {
+    '@type': 'Offer',
+    url: canonical,
+    priceCurrency: 'INR',
+    price: safePrice,
+    priceValidUntil: '2027-12-31',
+    availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    shippingDetails,
+    hasMerchantReturnPolicy: merchantReturnPolicy,
+    seller: {
+      '@type': 'Organization',
+      name: 'A2 Microtech Pvt Ltd',
+      url: `${SITE_URL}/`,
+    },
+  };
+
+  if (oldPrice > safePrice) {
+    offer.priceSpecification = {
+      '@type': 'UnitPriceSpecification',
+      priceType: 'https://schema.org/ListPrice',
+      price: oldPrice,
+      priceCurrency: 'INR',
+    };
+  }
+
   const schema: JsonLdNode = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -143,27 +231,16 @@ export function buildProductSchema(
     description:
       extra?.description ||
       product.description ||
-      `${product.name} supplied by A2 Microtech Electronics, Pune with pan-India Cash on Delivery.`,
+      `Buy ${product.name} online in India at ₹${safePrice} from A2 Microtech Electronics, Pune with pan-India Cash on Delivery.`,
     image: toAbsoluteUrl(product.image || DEFAULT_OG_IMAGE),
-    sku: product.sku || `A2-${product.id}`,
+    sku,
+    mpn: sku,
     category: product.category,
     brand: {
       '@type': 'Brand',
       name: product.brand || 'A2 Microtech',
     },
-    offers: {
-      '@type': 'Offer',
-      url: canonical,
-      priceCurrency: 'INR',
-      price: Number.isFinite(price) ? price : 0,
-      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: {
-        '@type': 'Organization',
-        name: 'A2 Microtech Pvt Ltd',
-        url: `${SITE_URL}/`,
-      },
-    },
+    offers: offer,
   };
 
   if (extra?.reviews && extra.reviews.length > 0) {

@@ -59,12 +59,12 @@ const CATEGORY_ICONS: Record<string, typeof Cpu> = {
 
 export function ElectronicsStorePage() {
   usePageMeta({
-    title: 'A2 Microtech Electronics — Official Store | 200+ Electronic Components & GSM Controllers',
+    title: 'A2 Microtech Electronics — Official Store | 345+ Electronic Components & GSM Controllers',
     description:
-      'Shop 200+ tested electronic components, Arduino, ESP32, sensors, motors, relays, and smart GSM motor controllers online with Cash on Delivery across India from A2 Microtech Electronics.',
+      'Shop 345+ tested electronic components, Arduino, ESP32, Raspberry Pi, sensors, motors, relays, and smart GSM motor controllers online with Cash on Delivery across India from A2 Microtech Electronics.',
     canonicalPath: '/electronics',
     keywords:
-      'A2 Microtech Electronics, electronic components store India, Arduino Pune, ESP32, GSM motor controller, COD electronics',
+      'A2 Microtech Electronics, electronic components store India, buy Arduino India, ESP32 price India, Raspberry Pi India, GSM motor controller, COD electronics',
     jsonLd: [
       buildFaqSchema(COMPANY.faqs),
       buildBreadcrumbSchema([

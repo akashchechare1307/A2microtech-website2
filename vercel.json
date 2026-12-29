@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api/.*).*)",
+      "source": "/((?!api/|sitemap\\.xml|robots\\.txt|google-products\\.xml|site\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ]

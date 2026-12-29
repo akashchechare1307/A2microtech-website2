@@ -32,16 +32,20 @@ async function main() {
 
   try {
     const serverEntryPath = path.join(ssrOutDir, 'entry-server.js');
-    const { render, getAllAppPrerenderRoutes, buildSitemapXml } = await import(
+    const { render, getAllAppPrerenderRoutes, buildSitemapXml, buildMerchantFeedXml } = await import(
       pathToFileURL(serverEntryPath).href
     );
 
     const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
-    // 3. Generate sitemap.xml (indexable routes only) for both public/ (git tracked) and dist/
+    // 3. Generate sitemap.xml and Google Merchant Center feed (for both public/ and dist/)
     const sitemap = buildSitemapXml();
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap, 'utf8');
     fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
+
+    const merchantFeed = buildMerchantFeedXml();
+    fs.writeFileSync(path.join(publicDir, 'google-products.xml'), merchantFeed, 'utf8');
+    fs.writeFileSync(path.join(distDir, 'google-products.xml'), merchantFeed, 'utf8');
 
     // 4. Prerender all indexable routes + app shell routes (login/account/admin remain noindex)
     const routes = getAllAppPrerenderRoutes();

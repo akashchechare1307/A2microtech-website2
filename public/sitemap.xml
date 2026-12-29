@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://a2microtech.in/</loc>
     <lastmod>2026-12-29</lastmod>
@@ -59,6 +59,10 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/gsm-motor-controller.jpg</image:loc>
+      <image:title>A2 Microtech GSM Smart Motor Controller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/request/project/idea</loc>
@@ -70,2028 +74,3490 @@
     <loc>https://a2microtech.in/products/green-led-8a49f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1734948073607-green-DNOw4sfr.png</image:loc>
+      <image:title>Green LED</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/red-led-30469</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735123682900LED_Red_LED-1ne-mEZj.png</image:loc>
+      <image:title>Red Led</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/25v-47uf-d02a5</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173512842802047uF-25V-D1HNDjeg.png</image:loc>
+      <image:title>25V 47uF</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1uf-63v-d02a7</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17351284721061uF-63V-qx3R12N1.png</image:loc>
+      <image:title>1uF 63V</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/47uf-50v-d02ac</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17351285346224.7uF-50V-Electrolyti-BEZmsA5F.png</image:loc>
+      <image:title>4.7uF 50V</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/450v-47uf-d02af</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17351285824584-7uF-450V-CmAvxCy6.png</image:loc>
+      <image:title>450V 4.7uF</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/22uf-50v-d02b1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173512863554322uF-Radial-Electrolytic-DwONj9lc.png</image:loc>
+      <image:title>22uF 50V</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/47000pf473-d02bc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173512874147547000pF-Ceramic-Capacitor-DPTjeJOs.png</image:loc>
+      <image:title>47000PF(473)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/22000pf223-d02bf</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173512879122122000pF-Ceramic-Wr4Wd64D.png</image:loc>
+      <image:title>22000pF(223)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/470uf-50v-d02c1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735128864494470uF-50V-Cfd-G7aD.png</image:loc>
+      <image:title>470uF 50V</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5mm-led---yellow-color-991ed</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352710484115mm-LED-Yellow-Color_1024x1024@2x-DbsaLyNq.webp</image:loc>
+      <image:title>5mm LED - Yellow Color</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3mm-orange-991f2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352711500133mm-LED-Orange_1024x1024-BJOkdruc.webp</image:loc>
+      <image:title>3mm Orange</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3mm-led-red-991f4</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735123682900LED_Red_LED-1ne-mEZj.png</image:loc>
+      <image:title>3mm-LED-Red</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3mm-green-991f6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1734948073607-green-DNOw4sfr.png</image:loc>
+      <image:title>3mm Green</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5mm-led---orange-color-99204</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352711500133mm-LED-Orange_1024x1024-BJOkdruc.webp</image:loc>
+      <image:title>5mm LED - Orange Color</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/10-ohm-14-watt-resistor-with-5-tolerance-pack-of-1-99209</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>10 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/680-ohm-14-watt-resistor-with-5-tolerance-pack-of--9920d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>680 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/33-ohm-14-watt-resistor-with-5-tolerance-pack-of-1-99212</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527196532833ohm-resistor_1024x1024-D5jMHRcL.png</image:loc>
+      <image:title>33 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/photodiode---5mm-ir-receiver-led-99214</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735272097163Photodiode_1_1024x1024@2x-BE_kEaDo.webp</image:loc>
+      <image:title>Photodiode - 5mm IR Receiver LED</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5mm-ir-transmitter-led-99218</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352721574875mm-IR-Transmitter-LED_1024x1024@2x-DVORUI8a.webp</image:loc>
+      <image:title>5mm IR Transmitter LED</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/photodiode---3mm-ir-receiver-led-9921a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735272255936Photodiode_1024x1024-BNVlhLP0.webp</image:loc>
+      <image:title>Photodiode - 3mm IR Receiver LED</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3mm-ir-transmitter-led-9921e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352723519193mm-IR-Transmitter-LED_1024x1024@2x-BKx1v_Ed.png</image:loc>
+      <image:title>3mm IR Transmitter LED</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/33k-ohm-14-watt-resistor-with-5-tolerance-pack-of--99220</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527242588533kohm-Resistor_1024x1024@2x-Dd9WtCp7.webp</image:loc>
+      <image:title>33K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/33k-ohm-14-watt-resistor-with-5-tolerance-pack-of--99222</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>3.3K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/270-ohm-14-watt-resistor-with-5-tolerance-pack-of--9923e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735273596264270-ohm-Resistor_1024x1024@2x-UWKFf_y9.png</image:loc>
+      <image:title>270 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/22-ohm-14-watt-resistor-with-5-tolerance-pack-of-1-99240</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352736645912.2-ohm-14-Watt-Resistor_1024x1024@2x-BEaDDGgS.png</image:loc>
+      <image:title>2.2 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/560-ohm-14-watt-resistor-with-5-tolerance-pack-of--99242</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>560 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/15m-ohm-14-watt-resistor-with-5-tolerance-pack-of--99244</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352737705531.5M-ohm-Resistor_1024x1024@2x-DfQnTBJa.webp</image:loc>
+      <image:title>1.5M ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/560k-ohm-14-watt-resistor-with-5-tolerance-pack-of-99246</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735273860241560K-ohm-Resistor_1024x1024-XgLHXdj7.webp</image:loc>
+      <image:title>560K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/270k-ohm-14-watt-resistor-with-5-tolerance-pack-of-99248</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527242588533kohm-Resistor_1024x1024@2x-Dd9WtCp7.webp</image:loc>
+      <image:title>270K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2k-ohm-14-watt-resistor-with-5-tolerance-pack-of-1-9924a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>2K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/82-ohm-14-watt-resistor-with-5-tolerance-pack-of-1-9924c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527401912882ohm-Resistor_1024x1024-BGD51--D.webp</image:loc>
+      <image:title>82 ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/82k-ohm-14-watt-resistor-with-5-tolerance-pack-of--9924e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527242588533kohm-Resistor_1024x1024@2x-Dd9WtCp7.webp</image:loc>
+      <image:title>82K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/82k-ohm-14-watt-resistor-with-5-tolerance-pack-of--99250</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17352741098198.2kohm-Resistor_1024x1024@2x-C5KJzQXN.webp</image:loc>
+      <image:title>8.2K ohm, 1/4 Watt Resistor with 5% tolerance (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/uno-r3-ch340g-atmega328p-development-board---compa-99256</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735274663391Arduino-Uno_1_1024x1024@2x-X70IJepK.jpg</image:loc>
+      <image:title>Uno R3 CH340G ATmega328p Development Board - Compatible with Arduino (Without Cable)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nano-r3-ch340-chip-development-board---compatible--99258</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735274718162ArduinoNanoV3.0Soldered_WithoutCable-nP96M8PU.jpg</image:loc>
+      <image:title>Nano R3 CH340 Chip Development Board - Compatible with Arduino - Soldered (Without Cable)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nano-r3-ch340-chip-development-board---compatible--9925a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735274773300Arduino-Nano_1024x1024x-CIA-AKks.jpg</image:loc>
+      <image:title>Nano R3 CH340 Chip Development Board - Compatible with Arduino (Without Cable)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/uno-r3-atmega328p-compatible-development-board--co-9925c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1735274889996Arduino-uno-clone-compatible-DIP_1024x1024@2x.webp</image:loc>
+      <image:title>Uno R3 ATmega328P Compatible Development Board- Compatible with Arduino - DIP Version (Without Cable)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tcs3200-based-color-sensor-module-c5cc6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735542919025TCS3200-Based-Colour-Sensor-Module_1024x1024-DFdcnUO3.webp</image:loc>
+      <image:title>TCS3200 Based Color Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/soil-moisture-sensor-module-c5ccb</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543001906Soil-Moisture-Sensor-Module-oPDDG37c.webp</image:loc>
+      <image:title>Soil Moisture Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/dht11-temperature-and-humidity-sensor-module-c5ccd</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543082267DHT11-Digital-Temperature-and-Humidity-Sensor_1024x1024-Py61e3Nr.webp</image:loc>
+      <image:title>DHT11 Temperature and Humidity Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ldr-sensor-module---photosensitive-light-detection-c5ccf</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543137516Light-Detection-Sensor-Module_1024x1024@2x-BiXVDf2B.webp</image:loc>
+      <image:title>LDR Sensor Module - Photosensitive Light Detection Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ir-sensor-module---lm393-photoelectric-sensor-modu-c5cd1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543192868LM393-Photoelectric-Sensor-Module_1024x1024@2x-CNOUKh8J.webp</image:loc>
+      <image:title>IR Sensor Module - LM393 Photoelectric Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ultrasonic-sensor-module---hc-sr04-c5cd3</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543245004Ultrasonic-Sensor-Module-HC-SR04_1024x1024@2x-wlG7qL8R.webp</image:loc>
+      <image:title>Ultrasonic Sensor Module - HC-SR04</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pir-motion-detection-sensor-11aee</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735550715627pir_sensor-d1HNUlW2.webp</image:loc>
+      <image:title>PIR Motion Detection Sensor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tower-pro-sg90-servo-motor---9-gms-minimicro-servo-aef09</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615365758SG90-Servo-Motor_1024x1024@2x-CphuOZt2.webp</image:loc>
+      <image:title>Tower Pro SG90 Servo Motor - 9 gms Mini/Micro Servo Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/dual-shaft-dc-geared-motor-100-rpm-bo-motor-aef0b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615438893DC-Geared-Motor_1024x1024@2x-ByU58yie.webp</image:loc>
+      <image:title>Dual Shaft DC Geared Motor 100 RPM (BO Motor)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3v-to-9v-mini-dc-submersible-pump-aef0d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615485221Mini-DC-Submersible-Pump_1024x1024@2x-EHQ39xAI.webp</image:loc>
+      <image:title>3V to 9V Mini DC Submersible Pump</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3v-miniature-dc-motor-aef13</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356155508543V-DC-Motor_1024x1024@2x-CkK4sbsa.webp</image:loc>
+      <image:title>3V Miniature DC Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/rs-380-dc-12v-6000-rpmmin-mini-brush-dc-motor-diam-aef16</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615595903380-DC-Motor_1024x1024@2x-Bnek4vEB.webp</image:loc>
+      <image:title>RS-380 DC 12V 6000 RPM/MIN Mini Brush DC Motor (Diameter 27.7MM)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/37v-6000rpm-micro-dc-brushed-motor-rf-300-dvd-moto-aef23</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615641292RF-300-DC-Brushed-Motor_1024x1024@2x-D69uzf9m.webp</image:loc>
+      <image:title>3.7V 6000RPM Micro DC Brushed Motor RF-300 DVD Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/12v-10rpm-geared-dc-motor-aef2e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>12V 10RPM Geared DC Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/28byj-48-stepper-motor-aef36</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561574985428BYJ-48-Stepper-Motor_1024x1024@2x-pZ36ubrk.webp</image:loc>
+      <image:title>28BYJ-48 Stepper Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nema-17-stepper-motor-4kg-type-17pm-j212beva1619-aef3a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615814624Nema-17_Stepper_Motor_1024x1024@2x-BsNVvtym.webp</image:loc>
+      <image:title>Nema-17 Stepper Motor 4Kg (Type 17PM-J212BEVA1619)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-4-model-b---4-gb-ram-aef42</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616011982Raspberry-pi4-model-b-4gb_1024x1024-BabKpVEs.webp</image:loc>
+      <image:title>Raspberry Pi 4 Model B - 4 GB RAM</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-pico---original-aef55</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616116149Raspberry-Pi-Pico_1024x1024@2x-pFlTpUii.webp</image:loc>
+      <image:title>Raspberry Pi Pico - Original</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-zero-w-wireless-with-in-built-wi-fi-a-aef77</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616190627Raspberry-Pi-Zero-W_1024x1024-DYcUyXe1.webp</image:loc>
+      <image:title>Raspberry Pi Zero W (Wireless) With in-built Wi-Fi and Bluetooth - Headerless</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5mp-raspberry-pi-34-model-b-camera-module-rev-13-w-aef7b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616364829Raspberry-Pi-5MP-Camera-Module_1024x1024-WYtN3UbL.webp</image:loc>
+      <image:title>5MP Raspberry Pi 3/4 Model B Camera Module Rev 1.3 with Cable</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/16x2-lcd-display-green-backlight-aef7f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561643757916x2-LCD-Display-Green_1024x1024@2x-C_sUliVF.webp</image:loc>
+      <image:title>16x2 LCD Display (Green Backlight)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/16x2-1602-lcd-display-blue-backlight-aef81</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561647659016x2LCDDisplay_BlueBacklight-DRWjJ1Rz.webp</image:loc>
+      <image:title>16x2 (1602) LCD Display (Blue Backlight)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/i2c-serial-interface-lcd-adapter-module-aef83</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616515229I2C-Serial-Interface-LCD-Adapter-Module_1024x1024@2x-COcU5H73.webp</image:loc>
+      <image:title>I2C Serial Interface LCD Adapter Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/oled-display-096-inch-i2c-interface-4-pin-blue-ssd-aef85</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616578167OLED-Display-0.96-Inch-I2C-Interface-3VWKcaEZ.webp</image:loc>
+      <image:title>OLED Display 0.96 Inch I2C Interface / 4 Pin Blue SSD1306</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/096-monochrome-oled-display-ssd1306-aef88</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616617289SSD1306-oled-display_1_1024x1024@2x-BY1NoCD8.webp</image:loc>
+      <image:title>0.96” Monochrome OLED Display (SSD1306)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/7-segment-display-common-anode---red---056-inch-aef8a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356166633247-Segment-Display_1024x1024-x81ImE0l.webp</image:loc>
+      <image:title>7-Segment Display (Common Anode) - Red - 0.56 inch</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/7-segment-display-common-cathode---red---056-inch-aef8c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356167026087-segment-display-common-cathode-Cl1GLBbC.webp</image:loc>
+      <image:title>7-Segment Display (Common Cathode) - Red - 0.56 inch</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/100v-10a-dual-led-voltmeter-ammeter-monitor-panel-aef8e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616774268100V-10A-Dual-LED-Voltmeter-Ammeter-Monitor-Panel-6phKW-xl.webp</image:loc>
+      <image:title>100V 10A Dual LED Voltmeter Ammeter Monitor Panel</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/036-inch-three-wire-dc-voltmeter-0-100v-aef90</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356168364520.36-Inch-Three-Wire-DC-Voltmeter-EfNf08LB.webp</image:loc>
+      <image:title>0.36 Inch Three Wire DC Voltmeter (0-100v)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/24-inch-tft-touchscreen-lcd-display-for-arduino-un-aef92</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616925190TFT-Touchscreen_1024x1024@2x-K5HM-Ijw.webp</image:loc>
+      <image:title>2.4 Inch TFT Touchscreen LCD Display for Arduino Uno</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/35-inch-tft-touchscreen-display-for-raspberry-pi-aef94</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/17356169651993.5inchTFT-Touchscreen-Display_1024x1024@2x.webp</image:loc>
+      <image:title>3.5 Inch TFT Touchscreen Display for Raspberry Pi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/digital-lcd-thermometer-with-electronic-display-fo-aef96</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617025286DigitalLCDThermometerModule_1024x1024@2x-Dyfgn8n1.webp</image:loc>
+      <image:title>Digital LCD Thermometer with Electronic Display for Environmental Temperature Measurement</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/sim900-gsmgprs-module-aef9a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617116135SIM900-GSM-module-Ny4F_Nvo.webp</image:loc>
+      <image:title>SIM900 GSM/GPRS Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/neo6mv2-gps-module-with-flight-controller-aef9c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617155194NEO6MV2-gps-module_1024x1024-ChfPt6mi.webp</image:loc>
+      <image:title>NEO6MV2 GPS Module with Flight Controller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/sim800l-gprs-gsm-module---quad-band-ttl-serial-por-aef9e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617190610SIM800LGPRSGSMModule-INrkjSKU.webp</image:loc>
+      <image:title>SIM800L GPRS GSM Module - Quad-Band TTL Serial Port- KG258</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/sim800l-v2-5v-gprs-gsm-module---quad-band-with-ant-aefa0</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617246754SIM800L-GPRS-Module-vvnECKuR.webp</image:loc>
+      <image:title>SIM800L V2 5V GPRS GSM Module - Quad-Band with Antenna</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq-3-gas-sensor-module-for-alcohol-detection-aefa2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617344169MQ-3-Module_1024x1024@2x-Dy08-UL5.webp</image:loc>
+      <image:title>MQ-3 Gas Sensor Module for Alcohol Detection</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq2-gas-sensor-module-aefa6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617441366MQ2-Gas-Sensor-Module@2x-B-4T4gyl.webp</image:loc>
+      <image:title>MQ2 Gas Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq-9-gas-sensor-module-for-carbon-monoxide-methane-aefa8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617472987MQ-9-Gas-Sensor-Module-for-Carbon-Monoxide-3rC9D8_r.webp</image:loc>
+      <image:title>MQ-9 Gas Sensor Module for Carbon Monoxide, Methane and LPG</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq-7-gas-sensor-module-for-carbon-monoxide-aefaa</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617508562MQ7-Gas-Sensor_1024x1024@2x-D6fAexLL.webp</image:loc>
+      <image:title>MQ-7 Gas Sensor Module for Carbon Monoxide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/dht22-temperature-and-humidity-sensor-module-aefac</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543082267DHT11-Digital-Temperature-and-Humidity-Sensor_1024x1024-Py61e3Nr.webp</image:loc>
+      <image:title>DHT22 Temperature and Humidity Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq135-air-quality-gas-sensor-module-aefb2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617703314MQ-135-Air-Quality-Gas-Sensor-Module_1024x1024@2x-BqK00EUu.webp</image:loc>
+      <image:title>MQ135 Air Quality Gas Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/acs712-30a-current-sensor-module-aefb4</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617809380ACS712-current-sensor_1024x1024@2x-DrP7x1GO.webp</image:loc>
+      <image:title>ACS712 30A Current Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/acs712-5a-current-sensor-module-aefb6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617809380ACS712-current-sensor_1024x1024@2x-DrP7x1GO.webp</image:loc>
+      <image:title>ACS712 5A Current Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/rain-drop-sensor-module-aefba</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617993340Rain-Drop-Sensor-Module24x1024@2x-DdfTl6Op.webp</image:loc>
+      <image:title>Rain Drop Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/capacitive-soil-moisture-sensor-v20-aefbc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618048021IMG_4509_1024x1024@2x-1WCCeAou.webp</image:loc>
+      <image:title>Capacitive Soil Moisture Sensor V2.0</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/heart-rate-oxygen-pulse-sensor-aefcf</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618458643MAX3010030102-HeartRate-Oxygen-Pulse-Sensor-DTT5hrPc.webp</image:loc>
+      <image:title>Heart Rate Oxygen Pulse Sensor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/heart-rate-pulse-sensor-module-aefd2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618529285Heartbeat-sensor-DJQLI6cd.webp</image:loc>
+      <image:title>Heart Rate Pulse Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/leonardo-r3-development-board---compatible-with-ar-aefde</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618683438Arduino-Leonard-DHLGWi9f.webp</image:loc>
+      <image:title>Leonardo R3 Development Board - Compatible with Arduino</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mega-2560-r3-development-board---compatible-with-a-aefe1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618713740Arduino-Mega-2560-R3-_WithoutCable-C3x9Lsbw.webp</image:loc>
+      <image:title>MEGA 2560 R3 Development Board - Compatible with Arduino</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ecg-heart-rate-monitor-sensor-module-with-ecg-cabl-aefe5</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618764845AD8232-ECG-Heart-Rate-Monitor-Sensor-Module-DBKL5Lwy.webp</image:loc>
+      <image:title>ECG Heart Rate Monitor Sensor Module with ECG Cables &amp; Electrodes</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/finger-print-sensor-module-aefe8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618833896Finger-Print-Sensor-Module_1024x1024@2x-C_v5FZcR.webp</image:loc>
+      <image:title>Finger Print Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/gt-521f32-finger-print-sensor-module-aefec</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618893932GT-521F32-Fingerprint-Sensor-Module_1024x1024@2x-BcnQpnTx.webp</image:loc>
+      <image:title>GT-521F32 Finger Print Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/sound-sensor-module-aeff5</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618992049LM393-Sound-Sensor-Module_1024x1024@2x-C3bo2vwh.webp</image:loc>
+      <image:title>Sound Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/microphone-lm393-sound-detection-module-aeff8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619031977KYMicrophoneLM393SoundDetectionModule-DaVpMvEv.webp</image:loc>
+      <image:title>Microphone LM393 Sound Detection Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/9x6mm-electret-microphone-dip-hole-af008</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356190754369x6-Electret-Microphone_1024x1024@2x-SmHteKBG.webp</image:loc>
+      <image:title>9x6mm Electret Microphone Dip-hole</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ntc-thermistor-10k-ohm-af013</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619133758NTC-Thermistor1024x1024@2x-CoOTmYBs.webp</image:loc>
+      <image:title>NTC Thermistor 10K Ohm</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/10k-ohm-05w-103-multiturn-variable-resistor-trimpo-af015</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619177720Variable-Resistor-Trimpot-Trimmer-CwHdGQF6.webp</image:loc>
+      <image:title>10K Ohm 0.5W (103) Multiturn Variable Resistor Trimpot Trimmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/50k-ohm-05w-503-multiturn-variable-resistor-trimpo-af01b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619177720Variable-Resistor-Trimpot-Trimmer-CwHdGQF6.webp</image:loc>
+      <image:title>50K Ohm 0.5W (503) Multiturn Variable Resistor Trimpot Trimmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/20k-ohm-05w-203-multiturn-variable-resistor-trimpo-af01e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619177720Variable-Resistor-Trimpot-Trimmer-CwHdGQF6.webp</image:loc>
+      <image:title>20K Ohm 0.5W (203) Multiturn Variable Resistor Trimpot Trimmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/100k-present-potentiometer-trimmer-trimpot-af033</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619364377100KPresentPotentiometerTrimmerTrimpot-ChAjaeN_.webp</image:loc>
+      <image:title>100K Present Potentiometer / Trimmer / Trimpot</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1k-ohm-preset-potentiometer-pot-af03a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356195401161K-Ohm-Preset-Potentiometer_1024x1024@2x-B6f7HWht.webp</image:loc>
+      <image:title>1K Ohm Preset Potentiometer (POT)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/555-timer-ic-af042</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619619436555-Timer-IC-BLtfeUuD.webp</image:loc>
+      <image:title>555 Timer IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lm358-dual-op-amp-ic-af046</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619690257LM358-IC_1024x1024@2x-B4avk7-N.webp</image:loc>
+      <image:title>LM358 Dual Op Amp IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lm324---low-power-quad-op-amp-ic-af048</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619733375LM324-IC_6bd44bea-CTkO0zST.webp</image:loc>
+      <image:title>LM324 - Low Power Quad Op-Amp IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/uln2003-darlington-array-ic-af04a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619774194ULN2003-Darlington-Array-IC-bxcoDNdZ.webp</image:loc>
+      <image:title>ULN2003 Darlington Array IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lm741-single-op-amp-ic-af04c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619842616LM741_1024x1024-Cg1b9fXL.webp</image:loc>
+      <image:title>LM741 Single Op-Amp IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4017-decade-counter-ic-af04e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619967048IMG_0523_1024x1024@2x-DJmR3gIU.webp</image:loc>
+      <image:title>CD4017 Decade Counter IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4047cf4047---monostableastable-multivibrator-ic-af055</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620004198CD4047_1024x1024@2x-CepmAmUH.webp</image:loc>
+      <image:title>CD4047/CF4047 - Monostable/Astable Multivibrator IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4011---quad-2-input-nand-gate-ic-af057</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620046268CD4011-IC_1024x1024@2x-BtKvrEGF.webp</image:loc>
+      <image:title>CD4011 - Quad 2-Input NAND Gate IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4052-4-channel-analog-multiplexer-ic-af05b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620129301CD4052-Multiplexer-IC_1024x1024@2x-CS7fZRj9.webp</image:loc>
+      <image:title>CD4052 4 Channel Analog Multiplexer IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4001---quad-2-input-nor-gate-ic-af05d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620179909CD4001_1024x1024@2x-2f74xcwQ.webp</image:loc>
+      <image:title>CD4001 - Quad 2-Input NOR Gate IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4060---14-stage-ripple-carry-binary-counter-ic-de402</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620895108CD4040_1024x1024@2x-CAyw8mTh.webp</image:loc>
+      <image:title>CD4060 - 14-stage Ripple Carry Binary Counter IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4013---dual-d-type-flip-flop-ic-de404</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620486898CD4013-IC_1024x1024@2x-C24QSakO.webp</image:loc>
+      <image:title>CD4013 - Dual D-type Flip-Flop IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/74hc595---8-bit-serial-to-parallel-shift-register--de406</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562052468474HC595-IC_1024x1024@2x-DrGXJYkK.webp</image:loc>
+      <image:title>74HC595 - 8-bit Serial-to-Parallel Shift Register IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/74hc595n-shift-register8-bit-serial-to-parallel-ic-de408</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620562440-0cX7J_ml.webp</image:loc>
+      <image:title>74HC595N shift register8 bit serial to parallel IC dip 16</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/16-pin-dip-ic-basesocket-de40a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620591927IMG_6777_1024x1024@2x-BTQaDgEm.webp</image:loc>
+      <image:title>16 Pin DIP IC Base/Socket</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/8-pin-dip-ic-basesocket-de40c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356206179598-pin-dip-ic-socket_1024x1024@2x-BaIw-qAL.webp</image:loc>
+      <image:title>8 Pin DIP IC Base/Socket</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/14-pin-dip-ic-basesocket-de410</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562065002114-Pin-IC-Base-CMJ6jGrT.webp</image:loc>
+      <image:title>14 Pin DIP IC Base/Socket</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-dip-ic-basesocket-de412</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620689522IMG_6757_1024x1024@2x-TL7NpzpC.webp</image:loc>
+      <image:title>40 Pin DIP IC Base/Socket</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/74hc194-4-bit-universal-bi-directional-shift-regis-de417</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562079032274HC194N-Resistor_1024x1024@2x-DDUzzNxu.webp</image:loc>
+      <image:title>74HC194 4-bit universal bi-directional Shift Register</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ht12d-rf-decoder-de419</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620838125HT12D_RFDecoder_1024x1024@2x-C7iRQE9z.webp</image:loc>
+      <image:title>HT12D (RF Decoder)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4040---12-stage-ripple-carry-binary-counter-ic-de41b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620895108CD4040_1024x1024@2x-CAyw8mTh.webp</image:loc>
+      <image:title>CD4040 - 12 Stage Ripple Carry Binary Counter IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ht12e-rf-encoder-de41d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735620941132HT12E-RF-Encoder_1024x1024@2x-ToJbBatK.webp</image:loc>
+      <image:title>HT12E (RF Encoder)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/74ls06---hex-inverterbuffer-ic-de41f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562099599874LS06-IC_1024x1024@2x-BlvnE-os.webp</image:loc>
+      <image:title>74LS06 - Hex Inverter/Buffer IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cd4093---quad-2-input-nand-schmitt-trigger-ic-de421</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621033499CD4093-IC_1024x1024@2x-Dxp516z8.webp</image:loc>
+      <image:title>CD4093 - Quad 2-Input NAND Schmitt Trigger IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/el817c-optocouplerphototransistor-ic-de423</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621069925EL817C-IC_1024x1024@2x-47MOLGk5.webp</image:loc>
+      <image:title>EL817C Optocoupler/Phototransistor IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mct2e-optocouplerphototransistor-ic-de425</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/categories/ics.jpg</image:loc>
+      <image:title>MCT2E Optocoupler/Phototransistor IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/moc3021-triac-driver-optocoupleropto-isolator-ic-de429</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621146158MOC3021-Bl6TmXG7.webp</image:loc>
+      <image:title>MOC3021 Triac Driver Optocoupler/Opto-isolator IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/moc3063-zero-cross-triac-optocoupleropto-isolator--de42b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621179733MOC3063-IC_1_1024x1024@2x-Bd0K4j-7.webp</image:loc>
+      <image:title>MOC3063 Zero Cross Triac Optocoupler/Opto-Isolator IC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/attiny85-8-bit-avr-microcontroller-de435</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621340887ATTINY85-microcontroller_1024x1024-Ccet_GIi.webp</image:loc>
+      <image:title>ATTINY85 8-bit AVR Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/atmega8a-microcontroller-de437</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621393206ATmega8A-Microcontroller-B1A5X_sf.webp</image:loc>
+      <image:title>ATmega8A Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/atmega328p-pu-microcontroller-de439</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621433303ATmega328PMicrocontroller-DKnXukjn.webp</image:loc>
+      <image:title>ATmega328P-PU Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/at89s52---8051-microcontroller-de43b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621464306AT89C51AT89S52-8051Microcontroller-BC1Wl8aD.webp</image:loc>
+      <image:title>AT89S52 - 8051 Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pic16f877a-8-bit-pic-microcontroller-de43d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621516765PIC16F877A-Microcontroller-CCcD5jXu.webp</image:loc>
+      <image:title>PIC16F877A 8-bit PIC Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pic18f4520-8-bit-pic-microcontroller-de43f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621555337PIC18F4520-Microcontroller_1024x1024@2x-M1Yc8qXd.webp</image:loc>
+      <image:title>PIC18F4520 8-bit PIC Microcontroller</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pro-mini-atmega328p-5v16m-development-board---comp-b3bb2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621901269Arduino-Pro-BPTFYEYz.webp</image:loc>
+      <image:title>Pro Mini ATMEGA328P 5V/16M Development Board - Compatible with Arduino</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/irfz44-n-channel-mosfet-b3bb6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621992292IRFZ44-MOSFET-CEM2OKp9.webp</image:loc>
+      <image:title>IRFZ44 N-Channel MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/irf9540n-p-channel-power-mosfet-b3bb8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622024839IRF9540N-MOSFET_1024x1024-DCA-3aan.webp</image:loc>
+      <image:title>IRF9540N P-Channel Power MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/irf540-n-channel-mosfet-b3bba</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622056783IRF540-MOSFET_1024x1024-DgBTKby-.webp</image:loc>
+      <image:title>IRF540 N-Channel MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/irfp250n-tkfp250n---n-channel-power-mosfet-b3bbc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622096729IRFP250N-N-Channel-Power-MOSFET_1024x1024@2x-BK7TNsNc.webp</image:loc>
+      <image:title>IRFP250N / TKFP250N - N Channel Power MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bd139-npn-power-transistor-sot-32-b3bbe</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1735622141960BD139_1024x1024@2x.webp</image:loc>
+      <image:title>BD139 NPN Power Transistor (SOT-32)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bd140-pnp-transistor-to-126-b3bc0</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622185150BD140-transistor_1024x1024@2x-Bjc_ZaSc.webp</image:loc>
+      <image:title>BD140 PNP Transistor (TO-126)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/stp55nf06---n-channel-mosfet-b3bc2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622248404STP55NF06-N-Channel-MOSFET-De_-2uGP.webp</image:loc>
+      <image:title>STP55NF06 - N Channel MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/irf3205-n-channel-power-mosfet-b3bc4</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622319032IRF3205-MOSFET_1_1024x1024-BFA0GxQT.webp</image:loc>
+      <image:title>IRF3205 N-Channel Power MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/n-channel-2n7000-mosfet-transistor-b3bc6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356223603542n7000_1024x1024@2x-DWLwlims.webp</image:loc>
+      <image:title>N-channel 2N7000 MOSFET Transistor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bs170-n-channel-switching-mosfet-b3bc8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622397028BS170-MOSFET_1024x1024@2x-CO3FJ5t9.webp</image:loc>
+      <image:title>BS170 N-Channel Switching MOSFET</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bt136-triac-b3bca</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622447236BT136-TRIAC-Bo7oJElO.webp</image:loc>
+      <image:title>BT136 TRIAC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bta16-triac-1000v-16a-b3bcc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622505577BTA16-TRIAC-CV1bp543.webp</image:loc>
+      <image:title>BTA16 TRIAC 1000V 16A</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bta139-triac-800v-16a-b3bd0</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622579807BTA139-TRIAC_1024x1024@2x-D6Eq1A_Q.webp</image:loc>
+      <image:title>BTA139 TRIAC 800V 16A</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-2000mah-rechargeable-battery-b3bd2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562263128118650-Li-ion-2000mAh-Rechargeable-Battery-CjJbyE7S.webp</image:loc>
+      <image:title>18650 Li-ion 2000mAh Rechargeable Battery</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-rechargeable-battery-1c-1200-mah---or-b3bd4</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356226645341200mah-battery_1024x1024@2x-6xj6upz0.webp</image:loc>
+      <image:title>18650 Li-ion Rechargeable Battery 1C (1200 mAh) - Original</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-2500mah-rechargeable-battery-b3bd6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622715962Hongli-18650-Li-ion-2500mAh-Battery_1024x1024-DF6mUIyv.webp</image:loc>
+      <image:title>18650 Li-ion 2500mAh Rechargeable Battery</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-2200mah-rechargeable-battery-b3bd8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562276321818650-Li-ion-2200mAh-Rechargeable-Battery-Copy-CSZQg7nk.webp</image:loc>
+      <image:title>18650 Li-ion 2200mAh Rechargeable Battery</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-rechargeable-battery-2000-mah---origi-b3bda</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562280310618650-Li-ion-Rechargeable-Battery-CWfsgGt9.webp</image:loc>
+      <image:title>18650 Li-ion Rechargeable Battery (2000 mAh) - Original</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/18650-li-ion-2600mah-3c-rechargeable-battery-b3bdc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562285114218650-Li-ion-2600mAh-Battery-PcHj6Q2V.webp</image:loc>
+      <image:title>18650 Li-ion 2600mAh 3C Rechargeable Battery</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32-camera-development-board-wifibluetooth-modul-b3be1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622977315ESP32CameraDevelopmentBoardWiFi-CUunQufd.webp</image:loc>
+      <image:title>ESP32 Camera Development Board WiFi+Bluetooth Module with OV2640 Camera Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32s-38pin-development-board-wifibluetooth-b3be3</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623025127ESP32S-Development-Board_1024x1024@2x-BA0D-xXr.webp</image:loc>
+      <image:title>ESP32S 38Pin Development Board (WIFI+BLUETOOTH)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32-wroom-32-mcu-module-b3be5</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623054257ESP32-WROOM-32-MCUModule_1024x1024-DKxVyugK.webp</image:loc>
+      <image:title>ESP32 WROOM-32 MCU Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp8266-nodemcu-cp2102-wifi-development-board-b3be7</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623119454ESP8266-NodeMCU-Board-EwE8y9p0.webp</image:loc>
+      <image:title>ESP8266 NodeMCU CP2102 WiFi Development Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp8266-ch340-nodemcu-wi-fi-module-b3be9</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623156235ESP8266-CH340-Module-D6hrXY9B.webp</image:loc>
+      <image:title>ESP8266 CH340 NodeMCU Wi-Fi Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp-01-esp8266-01-wifi-transceiver-module-b3beb</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623202248ESP8266-01-module_1024x1024@2x-mklX9wgR.webp</image:loc>
+      <image:title>ESP-01 ESP8266-01 WiFi Transceiver Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp-12f-esp8266-wireless-wifi-module-b3bf1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623247636ESP-12F-Wifi-module_1024x1024@2x-DyMCSzsG.webp</image:loc>
+      <image:title>ESP-12F ESP8266 Wireless WiFi Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lc-01-51-usb-asp-avr-programmer-b3bf3</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623305452USB-ASP-Programmer_1024x1024@2x-XhlEFWl7.webp</image:loc>
+      <image:title>LC-01 51 USB-ASP AVR Programmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pic-icd2---pic-kit-3-and-pic-kit-2-programming-bur-b3bf5</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623349348IMG_4054_1024x1024@2x-BxkaLJLx.webp</image:loc>
+      <image:title>PIC ICD2 - PIC kit 3 and PIC kit 2 Programming Burner Adapter</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/jumper-wire-combo---male-to-male-male-to-female-an-b3bf7</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623402551Jumper-Wires-Combo_1024x1024@2x-D9-vK71T.webp</image:loc>
+      <image:title>Jumper Wire Combo - Male to Male, Male to Female and Female to Female Breadboard Connecting Wires (10 Qty Each)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/male-to-female-connecting-wires-jumper-wires-set-o-b3bf9</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623446111male-to-female-jumper-wires_1024x1024@2x-ysXouBoN.webp</image:loc>
+      <image:title>Male to Female connecting wires / Jumper wires (set of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/female-to-female-connecting-wires-jumper-wires-set-b3bfc</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623547447female-to-female-jumper-wires_1024x1024@2x-BxCUi1es.webp</image:loc>
+      <image:title>Female to Female Connecting Wires / Jumper Wires (Set of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/arduino-unomega-programming-cable-b3c02</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623656577Arduino-Programming-Cable_1024x1024@2x-B1IGkc4f.webp</image:loc>
+      <image:title>Arduino Uno/MEGA Programming Cable</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/arduino-nano-cable-blueblack-b3c04</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623683219Arduino-Nano-Cabel-DGn0mSFP.webp</image:loc>
+      <image:title>Arduino Nano Cable (Blue/Black)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/433mhz-sx1278-lora-long-range-rf-wireless-module-b3c34</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624042058SX1278-LoRa-Module_1024x1024-BH5w3WkC.webp</image:loc>
+      <image:title>433MHZ SX1278 LoRa Long Range RF Wireless Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/433mhz-rf-transmitter-and-receiver-radio-module-b3c36</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624120894RF-Transmitter-Receiver-Module_1024x1024@2x-DgQ72onH.webp</image:loc>
+      <image:title>433mHz RF Transmitter and Receiver Radio Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nrf24l01palna-wireless-24ghz-rf-transceiver-module-b3c38</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624156874RF-Transceiver-Module-with-SMA-Antenna_1024x1024@2x-YqYvlgAS.webp</image:loc>
+      <image:title>nRF24L01+PA+LNA Wireless 2.4GHz RF Transceiver Module with SMA Antenna</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nrf24l01-24f-rf-transceiver-module-b3c3a</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624194049NRF24L01-RF-module_1024x1024@2x-DrZZPo2p.webp</image:loc>
+      <image:title>NRF24L01 2.4F RF Transceiver Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/433mhz-rf-transmitter-and-receiver-wireless-module-b3c3d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624230773RFTransmitterandReceiverWirelessModule-3_1024x1024@2x-6B0R_DH-.webp</image:loc>
+      <image:title>433MHz RF Transmitter and Receiver Wireless Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ai-thinker-lora-module-ra-02---433mhz-b3c3f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624291172Ai-Thinker_1024x1024@2x-_2GHWD6N.webp</image:loc>
+      <image:title>Ai Thinker Lora Module (RA-02) - 433Mhz</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/hc12-si4463-wireless-serial-port-communication-mod-b3c41</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624747556HC12-SI4463-Wireless-Communication-Module_1024x1024@2x-D6n53BAb.webp</image:loc>
+      <image:title>HC12 SI4463 Wireless Serial Port Communication Module 433Mhz</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/usb-to-micro-usb-cable-for-nodemcu-and-raspberry-p-b3c49</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625215280USBtomicro-USBCableforRaspberryPi_1024x1024-CzIg7IjP.webp</image:loc>
+      <image:title>USB to micro-USB Cable for NodeMCU and Raspberry Pi  4 reviews</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/push-to-on-button---2a-250v-b3c4b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625275260Push-Button-On-Off-Switch-2A-250V_1024x1024@2x-Du_9ENBF.webp</image:loc>
+      <image:title>Push to ON Button - 2A 250V</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/6-pin-square-7mmx7mm-dpdt-mini-push-button-on-off--b3c4d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625326770DPDT-Mini-Push-Button_1024x1024@2x-Dd_r-o8r.webp</image:loc>
+      <image:title>6 Pin Square 7mmx7mm DPDT Mini Push Button / On Off Switch</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bump-switch---spst-snap-action-with-lever-micro-sw-b3c4f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625370280Bump-switch_1024x1024-Bh6odGJ8.webp</image:loc>
+      <image:title>Bump Switch - SPST Snap Action with Lever (Micro Switch)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/push-button-2-pin-tactile-micro-switch-b3c51</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625413125Push-Button-_2-Pin-Tactile-Micro-Switch_1024x1024@2x-DSgFgyK5.webp</image:loc>
+      <image:title>Push Button (2 Pin Tactile Micro Switch)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/push-button-4-pin-tactile-micro-switch-b3c53</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625449139Push-Button-Chmd8Egk.webp</image:loc>
+      <image:title>Push Button (4-Pin Tactile Micro Switch)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4007-general-purpose-rectifier-diode-1a-b3c57</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356255253491N4007_1024x1024@2x-X8gDMeBZ.webp</image:loc>
+      <image:title>1N4007 General Purpose Rectifier Diode 1A</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4007-diode-pack-of-5-b3c59</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356255253491N4007_1024x1024@2x-X8gDMeBZ.webp</image:loc>
+      <image:title>1N4007 Diode (Pack of 5)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n5408-general-purpose-rectifier-diode-b3c5d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356256223481N5408-Diode_1024x1024@2x-IXWhJGqx.webp</image:loc>
+      <image:title>1N5408 General Purpose Rectifier Diode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4733a-51v-zener-diode-b3c5f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356256560181N4733A-diode_1024x1024@2x-B17EP6TH.webp</image:loc>
+      <image:title>1N4733A 5.1V Zener Diode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4742a-12v-zener-diode-b3c61</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356256560181N4733A-diode_1024x1024@2x-B17EP6TH.webp</image:loc>
+      <image:title>1N4742A 12V Zener Diode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4740a-10v---zener-diode-b3c63</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356257294201N4740A-Zener-Diode_1024x1024-DxQcgj7E.webp</image:loc>
+      <image:title>1N4740A 10V - Zener Diode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/10a10-rectifier-diode---10a-1000v-general-purpose-b3c65</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562576238710A10-Rectifier-Diode_1024x1024@2x-BNcszjBR.webp</image:loc>
+      <image:title>10A10 Rectifier Diode - 10A 1000V General Purpose</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1n4728a-33v-zener-diode-b3c67</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356258034661N4728A-diode_1024x1024@2x-BBnZOKB4.webp</image:loc>
+      <image:title>1N4728A 3.3V Zener Diode</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/db3-diac-trigger-diode-b3c69</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625853032Trigger-Diode_1024x1024@2x-ycLB53Mq.webp</image:loc>
+      <image:title>DB3 Diac (Trigger Diode)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2x3-inch-single-side-copper-plate-perf-board-for-p-b3c6d</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625934471Perf-Board-for-PCB_1024x1024@2x-Cobxa2OC.webp</image:loc>
+      <image:title>2x3 inch Single Side Copper Plate Perf Board for PCB Prototype / Dotted Board / General Purpose PCB / Zero PCB</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/general-purpose-universal-pcb-for-prototype-15x10c-b3c6f</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625974161Perf-board_1024x1024@2x-Ckh2ritd.webp</image:loc>
+      <image:title>General Purpose Universal PCB for Prototype (15x10)cm</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-straight-female-header-pins---berg-strips-b3c71</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562601123740-Pin-Straight-Female-Header-Pins-CZYaIUx6.webp</image:loc>
+      <image:title>40 Pin Straight Female Header Pins - Berg Strips</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-straight-male-header-pins---berg-strips-b3c74</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562603935540-Pin-Straight-Male-Header-Pins_1024x1024-BQACQ7s9.webp</image:loc>
+      <image:title>40 Pin Straight Male Header Pins - Berg Strips</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/fr4-copper-clad-plate-laminate-single-side-pcb-b3c76</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626077712FR4-Copper-Clad-Plate-Laminated_1024x1024@2x-BUBWs8k5.webp</image:loc>
+      <image:title>FR4 Copper Clad Plate Laminate Single Side PCB</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pcb-etching-solution-powder---ferrous-chloride-pcb-b3c78</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626201381th-BvP9OYqS.webp</image:loc>
+      <image:title>PCB Etching Solution Powder - Ferrous Chloride PCB Etching Agent For Diy PCB Making Ferric</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pickit2-programmer-b3c7c</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626308929PICKIT2-PROGRAMMER-KIT-CQ0IeMVe.webp</image:loc>
+      <image:title>PICKIT2 Programmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/8051-avr-usb-asp-isp-microcontroller-programmer-fo-b3c7e</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356264690358051-and-avr-usb-isp-programmer-781-DGhY6GG4.webp</image:loc>
+      <image:title>8051 AVR USB ASP ISP Microcontroller Programmer For AT89S52,AT89S51/xx,ATmega AVR IC Chip etc (2in1)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ky025-reed-switch-module-b3c87</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626562897Ky025-Reed-Switch-Module_1024x1024@2x-CWBS1x-X.webp</image:loc>
+      <image:title>Ky025 Reed Switch Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/12v-1a-transformer-b3c89</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626749983619g6nG3eUL._SL1500_-DrviwKb1.webp</image:loc>
+      <image:title>12V 1A Transformer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/12-0-12-stepdown-transformer-2a-b3c90</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562692102761PGYmUXvVL._SL1000_-CCOIqD81.webp</image:loc>
+      <image:title>12-0-12 Stepdown Transformer 2A</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-pico-w-b3c94</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616116149Raspberry-Pi-Pico_1024x1024@2x-pFlTpUii.webp</image:loc>
+      <image:title>Raspberry Pi Pico W</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-3-model-b-with-onboard-wifi-and-bluet-b3c96</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735627251725Screenshot%202024-12-31%20115926-B3aul5w1.webp</image:loc>
+      <image:title>Raspberry Pi 3 – Model B with Onboard WiFi and Bluetooth</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ldr-sensor-light-dependent-resistor---5mm-1b511</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735640163550273_1_1024x1024@2x-BDaDIJVO.webp</image:loc>
+      <image:title>LDR Sensor (Light Dependent Resistor) - 5mm</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/smart-sewage-worker-safety-system-using-lora-3c2af</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1737828270503IMG_20250124_224657.jpg</image:loc>
+      <image:title>Smart Sewage Worker Safety System Using Lora</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/smart-agriculture-automation-using-lora-3c2b1</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1737828445648IMG_20241126_133127.jpg</image:loc>
+      <image:title>Smart  Agriculture Automation using LoRa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nrf24l01-3-phase-motor-starter-3c2b6</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1737828701378IMG_20240424_194312.jpg</image:loc>
+      <image:title>NRF24L01   3 Phase Motor Starter</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/driver-safety-alcohol-detection-alert-system-3c2b8</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1737828869307IMG_20240412_233405.jpg</image:loc>
+      <image:title>Driver safety Alcohol Detection &amp; alert system</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/otp-based-door-lock-system-3c2ba</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1737828967115IMG_20240406_211122.jpg</image:loc>
+      <image:title>OTP Based Door Lock System</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/stm32f103c8t6-blue-pill-arm-cortex-m3-development-board-210</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/stm32-board-real.jpg</image:loc>
+      <image:title>STM32F103C8T6 Blue Pill ARM Cortex-M3 Development Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/stm32f411ceu6-black-pill-100mhz-arm-development-board-type-c-211</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/stm32-board-real.jpg</image:loc>
+      <image:title>STM32F411CEU6 Black Pill 100MHz ARM Development Board (Type-C)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32-s3-devkitc-dual-core-wi-fi-ble-5-0-board-type-c-212</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/esp32-board-real.jpg</image:loc>
+      <image:title>ESP32-S3 DevKitC Dual-Core Wi-Fi + BLE 5.0 Board (Type-C)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32-c3-supermini-wi-fi-bluetooth-le-risc-v-board-213</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/esp32-c3-real.jpg</image:loc>
+      <image:title>ESP32-C3 SuperMini Wi-Fi &amp; Bluetooth LE RISC-V Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-5-model-b-4gb-ram-single-board-computer-214</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616011982Raspberry-pi4-model-b-4gb_1024x1024-BabKpVEs.webp</image:loc>
+      <image:title>Raspberry Pi 5 Model B — 4GB RAM Single Board Computer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-5-model-b-8gb-ram-single-board-computer-215</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616011982Raspberry-pi4-model-b-4gb_1024x1024-BabKpVEs.webp</image:loc>
+      <image:title>Raspberry Pi 5 Model B — 8GB RAM Single Board Computer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/raspberry-pi-zero-2-w-with-built-in-wi-fi-bluetooth-216</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616190627Raspberry-Pi-Zero-W_1024x1024-DYcUyXe1.webp</image:loc>
+      <image:title>Raspberry Pi Zero 2 W with Built-in Wi-Fi &amp; Bluetooth</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/rp2040-zero-dual-core-arm-cortex-m0-mini-board-type-c-217</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616116149Raspberry-Pi-Pico_1024x1024@2x-pFlTpUii.webp</image:loc>
+      <image:title>RP2040-Zero Dual-Core ARM Cortex-M0+ Mini Board (Type-C)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/arduino-nano-v3-type-c-compatible-atmega328p-board-soldered-218</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/arduino-nano-real.jpg</image:loc>
+      <image:title>Arduino Nano V3 Type-C Compatible ATmega328P Board (Soldered)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/arduino-due-r3-sam3x8e-32-bit-arm-cortex-m3-board-with-cable-219</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618713740Arduino-Mega-2560-R3-_WithoutCable-C3x9Lsbw.webp</image:loc>
+      <image:title>Arduino Due R3 SAM3X8E 32-Bit ARM Cortex-M3 Board (With Cable)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/digispark-attiny85-micro-usb-development-board-220</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/arduino-nano-real.jpg</image:loc>
+      <image:title>Digispark ATtiny85 Micro USB Development Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/arduino-uno-r3-prototype-screw-terminal-expansion-shield-221</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625934471Perf-Board-for-PCB_1024x1024@2x-Cobxa2OC.webp</image:loc>
+      <image:title>Arduino UNO R3 Prototype Screw Terminal Expansion Shield</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/esp32-30-pin-38-pin-gpio-terminal-screw-breakout-shield-222</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/esp32-board-real.jpg</image:loc>
+      <image:title>ESP32 30-Pin / 38-Pin GPIO Terminal Screw Breakout Shield</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cnc-shield-v3-engraving-machine-expansion-board-for-arduino-uno-223</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>CNC Shield V3 Engraving Machine Expansion Board for Arduino UNO</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/wemos-d1-mini-esp8266-4mb-lua-wi-fi-iot-board-224</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/wemos-d1-mini-real.jpg</image:loc>
+      <image:title>Wemos D1 Mini ESP8266 4MB Lua Wi-Fi IoT Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/wemos-d1-r32-esp32-wi-fi-bluetooth-uno-form-factor-board-225</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/esp32-board-real.jpg</image:loc>
+      <image:title>Wemos D1 R32 ESP32 Wi-Fi + Bluetooth UNO Form Factor Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/l298n-dual-h-bridge-2a-dc-stepper-motor-driver-module-226</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>L298N Dual H-Bridge 2A DC &amp; Stepper Motor Driver Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/l293d-4-channel-motor-driver-shield-for-arduino-uno-mega-227</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>L293D 4-Channel Motor Driver Shield for Arduino UNO / Mega</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tb6600-4a-9-42v-microstepping-cnc-stepper-motor-driver-228</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>TB6600 4A 9–42V Microstepping CNC Stepper Motor Driver</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/a4988-stepper-motor-driver-module-with-aluminum-heatsink-229</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>A4988 Stepper Motor Driver Module with Aluminum Heatsink</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/drv8825-high-current-stepper-motor-driver-module-with-heatsink-230</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>DRV8825 High-Current Stepper Motor Driver Module with Heatsink</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tmc2209-v1-2-silent-stepper-motor-driver-uart-256-microsteps-231</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>TMC2209 V1.2 Silent Stepper Motor Driver UART (256 Microsteps)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bts7960-43a-high-power-h-bridge-dc-motor-driver-module-232</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>BTS7960 43A High-Power H-Bridge DC Motor Driver Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/uln2003-5v-stepper-motor-driver-board-for-28byj-48-233</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/stepper-uln2003-real.jpg</image:loc>
+      <image:title>ULN2003 5V Stepper Motor Driver Board for 28BYJ-48</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mg995-metal-gear-high-torque-servo-motor-13-kg-cm-234</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615365758SG90-Servo-Motor_1024x1024@2x-CphuOZt2.webp</image:loc>
+      <image:title>MG995 Metal Gear High-Torque Servo Motor (13 kg·cm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mg90s-9g-micro-metal-gear-servo-motor-235</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615365758SG90-Servo-Motor_1024x1024@2x-CphuOZt2.webp</image:loc>
+      <image:title>MG90S 9g Micro Metal Gear Servo Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/a2212-1000kv-outrunner-brushless-bldc-drone-motor-with-mount-236</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bldc-outrunner-real.jpg</image:loc>
+      <image:title>A2212 1000KV Outrunner Brushless BLDC Drone Motor with Mount</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/30a-brushless-bldc-esc-electronic-speed-controller-with-5v-2a-bec-237</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bldc-outrunner-real.jpg</image:loc>
+      <image:title>30A Brushless BLDC ESC Electronic Speed Controller with 5V 2A BEC</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/200-rpm-12v-johnson-geared-heavy-duty-dc-motor-238</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>200 RPM 12V Johnson Geared Heavy Duty DC Motor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/300-rpm-bo-geared-motor-65mm-rubber-robot-wheel-pair-239</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>300 RPM BO Geared Motor + 65mm Rubber Robot Wheel Pair</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/12v-dc-electric-solenoid-cabinet-smart-door-lock-240</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615485221Mini-DC-Submersible-Pump_1024x1024@2x-EHQ39xAI.webp</image:loc>
+      <image:title>12V DC Electric Solenoid Cabinet &amp; Smart Door Lock</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5v-single-channel-relay-module-12v-mini-water-solenoid-valve-241</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735615485221Mini-DC-Submersible-Pump_1024x1024@2x-EHQ39xAI.webp</image:loc>
+      <image:title>5V Single-Channel Relay Module + 12V Mini Water Solenoid Valve</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pwm-dc-motor-speed-controller-12v-40v-10a-with-knob-242</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>PWM DC Motor Speed Controller 12V-40V 10A with Knob</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nema-17-42x40mm-hybrid-bipolar-stepper-motor-with-1m-cable-243</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/nema17-stepper-real.jpg</image:loc>
+      <image:title>NEMA 17 42x40mm Hybrid Bipolar Stepper Motor with 1m Cable</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mpu-6050-6-axis-accelerometer-gyroscope-sensor-module-gy-521-244</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/mpu6050-real.jpg</image:loc>
+      <image:title>MPU-6050 6-Axis Accelerometer &amp; Gyroscope Sensor Module (GY-521)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bme280-digital-temperature-humidity-barometric-pressure-sensor-245</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/dht22-sensor-real.jpg</image:loc>
+      <image:title>BME280 Digital Temperature, Humidity &amp; Barometric Pressure Sensor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bmp280-barometric-pressure-altitude-sensor-module-246</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/dht22-sensor-real.jpg</image:loc>
+      <image:title>BMP280 Barometric Pressure &amp; Altitude Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/hx711-load-cell-24-bit-adc-amplifier-5kg-weight-sensor-beam-247</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/mpu6050-real.jpg</image:loc>
+      <image:title>HX711 Load Cell 24-Bit ADC Amplifier + 5kg Weight Sensor Beam</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/rc522-13-56mhz-rfid-reader-writer-module-with-card-keyfob-248</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/rfid-rc522-real.jpg</image:loc>
+      <image:title>RC522 13.56MHz RFID Reader/Writer Module with Card &amp; Keyfob</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ds18b20-waterproof-stainless-steel-digital-temperature-probe-1m-249</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ds18b20-probe-real.png</image:loc>
+      <image:title>DS18B20 Waterproof Stainless Steel Digital Temperature Probe (1m)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ina219-i2c-bi-directional-dc-current-power-monitor-module-250</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617809380ACS712-current-sensor_1024x1024@2x-DrP7x1GO.webp</image:loc>
+      <image:title>INA219 I2C Bi-Directional DC Current &amp; Power Monitor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/max30102-heart-rate-spo2-blood-oxygen-pulse-sensor-module-251</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618458643MAX3010030102-HeartRate-Oxygen-Pulse-Sensor-DTT5hrPc.webp</image:loc>
+      <image:title>MAX30102 Heart Rate &amp; SpO2 Blood Oxygen Pulse Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/vl53l0x-time-of-flight-tof-laser-distance-sensor-up-to-2m-252</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ultrasonic-sensor-real.jpg</image:loc>
+      <image:title>VL53L0X Time-of-Flight (ToF) Laser Distance Sensor (Up to 2m)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/adxl345-3-axis-digital-accelerometer-sensor-module-253</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/mpu6050-real.jpg</image:loc>
+      <image:title>ADXL345 3-Axis Digital Accelerometer Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/yf-s201-1-2-inch-hall-effect-water-flow-rate-sensor-1-30-l-min-254</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617993340Rain-Drop-Sensor-Module24x1024@2x-DdfTl6Op.webp</image:loc>
+      <image:title>YF-S201 1/2 Inch Hall-Effect Water Flow Rate Sensor (1–30 L/min)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tds-water-quality-conductivity-meter-sensor-probe-board-255</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618048021IMG_4509_1024x1024@2x-1WCCeAou.webp</image:loc>
+      <image:title>TDS Water Quality / Conductivity Meter Sensor Probe + Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/optical-turbidity-water-clarity-sensor-module-probe-256</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617993340Rain-Drop-Sensor-Module24x1024@2x-DdfTl6Op.webp</image:loc>
+      <image:title>Optical Turbidity Water Clarity Sensor Module + Probe</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tcrt5000-infrared-reflective-line-tracking-sensor-module-257</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543192868LM393-Photoelectric-Sensor-Module_1024x1024@2x-CNOUKh8J.webp</image:loc>
+      <image:title>TCRT5000 Infrared Reflective Line Tracking Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5-channel-ir-line-follower-sensor-array-module-for-robotics-258</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543192868LM393-Photoelectric-Sensor-Module_1024x1024@2x-CNOUKh8J.webp</image:loc>
+      <image:title>5-Channel IR Line Follower Sensor Array Module for Robotics</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/xy-015-sw-420-normally-closed-vibration-alarm-sensor-module-259</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/mpu6050-real.jpg</image:loc>
+      <image:title>XY-015 / SW-420 Normally Closed Vibration Alarm Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ky-040-360-degree-rotary-encoder-brick-module-with-push-button-260</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619177720Variable-Resistor-Trimpot-Trimmer-CwHdGQF6.webp</image:loc>
+      <image:title>KY-040 360-Degree Rotary Encoder Brick Module with Push Button</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ky-023-dual-axis-xy-analog-joystick-module-for-arduino-261</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619177720Variable-Resistor-Trimpot-Trimmer-CwHdGQF6.webp</image:loc>
+      <image:title>KY-023 Dual-Axis XY Analog Joystick Module for Arduino</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bh1750fvi-gy-302-digital-ambient-light-intensity-sensor-lux-262</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543137516Light-Detection-Sensor-Module_1024x1024@2x-BiXVDf2B.webp</image:loc>
+      <image:title>BH1750FVI GY-302 Digital Ambient Light Intensity Sensor (Lux)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/flex-sensor-2-2-inch-bendable-variable-resistor-strip-263</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618048021IMG_4509_1024x1024@2x-1WCCeAou.webp</image:loc>
+      <image:title>Flex Sensor 2.2 Inch Bendable Variable Resistor Strip</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/fsr402-force-sensitive-thin-film-pressure-resistor-0-10kg-264</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618048021IMG_4509_1024x1024@2x-1WCCeAou.webp</image:loc>
+      <image:title>FSR402 Force Sensitive Thin Film Pressure Resistor (0–10kg)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mq-4-methane-cng-natural-gas-detector-sensor-module-265</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617472987MQ-9-Gas-Sensor-Module-for-Carbon-Monoxide-3rC9D8_r.webp</image:loc>
+      <image:title>MQ-4 Methane &amp; CNG Natural Gas Detector Sensor Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/flame-fire-detection-ir-sensor-module-760-1100nm-266</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735543192868LM393-Photoelectric-Sensor-Module_1024x1024@2x-CNOUKh8J.webp</image:loc>
+      <image:title>Flame / Fire Detection IR Sensor Module (760–1100nm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/waterproof-jsn-sr04t-ultrasonic-distance-sensor-up-to-4-5m-267</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ultrasonic-sensor-real.jpg</image:loc>
+      <image:title>Waterproof JSN-SR04T Ultrasonic Distance Sensor (Up to 4.5m)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lm2596-dc-dc-adjustable-step-down-buck-converter-3a-268</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>LM2596 DC-DC Adjustable Step-Down Buck Converter (3A)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/lm2596-buck-converter-with-built-in-digital-red-led-voltmeter-269</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>LM2596 Buck Converter with Built-in Digital Red LED Voltmeter</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/xl6009-dc-dc-adjustable-step-up-boost-converter-4a-270</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>XL6009 DC-DC Adjustable Step-Up Boost Converter (4A)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mt3608-2a-micro-dc-dc-step-up-boost-module-271</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>MT3608 2A Micro DC-DC Step-Up Boost Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tp4056-1a-li-ion-battery-charger-module-usb-type-c-with-protection-272</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>TP4056 1A Li-Ion Battery Charger Module USB Type-C with Protection</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1s-3-7v-4a-lithium-battery-bms-protection-board-mosfet-273</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>1S 3.7V 4A Lithium Battery BMS Protection Board (MOSFET)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2s-7-4v-8-4v-10a-18650-li-ion-bms-protection-board-274</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>2S 7.4V 8.4V 10A 18650 Li-Ion BMS Protection Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3s-12-6v-20a-18650-li-ion-bms-protection-pcb-module-275</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>3S 12.6V 20A 18650 Li-Ion BMS Protection PCB Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3s-12-6v-40a-li-ion-bms-with-balanced-charging-function-276</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>3S 12.6V 40A Li-Ion BMS with Balanced Charging Function</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/4s-14-8v-16-8v-30a-li-ion-battery-bms-board-with-balance-277</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>4S 14.8V 16.8V 30A Li-Ion Battery BMS Board with Balance</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mb102-breadboard-power-supply-module-3-3v-5v-dual-output-278</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>MB102 Breadboard Power Supply Module 3.3V / 5V Dual Output</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ams1117-3-3v-voltage-regulator-step-down-module-279</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/lm2596-buck-real.jpg</image:loc>
+      <image:title>AMS1117 3.3V Voltage Regulator Step-Down Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/12v-2a-regulated-dc-power-adapter-5-5x2-1mm-barrel-plug-280</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735626749983619g6nG3eUL._SL1500_-DrviwKb1.webp</image:loc>
+      <image:title>12V 2A Regulated DC Power Adapter (5.5x2.1mm Barrel Plug)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5v-3a-usb-type-c-power-adapter-for-raspberry-pi-4-esp32-281</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625215280USBtomicro-USBCableforRaspberryPi_1024x1024-CzIg7IjP.webp</image:loc>
+      <image:title>5V 3A USB Type-C Power Adapter for Raspberry Pi 4 / ESP32</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2x-18650-dual-series-battery-holder-box-with-wire-leads-282</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562263128118650-Li-ion-2000mAh-Rechargeable-Battery-CjJbyE7S.webp</image:loc>
+      <image:title>2x 18650 Dual Series Battery Holder Box with Wire Leads</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/3x-18650-series-11-1v-battery-holder-case-with-wire-leads-283</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735622715962Hongli-18650-Li-ion-2500mAh-Battery_1024x1024-DF6mUIyv.webp</image:loc>
+      <image:title>3x 18650 Series 11.1V Battery Holder Case with Wire Leads</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/hi-link-hlk-pm01-230v-ac-to-5v-3w-isolated-step-down-module-284</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562692102761PGYmUXvVL._SL1000_-CCOIqD81.webp</image:loc>
+      <image:title>Hi-Link HLK-PM01 230V AC to 5V 3W Isolated Step-Down Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/6v-1w-mini-polycrystalline-solar-panel-110x60mm-285</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>6V 1W Mini Polycrystalline Solar Panel (110x60mm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/l7805-cv-l7812-cv-voltage-regulator-pack-2-each-to-220-286</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621992292IRFZ44-MOSFET-CEM2OKp9.webp</image:loc>
+      <image:title>L7805 CV + L7812 CV Voltage Regulator Pack (2 Each, TO-220)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1-channel-5v-optocoupler-isolated-relay-module-10a-250v-287</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>1-Channel 5V Optocoupler Isolated Relay Module (10A 250V)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2-channel-5v-optocoupler-relay-board-for-arduino-esp32-288</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>2-Channel 5V Optocoupler Relay Board for Arduino / ESP32</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/4-channel-5v-optocoupler-relay-module-10a-289</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>4-Channel 5V Optocoupler Relay Module (10A)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/8-channel-5v-optocoupler-relay-module-board-290</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>8-Channel 5V Optocoupler Relay Module Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/hc-05-wireless-bluetooth-rf-transceiver-serial-module-6-pin-291</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624747556HC12-SI4463-Wireless-Communication-Module_1024x1024@2x-D6n53BAb.webp</image:loc>
+      <image:title>HC-05 Wireless Bluetooth RF Transceiver Serial Module (6-Pin)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/cp2102-usb-2-0-to-uart-ttl-6-pin-serial-programmer-module-292</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ftdi-usb-ttl-real.jpg</image:loc>
+      <image:title>CP2102 USB 2.0 to UART TTL 6-Pin Serial Programmer Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ftdi-ft232rl-usb-to-ttl-serial-adapter-3-3v-5v-jumper-293</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ftdi-usb-ttl-real.jpg</image:loc>
+      <image:title>FTDI FT232RL USB to TTL Serial Adapter (3.3V / 5V Jumper)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/max485-ttl-to-rs-485-industrial-long-range-converter-module-294</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ftdi-usb-ttl-real.jpg</image:loc>
+      <image:title>MAX485 TTL to RS-485 Industrial Long-Range Converter Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mcp2515-can-bus-tja1050-spi-interface-module-295</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ftdi-usb-ttl-real.jpg</image:loc>
+      <image:title>MCP2515 CAN Bus TJA1050 SPI Interface Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/w5500-hardware-tcp-ip-spi-ethernet-network-module-296</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/esp32-board-real.jpg</image:loc>
+      <image:title>W5500 Hardware TCP/IP SPI Ethernet Network Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5v-1-channel-solid-state-relay-ssr-high-level-trigger-module-297</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/l298n-driver-real.png</image:loc>
+      <image:title>5V 1-Channel Solid State Relay (SSR) High Level Trigger Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/neo-m8n-high-precision-gps-glonass-module-with-ceramic-antenna-298</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617155194NEO6MV2-gps-module_1024x1024-ChfPt6mi.webp</image:loc>
+      <image:title>NEO-M8N High Precision GPS + GLONASS Module with Ceramic Antenna</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/sim7600e-4g-lte-gnss-cat-1-cellular-development-board-299</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735617116135SIM900-GSM-module-Ny4F_Nvo.webp</image:loc>
+      <image:title>SIM7600E 4G LTE + GNSS Cat-1 Cellular Development Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/logic-level-converter-4-channel-bi-directional-3-3v-to-5v-module-300</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ftdi-usb-ttl-real.jpg</image:loc>
+      <image:title>Logic Level Converter 4-Channel Bi-Directional 3.3V to 5V Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/nrf24l01-wireless-base-socket-adapter-with-onboard-3-3v-regulator-301</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735624042058SX1278-LoRa-Module_1024x1024-BH5w3WkC.webp</image:loc>
+      <image:title>NRF24L01 Wireless Base Socket Adapter with Onboard 3.3V Regulator</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/5v-active-passive-piezo-buzzer-module-pack-of-2-302</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618992049LM393-Sound-Sensor-Module_1024x1024@2x-C3bo2vwh.webp</image:loc>
+      <image:title>5V Active &amp; Passive Piezo Buzzer Module (Pack of 2)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1-8-inch-st7735-128x160-full-color-spi-tft-lcd-display-module-303</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616925190TFT-Touchscreen_1024x1024@2x-K5HM-Ijw.webp</image:loc>
+      <image:title>1.8 Inch ST7735 128x160 Full-Color SPI TFT LCD Display Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1-3-inch-sh1106-white-oled-i2c-display-module-128x64-304</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/oled-display-real.jpg</image:loc>
+      <image:title>1.3 Inch SH1106 White OLED I2C Display Module (128x64)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/0-91-inch-128x32-white-oled-i2c-slim-display-module-305</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/oled-display-real.jpg</image:loc>
+      <image:title>0.91 Inch 128x32 White OLED I2C Slim Display Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/20x4-character-lcd-display-module-with-pre-soldered-i2c-adapter-306</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561647659016x2LCDDisplay_BlueBacklight-DRWjJ1Rz.webp</image:loc>
+      <image:title>20x4 Character LCD Display Module with Pre-Soldered I2C Adapter</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/max7219-8x8-red-led-dot-matrix-display-module-307</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356166633247-Segment-Display_1024x1024-x81ImE0l.webp</image:loc>
+      <image:title>MAX7219 8x8 Red LED Dot Matrix Display Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tm1637-4-digit-7-segment-led-clock-tube-display-module-red-308</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/17356166633247-Segment-Display_1024x1024-x81ImE0l.webp</image:loc>
+      <image:title>TM1637 4-Digit 7-Segment LED Clock Tube Display Module (Red)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ws2812b-8-bit-addressable-rgb-neopixel-led-strip-stick-309</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616774268100V-10A-Dual-LED-Voltmeter-Ammeter-Monitor-Panel-6phKW-xl.webp</image:loc>
+      <image:title>WS2812B 8-Bit Addressable RGB NeoPixel LED Strip Stick</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ds3231-at24c32-high-precision-rtc-real-time-clock-module-with-cell-310</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ds3231-rtc-real.jpg</image:loc>
+      <image:title>DS3231 AT24C32 High-Precision RTC Real Time Clock Module (With Cell)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/dfplayer-mini-mp3-audio-player-module-with-microsd-card-slot-311</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/ds3231-rtc-real.jpg</image:loc>
+      <image:title>DFPlayer Mini MP3 Audio Player Module with MicroSD Card Slot</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pam8403-3w-3w-stereo-class-d-mini-digital-audio-amplifier-board-312</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735618992049LM393-Sound-Sensor-Module_1024x1024@2x-C3bo2vwh.webp</image:loc>
+      <image:title>PAM8403 3W+3W Stereo Class-D Mini Digital Audio Amplifier Board</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pca9685-16-channel-12-bit-pwm-servo-driver-i2c-module-313</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/a4988-driver-real.jpg</image:loc>
+      <image:title>PCA9685 16-Channel 12-Bit PWM Servo Driver I2C Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ads1115-16-bit-4-channel-ultra-small-i2c-analog-to-digital-converter-314</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/mpu6050-real.jpg</image:loc>
+      <image:title>ADS1115 16-Bit 4-Channel Ultra-Small I2C Analog-to-Digital Converter</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/pcf8574-i2c-8-bit-gpio-digital-io-expander-module-315</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619690257LM358-IC_1024x1024@2x-B4avk7-N.webp</image:loc>
+      <image:title>PCF8574 I2C 8-Bit GPIO Digital IO Expander Module</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/tip122-npn-darlington-power-transistor-100v-5a-pack-of-5-316</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1735622141960BD139_1024x1024@2x.webp</image:loc>
+      <image:title>TIP122 NPN Darlington Power Transistor 100V 5A (Pack of 5)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/bc547-npn-bc557-pnp-general-purpose-transistor-combo-10-10-pcs-317</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1735622141960BD139_1024x1024@2x.webp</image:loc>
+      <image:title>BC547 NPN + BC557 PNP General Purpose Transistor Combo (10+10 Pcs)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2n2222a-high-speed-npn-switching-transistor-pack-of-10-318</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic-backend.onrender.com/images/1735622141960BD139_1024x1024@2x.webp</image:loc>
+      <image:title>2N2222A High-Speed NPN Switching Transistor (Pack of 10)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/ne555p-timer-lm358-dual-op-amp-essential-ic-pack-5-5-pcs-319</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735619619436555-Timer-IC-BLtfeUuD.webp</image:loc>
+      <image:title>NE555P Timer + LM358 Dual Op-Amp Essential IC Pack (5+5 Pcs)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/1-4w-metal-film-resistor-assortment-kit-30-values-300-pieces-320</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>1/4W Metal Film Resistor Assortment Kit — 30 Values (300 Pieces)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/electrolytic-capacitor-assortment-kit-12-values-120-pieces-321</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735128864494470uF-50V-Cfd-G7aD.png</image:loc>
+      <image:title>Electrolytic Capacitor Assortment Kit — 12 Values (120 Pieces)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-male-to-male-dupont-breadboard-jumper-ribbon-20cm-322</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/jumper-wires-real.jpg</image:loc>
+      <image:title>40-Pin Male-to-Male Dupont Breadboard Jumper Ribbon (20cm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-male-to-female-dupont-jumper-cable-ribbon-20cm-323</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623446111male-to-female-jumper-wires_1024x1024@2x-ysXouBoN.webp</image:loc>
+      <image:title>40-Pin Male-to-Female Dupont Jumper Cable Ribbon (20cm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/40-pin-female-to-female-dupont-jumper-cable-ribbon-20cm-324</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735623547447female-to-female-jumper-wires_1024x1024@2x-BxCUi1es.webp</image:loc>
+      <image:title>40-Pin Female-to-Female Dupont Jumper Cable Ribbon (20cm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/usb-type-c-high-speed-data-programming-cable-1-meter-325</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625215280USBtomicro-USBCableforRaspberryPi_1024x1024-CzIg7IjP.webp</image:loc>
+      <image:title>USB Type-C High-Speed Data &amp; Programming Cable (1 Meter)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/kf301-2-pin-3-pin-5-08mm-pcb-screw-terminal-block-set-10-pcs-326</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562601123740-Pin-Straight-Female-Header-Pins-CZYaIUx6.webp</image:loc>
+      <image:title>KF301 2-Pin &amp; 3-Pin 5.08mm PCB Screw Terminal Block Set (10 Pcs)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/mb-102-830-point-full-size-solderless-prototyping-breadboard-327</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/breadboard-400-real.jpg</image:loc>
+      <image:title>MB-102 830-Point Full-Size Solderless Prototyping Breadboard</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/400-point-half-size-solderless-breadboard-328</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/breadboard-400-real.jpg</image:loc>
+      <image:title>400-Point Half-Size Solderless Breadboard</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/60w-adjustable-temperature-soldering-iron-200-c-450-c-329</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/soldering-iron-real.jpg</image:loc>
+      <image:title>60W Adjustable Temperature Soldering Iron (200°C – 450°C)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/60-40-rosin-core-electronics-solder-wire-roll-50g-0-8mm-330</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/soldering-iron-real.jpg</image:loc>
+      <image:title>60/40 Rosin Core Electronics Solder Wire Roll (50g, 0.8mm)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/aluminum-body-vacuum-desoldering-pump-solder-sucker-331</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/soldering-iron-real.jpg</image:loc>
+      <image:title>Aluminum Body Vacuum Desoldering Pump / Solder Sucker</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/dt830d-pocket-digital-multimeter-with-test-leads-buzzer-332</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/multimeter-dt830d-real.jpg</image:loc>
+      <image:title>DT830D Pocket Digital Multimeter with Test Leads &amp; Buzzer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/anti-static-esd-precision-tweezers-set-straight-curved-333</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/soldering-iron-real.jpg</image:loc>
+      <image:title>Anti-Static ESD Precision Tweezers Set (Straight + Curved)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/precision-wire-stripper-flush-micro-cutter-tool-combo-334</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/soldering-iron-real.jpg</image:loc>
+      <image:title>Precision Wire Stripper &amp; Flush Micro Cutter Tool Combo</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/120-piece-m3-brass-hex-standoff-spacer-screw-nut-kit-335</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562603935540-Pin-Straight-Male-Header-Pins_1024x1024-BQACQ7s9.webp</image:loc>
+      <image:title>120-Piece M3 Brass Hex Standoff Spacer, Screw &amp; Nut Kit</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/to-220-aluminum-heatsink-thermal-isolation-kit-pack-of-5-336</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735621992292IRFZ44-MOSFET-CEM2OKp9.webp</image:loc>
+      <image:title>TO-220 Aluminum Heatsink + Thermal Isolation Kit (Pack of 5)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/2wd-smart-robot-car-acrylic-chassis-kit-with-bo-motors-caster-337</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>2WD Smart Robot Car Acrylic Chassis Kit with BO Motors &amp; Caster</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://a2microtech.in/products/4wd-smart-robot-car-chassis-complete-kit-4-motors-4-wheels-338</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>4WD Smart Robot Car Chassis Complete Kit (4 Motors + 4 Wheels)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/7-inch-hdmi-capacitive-touch-lcd-display-1024x600-with-driver-board-339</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735616925190TFT-Touchscreen_1024x1024@2x-K5HM-Ijw.webp</image:loc>
+      <image:title>7 Inch HDMI Capacitive Touch LCD Display (1024x600) with Driver Board</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/micro-hdmi-to-standard-hdmi-cable-1-5m-for-raspberry-pi-4-5-340</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625215280USBtomicro-USBCableforRaspberryPi_1024x1024-CzIg7IjP.webp</image:loc>
+      <image:title>Micro-HDMI to Standard HDMI Cable (1.5m) for Raspberry Pi 4 / 5</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/usb-plug-play-mini-microphone-for-raspberry-pi-voice-ai-341</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/usb-mini-mic-real.jpg</image:loc>
+      <image:title>USB Plug &amp; Play Mini Microphone for Raspberry Pi &amp; Voice AI</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/usb-powered-mini-portable-speaker-3w-for-raspberry-pi-audio-342</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/usb-speaker-real.jpg</image:loc>
+      <image:title>USB Powered Mini Portable Speaker (3W) for Raspberry Pi Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/dual-slot-18650-li-ion-smart-usb-battery-charger-module-343</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173562263128118650-Li-ion-2000mAh-Rechargeable-Battery-CjJbyE7S.webp</image:loc>
+      <image:title>Dual-Slot 18650 Li-Ion Smart USB Battery Charger Module</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/10000mah-5v-3a-portable-power-bank-for-raspberry-pi-display-344</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/bms-3s-18650-real.jpg</image:loc>
+      <image:title>10000mAh 5V 3A Portable Power Bank for Raspberry Pi &amp; Display</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/sandisk-ultra-32gb-class-10-uhs-i-microsdhc-memory-card-with-adapter-345</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/microsd-32gb-real.jpg</image:loc>
+      <image:title>SanDisk Ultra 32GB Class 10 UHS-I microSDHC Memory Card (with Adapter)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/1k-ohm-2k-ohm-1-4w-metal-film-resistor-pack-10-10-pcs-346</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173527165639410ohm-resistor_1024x1024-C9i5U5na.png</image:loc>
+      <image:title>1K Ohm &amp; 2K Ohm 1/4W Metal Film Resistor Pack (10 + 10 Pcs)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/3-layer-multi-deck-4wd-smart-robot-car-chassis-kit-with-standoffs-347</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/173561569007710RPM-Geared-DC-Motor_24@2x-XQrv-6gp.webp</image:loc>
+      <image:title>3-Layer Multi-Deck 4WD Smart Robot Car Chassis Kit with Standoffs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/raspberry-pi-4-5-aluminum-heatsink-5v-cooling-fan-kit-348</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://a2microtech.in/products/rpi-heatsink-fan-real.jpg</image:loc>
+      <image:title>Raspberry Pi 4 / 5 Aluminum Heatsink + 5V Cooling Fan Kit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://a2microtech.in/products/spst-2-pin-panel-mount-rocker-power-switch-6a-250v-349</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technest-electronic.onrender.com/assets/1735625275260Push-Button-On-Off-Switch-2A-250V_1024x1024@2x-Du_9ENBF.webp</image:loc>
+      <image:title>SPST 2-Pin Panel Mount Rocker Power Switch (6A 250V)</image:title>
+    </image:image>
   </url>
 </urlset>

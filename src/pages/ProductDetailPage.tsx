@@ -89,15 +89,29 @@ export function ProductDetailPage() {
   }, [slug, findProduct, navigate]);
 
   const canonical = product ? productPath(product) : `/products/${slug || ''}`;
+  const formattedPrice = product ? Number(product.price).toLocaleString('en-IN') : '';
   usePageMeta({
-    title: product ? `${product.name} | A2 Microtech Electronics` : 'Product Not Found | A2 Microtech',
+    title: product
+      ? `Buy ${product.name} Online in India at ₹${formattedPrice} | A2 Microtech`
+      : 'Product Not Found | A2 Microtech',
     description: product
-      ? product.description?.slice(0, 155) ||
-        `Buy ${product.name} online from A2 Microtech Electronics, Pune with pan-India Cash on Delivery.`
+      ? `Buy ${product.name} online in India for ₹${formattedPrice} (${product.stock > 0 ? 'In Stock' : 'Out of Stock'}) at A2 Microtech Electronics. ${product.description?.slice(0, 110) || `Genuine ${product.brand || 'tested'} ${product.category} with COD.`}`
       : 'Requested electronic component could not be found.',
+    keywords: product
+      ? `${product.name}, buy ${product.name} India, ${product.name} price, ${product.category}, ${product.brand || 'A2 Microtech'}, ${product.sku || ''}, electronic components India`
+      : undefined,
     canonicalPath: canonical,
     ogType: product ? 'product' : 'website',
     ogImage: product?.image || undefined,
+    productMeta: product
+      ? {
+          price: Number(product.price),
+          currency: 'INR',
+          availability: product.stock > 0 ? 'in stock' : 'out of stock',
+          brand: product.brand || 'A2 Microtech',
+          sku: product.sku || `A2-${product.id}`,
+        }
+      : undefined,
     noindex: !product && !loading,
     jsonLd: product
       ? [

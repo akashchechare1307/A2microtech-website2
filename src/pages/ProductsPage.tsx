@@ -14,7 +14,8 @@ import { ProductCard } from '@/components/ProductCard';
 import { CATEGORIES, matchesCategoryFilter } from '@/lib/products';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { BomModal } from '@/components/BomModal';
-import { buildBreadcrumbSchema, SITE_URL } from '@/lib/seo';
+import { buildBreadcrumbSchema, SITE_URL, toAbsoluteUrl } from '@/lib/seo';
+import { productPath } from '@/lib/routes';
 import { useStoreConfig } from '@/hooks/useStoreConfig';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'name';
@@ -41,8 +42,11 @@ export function ProductsPage() {
   const [bomModalOpen, setBomModalOpen] = useState(false);
 
   usePageMeta({
-    title: `${category || 'All Electronic Components'} | A2 Microtech Electronics`,
-    description: `Shop ${category || '200+ tested electronic components, Arduino, ESP32, sensors, and GSM controllers'} online from A2 Microtech Electronics with Cash on Delivery across India.`,
+    title: category
+      ? `Buy ${category} Online in India | Best Prices | A2 Microtech Electronics`
+      : `Buy ${allProducts.length}+ Electronic Components Online in India | A2 Microtech`,
+    description: `Shop ${category || `${allProducts.length}+ tested electronic components, Arduino, ESP32, Raspberry Pi, sensors, motors & GSM controllers`} online at best prices from A2 Microtech Electronics with Cash on Delivery across India.`,
+    keywords: `${category || 'electronic components India'}, buy Arduino online India, ESP32 price India, Raspberry Pi India, sensors modules, A2 Microtech Electronics`,
     canonicalPath: '/products',
     noindex: Boolean(query),
     jsonLd: [
@@ -51,6 +55,17 @@ export function ProductsPage() {
         '@type': 'CollectionPage',
         name: category ? `${category} — A2 Microtech Electronics` : 'Electronic Components Catalog — A2 Microtech',
         url: `${SITE_URL}/products`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: products.length,
+          itemListElement: products.slice(0, 30).map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${SITE_URL}${productPath(item)}`,
+            name: item.name,
+            image: toAbsoluteUrl(item.image || '/a2microtech-logo.jpg'),
+          })),
+        },
       },
       buildBreadcrumbSchema([
         { name: 'Home', path: '/' },
